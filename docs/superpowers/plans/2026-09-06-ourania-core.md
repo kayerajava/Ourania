@@ -57,7 +57,7 @@ Electron + Vite + React + TypeScript + Tailwind + Vitest kurulumu. Bu task'Ä±n Ã
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "test:watch": "vitest"
   },
   "dependencies": {
@@ -70,7 +70,7 @@ Electron + Vite + React + TypeScript + Tailwind + Vitest kurulumu. Bu task'Ä±n Ã
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "electron": "^33.2.0",
-    "electron-vite": "^2.3.0",
+    "electron-vite": "^3.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
