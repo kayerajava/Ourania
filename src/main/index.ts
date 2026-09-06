@@ -1,6 +1,7 @@
-import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, protocol } from 'electron'
 import { join, resolve, relative, sep } from 'node:path'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { getAssetStatus, prepareAssets } from './mc-assets'
 
 const YAML_EXT = /\.ya?ml$/i
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', 'build', 'dist', 'out'])
@@ -38,6 +39,8 @@ async function listYaml(root: string, dir = root, out: string[] = []): Promise<s
 
 function registerIpc(): void {
   ipcMain.handle('dialog:openFolder', async () => {
+    // Otomatik testlerde yerel klasor dialogu acilamaz; env ile sabitlenebilir.
+    if (process.env.OURANIA_TEST_FOLDER) return process.env.OURANIA_TEST_FOLDER
     const res = await dialog.showOpenDialog({ properties: ['openDirectory'] })
     return res.canceled ? null : (res.filePaths[0] ?? null)
   })
@@ -50,6 +53,45 @@ function registerIpc(): void {
 
   ipcMain.handle('fs:write', async (_e, root: string, rel: string, content: string) => {
     await writeFile(safeJoin(root, rel), content, 'utf8')
+  })
+
+  ipcMain.handle('mc:prepare', () => prepareAssets())
+  ipcMain.handle('mc:status', () => getAssetStatus())
+}
+
+/**
+ * `mc-asset://<kategori>/<dosya>` seklindeki istekleri asset cache'inden karsilar.
+ *
+ * Yuzlerce MB texture renderer bellegine girmesin diye dosyalar protokolle
+ * servis ediliyor; renderer yalnizca URL kullaniyor.
+ */
+function registerAssetProtocol(): void {
+  protocol.handle('mc-asset', async (request) => {
+    const status = getAssetStatus()
+    if (!status.cacheDir) return new Response('assets hazir degil', { status: 503 })
+
+    const url = new URL(request.url)
+    // host = kategori (item/block/gui), pathname = dosya adi
+    const rel = `${url.hostname}${decodeURIComponent(url.pathname)}`
+    let full: string
+    try {
+      full = safeJoin(status.cacheDir, rel)
+    } catch {
+      return new Response('gecersiz yol', { status: 400 })
+    }
+
+    try {
+      const data = await readFile(full)
+      const type = full.endsWith('.json') ? 'application/json' : 'image/png'
+      // CORS sart: renderer file:// kokeninde calisiyor, header olmadan hem
+      // fetch reddediliyor hem de atlaslar canvas'i "tainted" yapip
+      // glyph genisligi olcumunu (getImageData) imkansiz kiliyor.
+      return new Response(new Uint8Array(data), {
+        headers: { 'content-type': type, 'access-control-allow-origin': '*' }
+      })
+    } catch {
+      return new Response('bulunamadi', { status: 404 })
+    }
   })
 }
 
@@ -76,7 +118,18 @@ function createWindow(): void {
   }
 }
 
+// Protokolun ayricalikli kaydi app.ready'den ONCE yapilmali.
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'mc-asset',
+    // corsEnabled sart: onsuz CORS basliklari yok sayilir, fetch reddedilir ve
+    // atlaslar canvas'i "tainted" yapip glyph olcumunu imkansiz kilar.
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true }
+  }
+])
+
 void app.whenReady().then(() => {
+  registerAssetProtocol()
   registerIpc()
   createWindow()
   app.on('activate', () => {

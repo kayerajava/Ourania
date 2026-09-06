@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+/*
+ * Ozel kaydirma cubuklari.
+ *
+ * Isletim sisteminin varsayilan cubugu koyu arayuzde acik gri bir serit olarak
+ * duruyor ve editorle uyusmuyor. CodeMirror kendi ic scroller'ini kullandigi
+ * icin kural `*` uzerinden veriliyor.
+ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 6px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Piksel sanati hicbir yerde bulaniklasmasin. */
+canvas {
+  image-rendering: pixelated;
+}

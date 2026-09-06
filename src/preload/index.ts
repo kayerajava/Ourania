@@ -9,7 +9,18 @@ const api = {
   readFile: (root: string, rel: string): Promise<string> =>
     ipcRenderer.invoke('fs:read', root, rel),
   writeFile: (root: string, rel: string, content: string): Promise<void> =>
-    ipcRenderer.invoke('fs:write', root, rel, content)
+    ipcRenderer.invoke('fs:write', root, rel, content),
+  /** Minecraft asset cache'ini kurar (ilk cagride jar'dan cikarir). */
+  prepareAssets: (): Promise<McAssetStatus> => ipcRenderer.invoke('mc:prepare'),
+  assetStatus: (): Promise<McAssetStatus> => ipcRenderer.invoke('mc:status')
+}
+
+export interface McAssetStatus {
+  ready: boolean
+  version: string | null
+  cacheDir: string | null
+  itemCount: number
+  error: string | null
 }
 
 contextBridge.exposeInMainWorld('ourania', api)

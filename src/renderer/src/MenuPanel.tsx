@@ -10,6 +10,7 @@ import {
   type MenuItemModel
 } from '@core/menu-model/menu-model'
 import McText from './McText'
+import MenuCanvas from './mc/MenuCanvas'
 
 interface Props {
   text: string
@@ -37,11 +38,6 @@ function applyEdit(
 
   mutate(doc, item)
   return doc.toString()
-}
-
-function shortMaterial(material: string): string {
-  const bare = material.includes(':') ? material.slice(material.indexOf(':') + 1) : material
-  return bare.replace(/_/g, ' ').toLowerCase()
 }
 
 export default function MenuPanel({ text, onChange }: Props): React.ReactElement {
@@ -84,12 +80,6 @@ export default function MenuPanel({ text, onChange }: Props): React.ReactElement
   }
 
   const model = buildMenuModel(doc)!
-  const rows = Math.max(1, Math.ceil(model.size / 9))
-  const bySlot = new Map<number, MenuItemModel>()
-  for (const item of model.items) {
-    for (const slot of item.slots) bySlot.set(slot, item)
-  }
-
   const current = selected === null ? null : (model.items.find((i) => i.key === selected) ?? null)
 
   const edit = (
@@ -136,29 +126,10 @@ export default function MenuPanel({ text, onChange }: Props): React.ReactElement
       />
 
       <label className="mb-1 block text-xs uppercase tracking-wide text-neutral-500">
-        Slotlar
+        Ingame onizleme
       </label>
-      <div className="mb-4 inline-grid grid-cols-9 gap-1 rounded bg-neutral-950 p-2">
-        {Array.from({ length: rows * 9 }, (_, slot) => {
-          const item = bySlot.get(slot)
-          const active = item?.key === selected
-          return (
-            <button
-              key={slot}
-              title={item ? `${slot} · ${item.material}` : String(slot)}
-              onClick={() => setSelected(item ? item.key : null)}
-              className={[
-                'flex h-9 w-9 items-center justify-center rounded border text-[9px] leading-tight',
-                item
-                  ? 'border-neutral-600 bg-neutral-700 text-neutral-200 hover:border-emerald-500'
-                  : 'border-neutral-800 bg-neutral-900 text-neutral-700',
-                active ? 'ring-2 ring-emerald-500' : ''
-              ].join(' ')}
-            >
-              {item ? shortMaterial(item.material).slice(0, 5) : slot}
-            </button>
-          )
-        })}
+      <div className="mb-4 flex justify-center rounded bg-neutral-950 p-2">
+        <MenuCanvas model={model} selectedKey={selected} onSelect={setSelected} />
       </div>
 
       {error && (
