@@ -11,7 +11,7 @@
 ## Global Constraints
 
 - Node 22+ (bu makinede 25.6.1 kurulu). Paket yöneticisi: npm.
-- `src/core/**` altındaki hiçbir dosya Node veya DOM API'si kullanamaz; saf TypeScript olmalı, Vitest'te `environment: 'node'` ile çalışır.
+- `src/core/**` altındaki **üretim kodu** (yani `*.test.ts` dışındaki her dosya) Node veya DOM API'si kullanamaz; saf TypeScript olmalı. Test dosyaları fixture okumak için `node:fs` ve `node:path` kullanabilir — Vitest `environment: 'node'` ile çalışır.
 - Testler kaynak dosyanın yanında `*.test.ts` olarak durur.
 - Tüm YAML işlemleri `yaml` paketinin `parseDocument` API'si üzerinden yapılır; `yaml.parse` (düz JS nesnesi döndüren) çekirdekte kullanılmaz — yorumları yok eder.
 - Menü formatı yalnızca DeluxeMenus. Başka format tanınmaz.
