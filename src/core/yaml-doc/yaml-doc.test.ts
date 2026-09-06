@@ -99,6 +99,16 @@ describe('YamlDoc', () => {
     expect(doc.deleteIn(['yok'])).toBe(false)
   })
 
+  it('deleteIn eksik ara segment icin false doner, hata firlatmaz', () => {
+    const doc = YamlDoc.parse(FIXTURE)
+    expect(doc.deleteIn(['items', 'example', 'gone', 'x'])).toBe(false)
+  })
+
+  it('deleteIn ara segment skalar oldugunda false doner, hata firlatmaz', () => {
+    const doc = YamlDoc.parse(FIXTURE)
+    expect(doc.deleteIn(['size', 'x'])).toBe(false)
+  })
+
   it('gecersiz YAML icin valid=false ve hata listesi verir', () => {
     const doc = YamlDoc.parse('a: [1, 2\nb: {')
     expect(doc.valid).toBe(false)

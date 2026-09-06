@@ -70,7 +70,12 @@ export class YamlDoc {
 
   deleteIn(path: YamlPath): boolean {
     if (path.length === 0) return false
-    // yaml'in deleteIn'i zaten silinecek bir sey yoksa false doner.
+    // yaml'in deleteIn'i bir ara segment eksikse ya da skalarsa false DONMEZ,
+    // "Expected YAML collection at <key>" diye hata FIRLATIR; false'u yalnizca
+    // son segment yoksa ve ebeveyni koleksiyonsa doner. Bayat ic ice yollarda
+    // (visual editor stale path'lerinde) throw yerine false gerekiyor, o yuzden
+    // bu on-kontrol sart -- "gereksiz" gorunup silinmesin.
+    if (!this.doc.hasIn(path)) return false
     return this.doc.deleteIn(path)
   }
 
