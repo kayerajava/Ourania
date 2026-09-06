@@ -8,9 +8,9 @@ const SCALE = 3
 const GUI_W = 176
 const SLOT_PITCH = 18
 const TITLE_COLOR = '#404040'
-/** Tooltip panelin disina tasabilsin diye tuvale eklenen yatay pay. */
-const PAD_X = 60
-const PAD_Y = 20
+/** Tooltip tuvalin icinde kalabilsin diye eklenen pay. */
+const PAD_X = 16
+const PAD_Y = 44
 
 interface Assets {
   font: McFont
@@ -98,7 +98,7 @@ export default function MenuCanvas({ model, selectedKey, onSelect }: Props): Rea
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [assets, setAssets] = useState<Assets | null>(null)
   const [assetError, setAssetError] = useState<string | null>(null)
-  const [hoverSlot, setHoverSlot] = useState<number | null>(null)
+  const [hover, setHover] = useState<{ slot: number; gx: number; gy: number } | null>(null)
   const [texturesReady, setTexturesReady] = useState(0)
 
   const rows = Math.max(1, Math.ceil(model.size / 9))
@@ -200,31 +200,33 @@ export default function MenuCanvas({ model, selectedKey, onSelect }: Props): Rea
       }
     }
 
-    if (hoverSlot !== null) {
-      const hx = 8 + (hoverSlot % 9) * SLOT_PITCH
-      const hy = 18 + Math.floor(hoverSlot / 9) * SLOT_PITCH
+    if (hover) {
+      const hx = 8 + (hover.slot % 9) * SLOT_PITCH
+      const hy = 18 + Math.floor(hover.slot / 9) * SLOT_PITCH
       ctx.fillStyle = 'rgba(255,255,255,0.35)'
       ctx.fillRect(hx * SCALE, hy * SCALE, 16 * SCALE, 16 * SCALE)
 
-      const item = bySlot.get(hoverSlot)
-      if (item) drawTooltip(ctx, assets, item, hx, hy)
+      const item = bySlot.get(hover.slot)
+      if (item) drawTooltip(ctx, assets, item, hover.gx, hover.gy)
     }
 
     ctx.restore()
-  }, [assets, model, selectedKey, hoverSlot, rows, guiH, texturesReady])
+  }, [assets, model, selectedKey, hover, rows, guiH, texturesReady])
 
   /** Minecraft tooltip'i: nine-slice arka plan + cerceve, isim ve lore. */
   function drawTooltip(
     ctx: CanvasRenderingContext2D,
     a: Assets,
     item: MenuItemModel,
-    slotX: number,
-    slotY: number
+    mouseX: number,
+    mouseY: number
   ): void {
+    // Tuvale sigmayan satirlar Minecraft'taki gibi sarilir.
+    const maxLineW = 170
     const lines = [
       parseMcText(item.displayName ?? item.material),
       ...item.lore.map((l) => parseMcText(l))
-    ]
+    ].flatMap((l) => a.font.wrap(l, maxLineW))
     const textW = Math.max(...lines.map((l) => a.font.measure(l)))
     const gap = item.lore.length > 0 ? 2 : 0
     const textH = lines.length * 10 - 2 + gap
@@ -233,11 +235,18 @@ export default function MenuCanvas({ model, selectedKey, onSelect }: Props): Rea
     const boxW = textW + pad * 2
     const boxH = textH + pad * 2
 
-    // Minecraft imlecin sag-ustune koyar; tuval sinirlari icinde tutuyoruz.
-    let boxX = slotX + 16
-    let boxY = slotY - 8
-    if (boxX + boxW > GUI_W + PAD_X) boxX = slotX - boxW
-    if (boxX < -PAD_X) boxX = -PAD_X + 2
+    // Minecraft'ta tooltip'in sol-ust kosesi imlecin biraz sag-altinda durur
+    // ve GUI'nin uzerini kaplar. Sigmadiginda kosede ziplamak yerine sadece
+    // sinira dayanacak kadar kaydiriyoruz; boylece imlecin yaninda kaliyor.
+    const minX = -PAD_X + 2
+    const maxX = GUI_W + PAD_X - 2
+    const maxY = guiH + PAD_Y - 2
+
+    let boxX = mouseX + 12
+    let boxY = mouseY + 12
+    if (boxX + boxW > maxX) boxX = maxX - boxW
+    if (boxX < minX) boxX = minX
+    if (boxY + boxH > maxY) boxY = maxY - boxH
     if (boxY < 2) boxY = 2
 
     tooltipFrame(ctx, boxX, boxY, boxW, boxH, SCALE)
@@ -249,14 +258,17 @@ export default function MenuCanvas({ model, selectedKey, onSelect }: Props): Rea
     })
   }
 
-  const slotFromEvent = (e: React.MouseEvent<HTMLCanvasElement>): number | null => {
+  /** Fare olayini GUI pikseline ve varsa slot indeksine cevirir. */
+  const pointFromEvent = (
+    e: React.MouseEvent<HTMLCanvasElement>
+  ): { gx: number; gy: number; slot: number | null } => {
     const rect = e.currentTarget.getBoundingClientRect()
     const gx = ((e.clientX - rect.left) / rect.width) * (GUI_W + PAD_X * 2) - PAD_X
     const gy = ((e.clientY - rect.top) / rect.height) * (guiH + PAD_Y)
     const col = Math.floor((gx - 7) / SLOT_PITCH)
     const row = Math.floor((gy - 17) / SLOT_PITCH)
-    if (col < 0 || col > 8 || row < 0 || row >= rows) return null
-    return row * 9 + col
+    const inside = col >= 0 && col <= 8 && row >= 0 && row < rows
+    return { gx, gy, slot: inside ? row * 9 + col : null }
   }
 
   if (assetError) {
@@ -277,16 +289,20 @@ export default function MenuCanvas({ model, selectedKey, onSelect }: Props): Rea
   return (
     <canvas
       ref={canvasRef}
-      className="max-w-full cursor-pointer"
+      className="cursor-pointer"
       style={{
         imageRendering: 'pixelated',
-        width: (GUI_W + PAD_X * 2) * 2,
-        height: (guiH + PAD_Y) * 2
+        // Tuvalin dahili boyutuyla birebir: kucultme olursa piksel sanati bulaniklasir.
+        width: (GUI_W + PAD_X * 2) * SCALE,
+        height: (guiH + PAD_Y) * SCALE
       }}
-      onMouseMove={(e) => setHoverSlot(slotFromEvent(e))}
-      onMouseLeave={() => setHoverSlot(null)}
+      onMouseMove={(e) => {
+        const { gx, gy, slot } = pointFromEvent(e)
+        setHover(slot === null ? null : { slot, gx, gy })
+      }}
+      onMouseLeave={() => setHover(null)}
       onClick={(e) => {
-        const slot = slotFromEvent(e)
+        const { slot } = pointFromEvent(e)
         if (slot === null) return onSelect(null)
         const item = model.items.find((i) => i.slots.includes(slot))
         onSelect(item ? item.key : null)

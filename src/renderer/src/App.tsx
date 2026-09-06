@@ -130,7 +130,7 @@ export default function App(): React.ReactElement {
           )}
         </main>
 
-        <aside className="w-96 shrink-0 overflow-hidden border-l border-neutral-800">
+        <aside className="w-[640px] shrink-0 overflow-hidden border-l border-neutral-800">
           {openFile ? (
             <MenuPanel text={text} onChange={setText} />
           ) : (

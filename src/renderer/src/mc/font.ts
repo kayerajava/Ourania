@@ -84,6 +84,55 @@ export class McFont {
     return Math.ceil((raw * found.p.height) / found.p.cellH) + 1 + extra
   }
 
+  /**
+   * Bir satiri verilen genislige sigacak sekilde boler.
+   *
+   * Minecraft tooltip'leri ekrana sigmayinca sarar; sarmazsak uzun lore
+   * satirlari tuvalin disina tasip kesiliyor. Bolme kelime sinirindan yapilir,
+   * tek kelime bile sigmiyorsa oldugu gibi birakilir.
+   */
+  wrap(spans: McSpan[], maxWidth: number): McSpan[][] {
+    if (this.measure(spans) <= maxWidth) return [spans]
+
+    const lines: McSpan[][] = []
+    let line: McSpan[] = []
+    let lineWidth = 0
+
+    for (const span of spans) {
+      // Bosluklari koruyarak parcala ki aralik bilgisi kaybolmasin.
+      const parts = span.text.split(/(\s+)/).filter((t) => t.length > 0)
+      let buffer = ''
+
+      const flushBuffer = (): void => {
+        if (buffer.length === 0) return
+        line.push({ text: buffer, style: span.style })
+        buffer = ''
+      }
+
+      for (const part of parts) {
+        const partWidth = [...part].reduce(
+          (a, c) => a + this.advance(c, span.style.bold === true),
+          0
+        )
+
+        if (lineWidth + partWidth > maxWidth && lineWidth > 0) {
+          flushBuffer()
+          if (line.length > 0) lines.push(line)
+          line = []
+          lineWidth = 0
+          if (/^\s+$/.test(part)) continue // satir basindaki boslugu at
+        }
+
+        buffer += part
+        lineWidth += partWidth
+      }
+      flushBuffer()
+    }
+
+    if (line.length > 0) lines.push(line)
+    return lines
+  }
+
   measure(spans: McSpan[]): number {
     let w = 0
     for (const span of spans) {
