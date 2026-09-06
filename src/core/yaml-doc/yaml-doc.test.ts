@@ -14,6 +14,22 @@ describe('YamlDoc', () => {
     expect(doc.toString()).toBe(FIXTURE)
   })
 
+  it('CRLF kaynak stilini korur', () => {
+    const src = 'a: 1\r\nb: 2\r\n'
+    expect(YamlDoc.parse(src).toString()).toBe(src)
+  })
+
+  it('LF kaynak stilini korur', () => {
+    const src = 'a: 1\nb: 2\n'
+    expect(YamlDoc.parse(src).toString()).toBe(src)
+  })
+
+  it('getIn koleksiyonu yaml dugumu verir, getJs duz dizi verir', () => {
+    const doc = YamlDoc.parse(FIXTURE)
+    expect(Array.isArray(doc.getIn(['items', 'example', 'lore']))).toBe(false)
+    expect(Array.isArray(doc.getJs(['items', 'example', 'lore']))).toBe(true)
+  })
+
   it('ic ice deger okur', () => {
     const doc = YamlDoc.parse(FIXTURE)
     expect(doc.getIn(['size'])).toBe(27)

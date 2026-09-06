@@ -1,4 +1,11 @@
-import { parseDocument, isCollection, isNode, type Document } from 'yaml'
+import {
+  parseDocument,
+  isCollection,
+  isNode,
+  isPair,
+  isScalar,
+  type Document,
+} from 'yaml'
 
 export type YamlPath = (string | number)[]
 
@@ -63,7 +70,7 @@ export class YamlDoc {
 
   deleteIn(path: YamlPath): boolean {
     if (path.length === 0) return false
-    if (!this.doc.hasIn(path)) return false
+    // yaml'in deleteIn'i zaten silinecek bir sey yoksa false doner.
     return this.doc.deleteIn(path)
   }
 
@@ -72,13 +79,9 @@ export class YamlDoc {
     const node = path.length === 0 ? this.doc.contents : this.doc.getIn(path, true)
     if (!isCollection(node)) return []
     return node.items
-      .map((item) => {
-        const key = (item as { key?: unknown }).key
-        if (key && typeof key === 'object' && 'value' in key) {
-          return String((key as { value: unknown }).value)
-        }
-        return null
-      })
+      .map((item) =>
+        isPair(item) && isScalar(item.key) ? String(item.key.value) : null
+      )
       .filter((k): k is string => k !== null)
   }
 
@@ -87,6 +90,10 @@ export class YamlDoc {
    *
    * `lineWidth: 0` satir kirmayi tamamen kapatir. Varsayilan 80 karakterde
    * kirar ve uzun lore satirlarini yeniden bicimlendirerek round-trip'i bozar.
+   *
+   * Satir sonu algilamasi tek bir booleandir: CRLF ve LF karisik bir girdi
+   * birebir round-trip edilmez, baskin algilanan stile (CRLF varsa CRLF)
+   * normalize edilir. Bu editorlerin davranisiyla ayni.
    */
   toString(): string {
     const out = this.doc.toString({ lineWidth: 0 })
