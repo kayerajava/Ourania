@@ -19,7 +19,7 @@ Kullanıcı: Kayra. Birincil kullanım: Baso Network (BNW) DeluxeMenus konfigür
 | Önizleme sadakati | Vanilla asset'ler | Resource pack / custom glyph / `<shift:>` v2'ye bırakıldı. |
 | Düzenleme yönü | Çift yönlü | Hem YAML metninden hem menü arayüzünden düzenlenebilir. |
 | Asset kaynağı | Mojang CDN (varsayılan) + kullanıcı jar'ı (override) | Telif temiz, sürüm uyumlu, resource pack desteğine hazır boru hattı. |
-| Yığın | Tauri v2 + React + TS + CodeMirror 6 + Tailwind | CodeMirror dekorasyon API'si satır içi renk/gradient widget'ları için Monaco'dan uygun. |
+| Yığın | Electron + React + TS + CodeMirror 6 + Tailwind + Vite | Sabit Chromium → piksel hassasiyetli canvas render'ı her makinede aynı. Asset boru hattı Node'da olgun. Rust/MSVC toolchain gerekmez. |
 | Workspace | Klasör aç | DeluxeMenus `config.yml` onlarca menüye `file:` ile referans verir; tek dosya modeli bu grafiği göremez. |
 
 ## Mimari
@@ -38,21 +38,28 @@ projeksiyonudur. Ayrı state tutulmaz, drift olmaz.
         CodeMirror metni        MenuModel → Canvas preview
 ```
 
-**Rust (Tauri backend):** dosya sistemi, Mojang CDN indirme, jar/zip okuma, PNG çıkarma, asset cache.
-Asset'ler webview'a custom protocol ile servis edilir; yüzlerce MB texture JS belleğine girmez.
+**Main process (Node):** dosya sistemi, Mojang CDN indirme, jar/zip okuma, PNG çıkarma, asset cache.
+Asset'ler renderer'a custom protocol (`protocol.handle`) ile servis edilir; yüzlerce MB texture
+renderer belleğine girmez.
 
-**Frontend:** React + TypeScript + CodeMirror 6 + Tailwind.
+**Renderer:** React + TypeScript + CodeMirror 6 + Tailwind, Vite ile derlenir.
+
+**Güvenlik:** `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`. Renderer'ın
+Node erişimi yok; main process yetenekleri preload'daki `contextBridge` üzerinden dar bir API
+olarak açılır (dosya oku/yaz, klasör aç, asset sorgula). Dosya yolları main tarafında
+workspace kökü içinde olacak şekilde doğrulanır.
 
 ## Modüller
 
 Her modül tek sorumluluk taşır, arayüzü üzerinden tüketilir, bağımsız test edilir.
 
-### `asset-provider` (Rust)
+### `asset-provider` (Node, main process)
 Minecraft asset'lerini çözer.
 - Kaynak önceliği: kullanıcı override'ı (seçilen `.minecraft` sürümü / jar) → indirilmiş cache → Mojang CDN'den indir.
 - İndirme akışı: `piston-meta.mojang.com` version manifest → version json → client jar + asset index → `resources.download.minecraft.net`.
-- Arayüz: `get_item_texture(id) -> Png`, `get_gui_sprite(name) -> Png`, `get_font_metrics() -> FontData`, `get_block_model(id) -> Model`.
-- Bağımlılık: ağ, dosya sistemi, zip.
+- Arayüz: `getItemTexture(id)`, `getGuiSprite(name)`, `getFontMetrics()`, `getBlockModel(id)`.
+- Renderer'a `ourania-asset://` custom protocol'ü ile servis edilir; renderer sadece URL kullanır.
+- Bağımlılık: `undici` (indirme), `yauzl` (jar/zip), `pngjs` (decode), fs.
 
 ### `yaml-doc` (TS)
 Yorum koruyan YAML belgesi. `yaml` paketinin Document/CST API'si üzerine ince sarmalayıcı.
@@ -155,8 +162,8 @@ DeluxeMenus dışı formatlar, slot sürükle-bırak, çoklu menü grafiği gezi
 
 ## Bilinen kısıtlar
 
-- **Toolchain:** Tauri derlemesi için Rust ve MSVC C++ build tools gerekir. Bu makinede
-  ikisi de kurulu değil (WebView2 mevcut). Kurulum yapılmadan uygulama derlenip çalıştırılamaz.
+- **Bundle boyutu:** Electron ~150–250 MB paket, boşta ~300 MB RAM. Kişisel geliştirici aracı
+  olduğu için kabul edildi; karşılığında sabit Chromium ve toolchain'siz kurulum alındı.
 - **Çift yönlü düzenleme riski:** `setIn` cerrahiliği `yaml` paketinin CST davranışına bağlıdır.
   Round-trip testi bu riski erken yakalamak için ilk yazılacak testtir.
 - **Blok render'ı:** izometrik küp yaklaşımı tüm blok modellerini (özel şekilli bloklar, örn. çit,
