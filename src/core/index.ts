@@ -7,3 +7,12 @@ export {
   type DetectKind,
   type DetectResult
 } from './menu-detect/menu-detect'
+export {
+  buildMenuModel,
+  setTitle,
+  setItemMaterial,
+  setItemDisplayName,
+  setItemLoreLine,
+  type MenuModel,
+  type MenuItemModel
+} from './menu-model/menu-model'
