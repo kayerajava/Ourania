@@ -69,7 +69,7 @@ Electron + Vite + React + TypeScript + Tailwind + Vitest kurulumu. Bu task'Ä±n Ã
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "electron": "^33.2.0",
+    "electron": "^44.2.0",
     "electron-vite": "^3.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -91,6 +91,8 @@ Electron + Vite + React + TypeScript + Tailwind + Vitest kurulumu. Bu task'Ä±n Ã
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": { "@core/*": ["src/core/*"] },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "strict": true,
@@ -133,7 +135,12 @@ export default defineConfig({
   },
   preload: {
     build: {
-      rollupOptions: { input: { index: resolve('src/preload/index.ts') } }
+      rollupOptions: {
+        input: { index: resolve('src/preload/index.ts') },
+        // Sandbox'li renderer ESM preload yukleyemez; preload CJS olmali.
+        // package.json "type": "module" oldugu icin uzanti .cjs olmak zorunda.
+        output: { format: 'cjs', entryFileNames: '[name].cjs' }
+      }
     }
   },
   renderer: {
@@ -194,7 +201,7 @@ function createWindow(): void {
     height: 900,
     show: false,
     webPreferences: {
-      preload: join(import.meta.dirname, '../preload/index.js'),
+      preload: join(import.meta.dirname, '../preload/index.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
