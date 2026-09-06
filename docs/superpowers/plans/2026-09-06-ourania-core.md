@@ -486,10 +486,17 @@ export type YamlPath = (string | number)[]
  * AST olarak tutulur; setIn yalnizca hedef dugumun degerini degistirir.
  */
 export class YamlDoc {
-  private constructor(private readonly doc: Document.Parsed) {}
+  private constructor(
+    private readonly doc: Document.Parsed,
+    /** Kaynak CRLF miydi? `yaml` LF'e normalize ettigi icin geri uygulanmali. */
+    private readonly crlf: boolean
+  ) {}
 
   static parse(text: string): YamlDoc {
-    return new YamlDoc(parseDocument(text, { keepSourceTokens: true }))
+    return new YamlDoc(
+      parseDocument(text, { keepSourceTokens: true }),
+      text.includes('\r\n')
+    )
   }
 
   get valid(): boolean {
@@ -553,9 +560,16 @@ export class YamlDoc {
    *
    * `lineWidth: 0` satir kirmayi tamamen kapatir. Varsayilan 80 karakterde
    * kirar ve uzun lore satirlarini yeniden bicimlendirerek round-trip'i bozar.
+   *
+   * `yaml` paketi CRLF'i geri donusu olmayan sekilde LF'e normalize eder.
+   * Kaynak stili `parse` sirasinda yakalanip burada geri uygulanir; aksi
+   * halde bir Windows dosyasini acip kaydetmek tum satirlari degistirir ve
+   * kullanicinin config repolarinda sahte diff uretir. Karisik satir sonu
+   * iceren girdi baskin stile normalize edilir, birebir round-trip edilmez.
    */
   toString(): string {
-    return this.doc.toString({ lineWidth: 0 })
+    const out = this.doc.toString({ lineWidth: 0 })
+    return this.crlf ? out.replace(/\n/g, '\r\n') : out
   }
 }
 ```
