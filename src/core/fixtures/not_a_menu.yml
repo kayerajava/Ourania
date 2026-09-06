@@ -1,0 +1,10 @@
+# Sunucu mesajlari
+prefix: '&8[&bSunucu&8]&r '
+messages:
+  no_permission: '&cYetkin yok.'
+  player_not_found: '&cOyuncu bulunamadi.'
+  reload_success: '&aKonfigurasyon yeniden yuklendi.'
+settings:
+  debug: false
+  language: tr
+  size: 100
