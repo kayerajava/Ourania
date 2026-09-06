@@ -11,7 +11,11 @@ export default defineConfig({
   },
   preload: {
     build: {
-      rollupOptions: { input: { index: resolve('src/preload/index.ts') } }
+      rollupOptions: {
+        input: { index: resolve('src/preload/index.ts') },
+        // Sandboxed renderers cannot load ESM preload scripts; force CommonJS.
+        output: { format: 'cjs', entryFileNames: '[name].cjs' }
+      }
     }
   },
   renderer: {
