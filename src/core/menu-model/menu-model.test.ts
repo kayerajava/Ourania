@@ -162,6 +162,45 @@ describe('menu-model yazma islemleri', () => {
   })
 })
 
+describe('menu-model item-level yazma yorumlari koruyor', () => {
+  const origLines = FIXTURE.split('\n')
+  const commentsOf = (text: string): string[] =>
+    text.split('\n').filter((l) => l.trimStart().startsWith('#'))
+  const origComments = commentsOf(FIXTURE)
+
+  const assertOnlyOneLineChanged = (after: string): void => {
+    const afterLines = after.split('\n')
+    expect(afterLines.length).toBe(origLines.length)
+    expect(commentsOf(after)).toEqual(origComments)
+    const changed = origLines.filter((l, i) => l !== afterLines[i])
+    expect(changed.length).toBe(1)
+  }
+
+  const exampleItem = (doc: YamlDoc) => {
+    const model = buildMenuModel(doc)!
+    // 'example': hem display_name hem lore listesi olan bir item.
+    return model.items.find((i) => i.key === 'example')!
+  }
+
+  it('setItemMaterial yorumlari ve satir sayisini korur', () => {
+    const doc = YamlDoc.parse(FIXTURE)
+    setItemMaterial(doc, exampleItem(doc), 'DIAMOND_BLOCK')
+    assertOnlyOneLineChanged(doc.toString())
+  })
+
+  it('setItemDisplayName (mevcut anahtar) yorumlari ve satir sayisini korur', () => {
+    const doc = YamlDoc.parse(FIXTURE)
+    setItemDisplayName(doc, exampleItem(doc), '&bYeni Isim')
+    assertOnlyOneLineChanged(doc.toString())
+  })
+
+  it('setItemLoreLine yorumlari ve satir sayisini korur', () => {
+    const doc = YamlDoc.parse(FIXTURE)
+    setItemLoreLine(doc, exampleItem(doc), 1, '&7Cooldown : &f7 Days')
+    assertOnlyOneLineChanged(doc.toString())
+  })
+})
+
 describe('menu-model bayat yol korumasi', () => {
   it('silinen item icin setItemMaterial hata firlatir ve zombi anahtar yaratmaz', () => {
     const doc = YamlDoc.parse(SIMPLE)

@@ -65,6 +65,17 @@ export class YamlDoc {
 
   setIn(path: YamlPath, value: unknown): void {
     if (path.length === 0) throw new Error('setIn: bos yol')
+    // yaml'in setIn'i eksik ara dugumleri hata yerine YENIDEN YARATIR. Bayat bir
+    // yol uzerinden korumasiz yazma, kullanicinin metin editorunde sildigi yapiyi
+    // sessizce config'ine geri dogurur. Hedefin EBEVEYNI yoksa throw et; yeni bir
+    // yaprak (mevcut bir map'e display_name eklemek gibi) ya da tek segmentli
+    // ust-duzey anahtar yaratmak mesru, onlara dokunma. deleteIn'in durusuyla ayni.
+    if (path.length > 1 && !this.doc.hasIn(path.slice(0, -1))) {
+      throw new Error(
+        `setIn: [${path.join(', ')}] yolunun ebeveyni belgede yok; ` +
+          `yazma yetim yapi yaratirdi. Model eskimis, buildMenuModel ile yeniden kurulmali.`
+      )
+    }
     this.doc.setIn(path, value)
   }
 

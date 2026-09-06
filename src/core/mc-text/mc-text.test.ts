@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseMcText } from './mc-text'
+import { parseMcText, interpolateHex } from './mc-text'
 
 describe('parseMcText — legacy', () => {
   it('duz metni tek span olarak dondurur', () => {
@@ -88,8 +88,6 @@ describe('parseMcText — hex', () => {
   })
 })
 
-import { interpolateHex } from './mc-text'
-
 describe('interpolateHex', () => {
   it('t=0 baslangic rengini verir', () => {
     expect(interpolateHex('#ff0000', '#0000ff', 0)).toBe('#ff0000')
@@ -101,6 +99,18 @@ describe('interpolateHex', () => {
 
   it('t=0.5 ortayi verir', () => {
     expect(interpolateHex('#000000', '#ffffff', 0.5)).toBe('#808080')
+  })
+
+  it('bozuk from icin hata firlatir', () => {
+    expect(() => interpolateHex('#xyz', '#0000ff', 0.5)).toThrow(/from/)
+  })
+
+  it('bozuk to icin hata firlatir', () => {
+    expect(() => interpolateHex('#ff0000', 'blue', 0.5)).toThrow(/to/)
+  })
+
+  it('buyuk harf girdiyi kabul eder ve kucuk harf cikti verir', () => {
+    expect(interpolateHex('#FF0000', '#0000FF', 0)).toBe('#ff0000')
   })
 })
 

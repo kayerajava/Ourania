@@ -88,4 +88,13 @@ items:
     const doc = YamlDoc.parse(`menu_title: '&aSadece baslik'`)
     expect(detectMenu(doc).kind).toBe('plain')
   })
+
+  it('birkac sinyale dokunan makul plugin config yanlis pozitif vermiyor', () => {
+    const result = detectMenu(fixture('near_miss_config.yml'))
+    // size (+2) + open_command (+1) + menu_type (+1) = 4, esigin (7) altinda.
+    // Bu marji sabitle: bir agirlik degisikligi bu dosyayi menuye cevirirse yakalansin.
+    expect(result.score).toBe(4)
+    expect(result.score).toBeLessThan(MENU_THRESHOLD)
+    expect(result.kind).toBe('plain')
+  })
 })

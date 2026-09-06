@@ -36,6 +36,14 @@ const TAG_FORMATS: Readonly<Record<string, FormatKey>> = {
 
 /** Iki hex rengi arasinda dogrusal ara deger. t 0..1 arasina kirpilir. */
 export function interpolateHex(from: string, to: string, t: number): string {
+  // Renk secicisi ham kullanici girdisi besliyor; bozuk girdi `#nannannan`
+  // uretip "cikti her zaman kucuk harf #rrggbb" degismezini sessizce bozuyordu.
+  const HEX6 = /^#[0-9a-f]{6}$/i
+  for (const [name, hex] of [['from', from], ['to', to]] as const) {
+    if (!HEX6.test(hex)) {
+      throw new Error(`interpolateHex: gecersiz ${name} rengi: ${JSON.stringify(hex)}`)
+    }
+  }
   const clamped = Math.min(1, Math.max(0, t))
   const parse = (hex: string): [number, number, number] => [
     parseInt(hex.slice(1, 3), 16),

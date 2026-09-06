@@ -1,4 +1,6 @@
 # Sunucu mesajlari
+# size ust duzeyde ama gecersiz (9'un kati degil): detect bunu saymamali
+size: 100
 prefix: '&8[&bSunucu&8]&r '
 messages:
   no_permission: '&cYetkin yok.'
@@ -7,4 +9,3 @@ messages:
 settings:
   debug: false
   language: tr
-  size: 100
