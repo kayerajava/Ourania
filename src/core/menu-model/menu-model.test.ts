@@ -161,3 +161,45 @@ describe('menu-model yazma islemleri', () => {
     expect(() => setItemLoreLine(doc, tek, 99, 'x')).toThrow()
   })
 })
+
+describe('menu-model bayat yol korumasi', () => {
+  it('silinen item icin setItemMaterial hata firlatir ve zombi anahtar yaratmaz', () => {
+    const doc = YamlDoc.parse(SIMPLE)
+    const model = buildMenuModel(doc)!
+    const tek = model.items.find((i) => i.key === 'tek')!
+    doc.deleteIn(['items', 'tek'])
+    expect(() => setItemMaterial(doc, tek, 'DIAMOND')).toThrow()
+    expect(doc.has(['items', 'tek'])).toBe(false)
+  })
+
+  it('silinen item icin setItemDisplayName hata firlatir', () => {
+    const doc = YamlDoc.parse(SIMPLE)
+    const model = buildMenuModel(doc)!
+    const tek = model.items.find((i) => i.key === 'tek')!
+    doc.deleteIn(['items', 'tek'])
+    expect(() => setItemDisplayName(doc, tek, '&bElmas')).toThrow()
+  })
+
+  it('silinen item icin setItemLoreLine hata firlatir', () => {
+    const doc = YamlDoc.parse(SIMPLE)
+    const model = buildMenuModel(doc)!
+    const tek = model.items.find((i) => i.key === 'tek')!
+    doc.deleteIn(['items', 'tek'])
+    expect(() => setItemLoreLine(doc, tek, 0, '&7Degisti')).toThrow()
+  })
+
+  it('menu_title silinince setTitle hata firlatir', () => {
+    const doc = YamlDoc.parse(SIMPLE)
+    const model = buildMenuModel(doc)!
+    doc.deleteIn(['menu_title'])
+    expect(() => setTitle(doc, model, '&cYeni')).toThrow()
+  })
+
+  it('display_name olmayan mevcut item icin setItemDisplayName anahtari olusturur', () => {
+    const doc = YamlDoc.parse(SIMPLE)
+    const model = buildMenuModel(doc)!
+    const cok = model.items.find((i) => i.key === 'cok')!
+    setItemDisplayName(doc, cok, '&bYeni')
+    expect(doc.getIn(['items', 'cok', 'display_name'])).toBe('&bYeni')
+  })
+})

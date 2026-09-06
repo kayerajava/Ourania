@@ -98,16 +98,41 @@ export function buildMenuModel(doc: YamlDoc): MenuModel | null {
     items,
     paths: {
       title: ['menu_title'],
-      size: typeof rawSize === 'number' ? ['size'] : ['rows']
+      size:
+        typeof rawSize === 'number'
+          ? ['size']
+          : typeof rawRows === 'number'
+            ? ['rows']
+            : ['size']
     }
   }
 }
 
+/**
+ * Model bir anlik goruntu. `yaml`'in setIn'i eksik ara dugumleri hata yerine
+ * yeniden yaratir; bu yuzden bayat bir yol uzerinden korumasiz yazma, kullanici
+ * metin editorunde sildigi yapiyi sessizce config'ine geri dogurur. Sahibi
+ * duran container'i (yaprak degil -- yaprak yaratmak mesru) dogrula, yoksa
+ * throw et. deleteIn'in mevcut durusuyla ayni.
+ */
+function assertContainer(doc: YamlDoc, path: YamlPath): void {
+  if (!doc.has(path)) {
+    throw new Error(
+      `Bayat yol: [${path.join(', ')}] belgede yok. Model eskimis, ` +
+        `buildMenuModel ile yeniden kurulmali.`
+    )
+  }
+}
+
+const itemContainer = (item: MenuItemModel): YamlPath => ['items', item.key]
+
 export function setTitle(doc: YamlDoc, model: MenuModel, value: string): void {
+  assertContainer(doc, model.paths.title)
   doc.setIn(model.paths.title, value)
 }
 
 export function setItemMaterial(doc: YamlDoc, item: MenuItemModel, value: string): void {
+  assertContainer(doc, itemContainer(item))
   doc.setIn(item.paths.material, value)
 }
 
@@ -116,6 +141,7 @@ export function setItemDisplayName(
   item: MenuItemModel,
   value: string
 ): void {
+  assertContainer(doc, itemContainer(item))
   doc.setIn(item.paths.displayName, value)
 }
 
@@ -130,5 +156,6 @@ export function setItemLoreLine(
       `setItemLoreLine: gecersiz indeks ${index}, lore uzunlugu ${item.lore.length}`
     )
   }
+  assertContainer(doc, itemContainer(item))
   doc.setIn([...item.paths.lore, index], value)
 }
