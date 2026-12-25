@@ -1,0 +1,174 @@
+# Örnek ada menüsü. Yalnız vanilla eşya kullanır, kaynak paketi istemez.
+# Komutlar ve placeholder'lar örnektir, kendi eklentilerine göre değiştir.
+menu_title: '&#1B2A6B&lAda'
+open_command:
+- menu
+- adamenu
+size: 54
+items:
+  profil:
+    material: head-%player_name%
+    slot: 4
+    display_name: '&#5CC8FF&l%player_name%'
+    lore:
+    - ''
+    - '&#A7B0C0Ada seviyesi &#FFFFFF%ada_level%'
+    - '&#A7B0C0Bakiye &#FFD166%vault_eco_balance_formatted%'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFProfilini aç'
+    left_click_commands:
+    - '[close]'
+    - '[player] profil'
+  ada:
+    material: GRASS_BLOCK
+    slot: 20
+    display_name: '&#8BE08B&lAdan'
+    lore:
+    - ''
+    - '&#A7B0C0Adana ışınlan ya da'
+    - '&#A7B0C0ilk adanı kur.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFAdana git'
+    left_click_commands:
+    - '[close]'
+    - '[player] ada'
+  gorevler:
+    material: WRITABLE_BOOK
+    slot: 22
+    display_name: '&#FFD166&lGörevler'
+    lore:
+    - ''
+    - '&#A7B0C0Her gün yenilenen üç görev,'
+    - '&#A7B0C0bitirene sandık anahtarı.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFGörevlere bak'
+    left_click_commands:
+    - '[close]'
+    - '[player] gorevler'
+  market:
+    material: EMERALD
+    slot: 24
+    display_name: '&#5EE6A8&lMarket'
+    lore:
+    - ''
+    - '&#A7B0C0Topladıklarını sat,'
+    - '&#A7B0C0eksiklerini al.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFMarkete gir'
+    left_click_commands:
+    - '[close]'
+    - '[player] market'
+  yukseltme:
+    material: AMETHYST_CLUSTER
+    slot: 28
+    display_name: '&#C79BFF&lYükseltmeler'
+    lore:
+    - ''
+    - '&#A7B0C0Ada sınırı, üretici ve'
+    - '&#A7B0C0üye sayısını büyüt.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFAdanı geliştir'
+    left_click_commands:
+    - '[close]'
+    - '[player] ada yukselt'
+  uyeler:
+    material: CAKE
+    slot: 30
+    display_name: '&#FF9EC4&lÜyeler'
+    lore:
+    - ''
+    - '&#A7B0C0Arkadaşlarını davet et,'
+    - '&#A7B0C0yetkilerini ayarla.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFÜyeleri yönet'
+    left_click_commands:
+    - '[close]'
+    - '[player] ada uyeler'
+  isinlan:
+    material: ENDER_PEARL
+    slot: 32
+    display_name: '&#4FD6C9&lIşınlan'
+    lore:
+    - ''
+    - '&#A7B0C0Arena, maden, balıkçı köyü'
+    - '&#A7B0C0ve bütün etkinlikler.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFNereye gideceğini seç'
+    left_click_commands:
+    - '[close]'
+    - '[player] warp'
+  siralama:
+    material: NETHER_STAR
+    slot: 34
+    display_name: '&#FFF3B0&lSıralama'
+    lore:
+    - ''
+    - '&#A7B0C0Sezonun en iyi adaları.'
+    - '&#A7B0C0İlk üç ada ödül alır.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFSıralamayı aç'
+    left_click_commands:
+    - '[close]'
+    - '[player] ada top'
+  ayarlar:
+    material: COMPARATOR
+    slot: 48
+    display_name: '&#A7B0C0&lAyarlar'
+    lore:
+    - ''
+    - '&#A7B0C0Sohbet, bildirim ve'
+    - '&#A7B0C0görünürlük seçenekleri.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFAyarları aç'
+    left_click_commands:
+    - '[close]'
+    - '[player] ayarlar'
+  odul:
+    material: CHEST_MINECART
+    slot: 50
+    display_name: '&#FFB454&lGünlük ödül'
+    lore:
+    - ''
+    - '&#A7B0C0Her gün gir, seri bozulmadıkça'
+    - '&#A7B0C0ödülün büyüsün.'
+    - ''
+    - '&#5CC8FF▶ &#FFFFFFÖdülünü al'
+    left_click_commands:
+    - '[close]'
+    - '[player] gunluk'
+  kapat:
+    material: BARRIER
+    slot: 49
+    display_name: '&#FF6B6B&lKapat'
+    left_click_commands:
+    - '[close]'
+  kose:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+    - 0
+    - 1
+    - 7
+    - 8
+    - 9
+    - 17
+    - 36
+    - 44
+    - 45
+    - 46
+    - 52
+    - 53
+    display_name: ' '
+  kenar:
+    material: BLUE_STAINED_GLASS_PANE
+    slots:
+    - 2
+    - 3
+    - 5
+    - 6
+    - 18
+    - 26
+    - 27
+    - 35
+    - 47
+    - 51
+    display_name: ' '

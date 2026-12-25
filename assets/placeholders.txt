@@ -1,0 +1,3726 @@
+# Advancements
+%advancements_<advancement>%
+%advancements_player_<player>;<advancement>%
+%advancements_list%
+%advancements_list_<command>%
+%advancements_playerList_<player>%
+%advancements_playerList_<player>,<command>%
+%advancements_listFormat%
+%advancements_playerListFormat_<player>%
+%advancements_completedAmount%
+%advancements_completedAmount_<category>%
+%advancements_playerCompletedAmount_<player>%
+%advancements_playerCompletedAmount_<player>,<category>%
+%advancements_remainingAmount%
+%advancements_remainingAmount_<category>%
+%advancements_playerRemainingAmount_<player>%
+%advancements_playerRemainingAmount_<player>,<category>%
+# Animations
+%animations_<tag>Text</tag>%
+%animations_<tag option>Text</tag>%
+%animations_<tag option=:value>Text</tag>%
+# Armor
+%armor_amount_SLOT%
+%armor_color_(red/green/blue/hex)_SLOT%
+%armor_durability_(left/max)_SLOT%
+%armor_has_SLOT%
+%armor_material_SLOT%
+%armor_maxamount_SLOT%
+# ASCII
+%ascii_<value>%
+%ascii_37%
+# Attribute
+%attribute_player_has_<attribute>%
+%attribute_player_baseValue_<attribute>%
+%attribute_player_value_<attribute>%
+%attribute_player_defaultValue_<attribute>%
+# BungeeCord
+%bungee_total%
+%bungee_<servername>%
+# CalculateNumbers
+%number_numbervalue,tool:{a placeholder from your ranking plugin}%
+%number_numbervalue,decimal,tool:{a placeholder from your ranking plugin}%
+%number_numbervalue,armor:{a placeholder from your ranking plugin}%
+%number_numbervalue,decimal,armor:{a placeholder from your ranking plugin}%
+# CheckItem
+%checkitem_<modifier1>,<modifier2>,<...>%
+%checkitem_amount_<modifier1>,<modifier2>,<...>%
+%checkitem_remove_<modifier1>,<modifier2>,<...>%
+%checkitem_amount_remove_<...>%
+%checkitem_give_<modifier1>,<modifier2>,<...>%
+%checkitem_getinfo:<slot>_<modifier1>,<modifier2>,<...>%
+%checkitem_mat:stone,strict%
+%checkitem_nbtstrings:PublicBukkitValues..executableitems:ei-id=Free_Money%
+# CooldownBar
+%cooldownbar_{placeholder}%
+%cooldownbar_{placeholder}_p:<PassedTimeSymbol>%
+%cooldownbar_{placeholder}_i:<InProgressSymbol>%
+%cooldownbar_{placeholder}_r:<RemainingSymbol>%
+%cooldownbar_{placeholder}_l:<Maxlength>%
+%cooldownbar_{placeholder}_c:<MainCooldown>%
+%cooldownbar_{placeholder}_rdy:<ReadyText>%
+%cooldownbar_{essentials_kit_time_until_available_tools}_p:&a■_i:&e■_r:&7■_l:5_c:100_rdy:&aReadytoclaim!%
+%cooldownbar_percentage_{placeholder}%
+%cooldownbar_percentage_{placeholder}_c:<MainCooldown>%
+%cooldownbar_percentage_{placeholder}_d:<AmountOfDecimal>%
+%cooldownbar_percentage_{essentials_kit_time_until_available_tools}_c:120_d:0%
+# Distance
+%distance_x1,y1,z1[,x2,y2,z2][,decimals]%
+%distance_player1[,player2][,decimals]%
+%distance_player[,x,y,z][,decimals]%
+%distance_UUID1[,UUID2][,decimals]%
+# Enchantment
+%enchantment_list%
+%enchantment_listLF%
+%enchantment_roman_list%
+%enchantment_roman_listLF%
+%enchantment_<enchantment_name>_level%
+%enchantment_<enchantment_name>_total%
+# Formatter
+%formatter_number_format_<number>%
+%formatter_number_format_[locale]:[pattern]_<number>%
+%formatter_number_from:<timeunit>_to:<timeunit>_<number>%
+%formatter_number_round_<number>%
+%formatter_number_round_[precision]:[roundingmode]_<number>%
+%formatter_number_shorten_<number>%
+%formatter_number_shorten_<rounding_mode>_<number>%
+%formatter_number_time_<number>%
+%formatter_number_time_<timeunit>_<number>%
+%formatter_text_capitalize_<text>%
+%formatter_text_capitalize_<option>_<text>%
+%formatter_text_length_<text>%
+%formatter_text_lowercase_<text>%
+%formatter_text_replace_[target]_[replacement]_<text>%
+%formatter_text_substring_[start]:[end]_<text>%
+%formatter_text_uppercase_<text>%
+# GraalJS
+%graaljs_<your_placeholder_identifier>%
+%graaljs_<your_placeholder_identifier>_arg1%
+%graaljs_<your_placeholder_identifier>_arg1,arg2,arg3%
+# Javascript
+%javascript_<your placeholder identifier>%
+# ListPlayers
+%listplayers_with_perm_<permission>%
+%listplayers_in_world_<worldname>%
+# LocalTime
+%localtime_time%
+%localtime_time_<SimpleDateFormat>%
+%localtime_timezone_<TimeZoneID>%
+%localtime_timezone_<TimeZoneID>,<SimpleDateFormat>%
+# Math
+%math_<expression>%
+%math_[precision]:[rounding]_<expression>%
+# MVdW Placeholders
+%mvdw_<placeholder without {}>%
+# MySQL
+%mysql_<key>%
+# MySQLTokens
+%mysqltokens_tokens%
+# NumberFormatter
+%nf_<format>[:locale]_<other_placeholder>%
+%other_placeholder%
+# OtherPlayer
+%otherplayer_displayname_<player>%
+%otherplayer_gamemode_<player>%
+%otherplayer_hasperm_<player>_perm_<permission.string>%
+%otherplayer_haspotioneffect_<player>_effect_<effect_name>%
+%otherplayer_health_<player>%
+%otherplayer_hunger_<player>%
+%otherplayer_iteminhand_<player>%
+%otherplayer_ip_<player>%
+%otherplayer_level_<player>%
+%otherplayer_locx_<player>%
+%otherplayer_locy_<player>%
+%otherplayer_locz_<player>%
+%otherplayer_oxygen_<player>%
+%otherplayer_spells_<player>%
+%otherplayer_uuid_<player>%
+%otherplayer_world_<player>%
+# ParseNear
+%parsenear_<placeholder_without_percent_signs>%
+%parsenear_<radius>_<placeholder_without_percent_signs>%
+# ParseOther
+%parseother_{username}_{placeholder_without_percent_signs}%
+%parseother_unsafe_{placeholder_for_username}_{placeholder_without_percent_signs}%
+%parseother_{uuid}_{placeholder_without_percent_signs}%
+%parseother_unsafe_{placeholder_for_uuid}_{placeholder_without_percent_signs}%
+# Pinger
+%pinger_gameversion_testplugins.com:25565%
+%pinger_version_testplugins.com:25565%
+%pinger_online_testplugins.com:25565%
+%pinger_isonline_testplugins.com:25565%
+%pinger_max_testplugins.com:25565%
+%pinger_players_testplugins.com:25565%
+%pinger_motd_testplugins.com:25565%
+%pinger_pingversion_testplugins.com:25565%
+# Player
+%player_allow_flight%
+%player_armor_helmet_name%
+%player_armor_helmet_data%
+%player_armor_helmet_durability%
+%player_armor_chestplate_name%
+%player_armor_chestplate_data%
+%player_armor_chestplate_durability%
+%player_armor_leggings_name%
+%player_armor_leggings_data%
+%player_armor_leggings_durability%
+%player_armor_boots_name%
+%player_armor_boots_data%
+%player_armor_boots_durability%
+%player_bed_x%
+%player_bed_y%
+%player_bed_z%
+%player_bed_world%
+%player_biome%
+%player_biome_capitalized%
+%player_block_underneath%
+%player_can_pickup_items%
+%player_colored_ping%
+%player_compass_world%
+%player_compass_x%
+%player_compass_y%
+%player_compass_z%
+%player_custom_name%
+%player_current_exp%
+%player_direction%
+%player_direction_xz%
+%player_displayname%
+%player_list_name%
+%player_exp%
+%player_exp_to_level%
+%player_first_join_date%
+%player_first_played%
+%player_first_join%
+%player_first_played_formatted%
+%player_fly_speed%
+%player_food_level%
+%player_gamemode%
+%player_has_empty_slot%
+%player_has_played_before%
+%player_empty_slots%
+%player_has_health_boost%
+%player_has_potioneffect_<effect>%
+%player_has_permission_<permission>%
+%player_health%
+%player_health_boost%
+%player_health_rounded%
+%player_health_scale%
+%player_ip%
+%player_online%
+%player_is_whitelisted%
+%player_is_banned%
+%player_is_flying%
+%player_is_sneaking%
+%player_is_sprinting%
+%player_is_sleeping%
+%player_is_inside_vehicle%
+%player_is_op%
+%player_item_in_hand%
+%player_item_in_hand_name%
+%player_item_in_hand_data%
+%player_item_in_hand_durability%
+%player_item_in_hand_level_<enchantment>%
+%player_item_in_offhand%
+%player_item_in_offhand_name%
+%player_item_in_offhand_data%
+%player_item_in_offhand_durability%
+%player_item_in_offhand_level_<enchantment>%
+%player_locale%
+%player_locale_display_name%
+%player_locale_short%
+%player_locale_country%
+%player_locale_display_country%
+%player_last_damage%
+%player_last_played%
+%player_last_join%
+%player_last_played_formatted%
+%player_last_join_date%
+%player_level%
+%player_light_level%
+%player_max_air%
+%player_max_health%
+%player_max_health_rounded%
+%player_max_no_damage_ticks%
+%player_minutes_lived%
+%player_name%
+%player_no_damage_ticks%
+%player_ping%
+%player_ping_<playername>%
+%player_remaining_air%
+%player_saturation%
+%player_seconds_lived%
+%player_sleep_ticks%
+%player_thunder_duration%
+%player_ticks_lived%
+%player_time%
+%player_time_offset%
+%player_total_exp%
+%player_uuid%
+%player_walk_speed%
+%player_weather_duration%
+%player_world%
+%player_world_type%
+%player_world_time_12%
+%player_world_time_24%
+%player_x%
+%player_y%
+%player_z%
+%player_yaw%
+%player_pitch%
+%player_absorption%
+# PlayerList
+%playerlist_<listName>_<list|amount|#>%
+# Plugin
+%plugin_isenabled_<plugin name>%
+%plugin_isdisabled_<plugin name>%
+%plugin_exists_<plugin name>%
+# Progress
+%progress_bar_{placeholder}%
+%progress_bar_{placeholder}_c:<completed Symbol>%
+%progress_bar_{placeholder}_p:<progress Symbol>%
+%progress_bar_{placeholder}_r:<remaining Symbol>%
+%progress_bar_{placeholder}_l:<max length>%
+%progress_bar_{placeholder}_m:<max value>%
+%progress_bar_{placeholder}_fullbar:<text>%
+%progress_bar_{placeholder}_c:&a■_p:&e■_r:&7■_l:10_m:100_fullbar:&aCompleted!%
+# RainbowColor
+%RainbowColor_<Text>%
+%RainbowColor_custom_<Color 1>,<Color 2>,<etc>_<Text>%
+%RainbowColor_custom_a,f,e,b_This is an example%
+# RandomColor
+%randomcolor_all%
+%randomcolor_color%
+%randomcolor_combined%
+%randomcolor_format%
+%randomcolor_selected_<option1,option2,option3,...>%
+# RandomNumber
+%randomnumber_value%
+%randomnumber_value_scale%
+%randomnumber_value_min_max%
+%randomnumber_value_min_max_scale%
+# RedisBungee
+%redisbungee_total%
+%redisbungee_<servername>%
+# RelCon
+%rel_relcon_player_<permission>_<text1>_[text2]%
+%rel_relcon_player_<permission>_<text1>%
+%rel_relcon_viewer_<permission>_<text1>_[text2]%
+%rel_relcon_viewer_<permission>_<text1>%
+# RNG
+%rng_online_player%
+%rng_random%
+%rng_<minimum>,<maximum>%
+# Reparser
+%reparser_<text>%
+# ScoreboardObjectives
+%objective_displayname_{<obj-name>}%
+%objective_score_{<obj-name>}%
+%objective_score_{<obj-name>}_{[otherEntry]}%
+%objective_scorep_{<obj-name>}%
+%objective_scorep_{<obj-name>}_{[otherPlayer]}%
+%objective_scoreposhigh_{<obj-name>}_{<#>}%
+%objective_scoreposlow_{<obj-name>}_{<#>}%
+%objective_entryposhigh_{<obj-name>}_{<#>}%
+%objective_entryposlow_{<obj-name>}_{<#>}%
+# Server
+%server_name%
+%server_online%
+%server_version%
+%server_max_players%
+%server_unique_joins%
+%server_uptime%
+%server_ram_used%
+%server_ram_free%
+%server_ram_total%
+%server_ram_max%
+%server_tps%
+%server_tps_1%
+%server_tps_5%
+%server_tps_15%
+%server_tps_1_colored%
+%server_tps_5_colored%
+%server_tps_15_colored%
+%server_online_<world>%
+%server_has_whitelist%
+%server_total_chunks%
+%server_total_living_entities%
+%server_total_entities%
+%server_time_<SimpleDateFormat>%
+%server_countdown_<SimpleDateFormat>_<time>%
+%server_countdown_dd.MM.yyyy_01.01.2020%
+# Shortcut
+%shortcut_<filename>%
+%shortcut_<filename>:<replacement1>:replacement2>:...%
+# Sound
+%sound_<sound>-<volume>-<pitch>%
+%sound_all_<sound>-<volume>-<pitch>%
+# SpeedPerSec
+%speedpersec_blockbreak%
+%speedpersec_blockplace%
+%speedpersec_speed%
+%speedpersec_expcollected%
+%speedpersec_damaging%
+%speedpersec_hurting%
+%speedpersec_clicking%
+# Statistic
+%statistic_<StatisticType>%
+%statistic_mine_block:<material>%
+%statistic_use_item:<Item Material>%
+%statistic_break_item:<Item Material>%
+%statistic_craft_item:<Item Material>%
+%statistic_kill_entity:<MobType>%
+%statistic_entity_killed_by:<MobType>%
+%statistic_mob_kills%
+%statistic_mine_block%
+%statistic_use_item%
+%statistic_break_item%
+%statistic_craft_item%
+%statistic_ticks_played%
+%statistic_seconds_played%
+%statistic_minutes_played%
+%statistic_hours_played%
+%statistic_days_played%
+%statistic_time_played%
+%statistic_time_played:seconds%
+%statistic_time_played:minutes%
+%statistic_time_played:hours%
+%statistic_time_played:days%
+%statistic_animals_bred%
+%statistic_armor_cleaned%
+%statistic_banner_cleaned%
+%statistic_beacon_interacted%
+%statistic_boat_one_cm%
+%statistic_brewingstand_interaction%
+%statistic_cake_slices_eaten%
+%statistic_cauldron_filled%
+%statistic_cauldron_used%
+%statistic_chest_opened%
+%statistic_climb_one_cm%
+%statistic_crafting_table_interaction%
+%statistic_crouch_one_cm%
+%statistic_damage_dealt%
+%statistic_damage_taken%
+%statistic_deaths%
+%statistic_dispenser_inspected%
+%statistic_dive_one_cm%
+%statistic_drop%
+%statistic_dropper_inspected%
+%statistic_enderchest_opened%
+%statistic_fall_one_cm%
+%statistic_fish_caught%
+%statistic_flower_potted%
+%statistic_fly_one_cm%
+%statistic_furnace_interaction%
+%statistic_hopper_inspected%
+%statistic_horse_one_cm%
+%statistic_item_enchanted%
+%statistic_jump%
+%statistic_junk_fished%
+%statistic_leave_game%
+%statistic_minecart_one_cm%
+%statistic_noteblock_played%
+%statistic_noteblock_tuned%
+%statistic_pig_one_cm%
+%statistic_player_kills%
+%statistic_record_played%
+%statistic_sprint_one_cm%
+%statistic_swim_one_cm%
+%statistic_talked_to_villager%
+%statistic_time_since_death%
+%statistic_ticks_since_death%
+%statistic_seconds_since_death%
+%statistic_minutes_since_death%
+%statistic_hours_since_death%
+%statistic_days_since_death%
+%statistic_traded_with_villager%
+%statistic_trapped_chest_triggered%
+%statistic_walk_one_cm%
+%statistic_sleep_in_bed%
+%statistic_sneak_time%
+%statistic_aviate_one_cm%
+# String
+%string_equals_<string>_<match>%
+%string_equalsIgnoreCase_<string>_<match>%
+%string_contains_<string>_<match>%
+%string_containsIgnoreCase_<string>_<match>%
+%string_charAt_<index>_<string>%
+%string_indexOf_<string>_<match>%
+%string_lastIndexOf_<string>_<match>%
+%string_substring_<startIndex>_<string>%
+%string_substring_<startIndex>,<endIndex>_<string>%
+%string_shuffle_<string>%
+%string_uppercase_<string>%
+%string_lowercase_<string>%
+%string_sentencecase_<string>%
+%string_capitalize_<string>%
+%string_length_<string>%
+%string_random_<string1>,<string2>,<string3>,<etc>%
+%string_replaceCharacters_<configuration>_<string>%
+%string_alternateuppercase_<string>%
+%string_startswith_<string>_<match>%
+%string_endswith_<string>_<match>%
+%string_trim_<string>%
+%string_occurences_count_<string>_<match>%
+# Team
+%team_color%
+%team_prefix%
+# Teams
+%team_suffix%
+%team_name%
+# Unicode
+%unicode_<hex value>%
+%unicode_1000%
+# UnixTime
+%unixtime_[UNIX]_[DateTimeFormat]%
+%unixtime_1750277249389_dd.MM.yyyy-HH:mm:ss%
+# World
+%world_biome%
+%world_nearbyEntities_<radius>%
+%world_total%
+%world_name_<world>%
+%world_seed_<world>%
+%world_sealevel_<world>%
+%world_time_<world>%
+%world_timein12_<world>%
+%world_canpvp_<world>%
+%world_thunder_<world>%
+%world_animalallowed_<world>%
+%world_monsterallowed_<world>%
+%world_difficulty_<world>%
+%world_players_<world>%
+%world_players_<group>_<world>%
+%world_haspermission_<permission>_<world>%
+%world_playerexist_<player>_<world>%
+%world_isgamerule_<gamerule>_<world>%
+%world_recentjoin_<world>%
+%world_recentquit_<world>%
+%world_totalbalance_<world>%
+# AAC
+%aac_ping%
+%aac_player%
+%aac_tps%
+%aac_world%
+%aac_vl_<check>%
+# AbstractMenus
+%hanim_:<animation_name>:<unique_id>%
+%var_:<variable_name>[:<default_value>]%
+%var_:<player>.<variable_name>[:<default_value>]%
+%varp_:<variable_name>[:<default_value>]%
+%vart_:<variable_name>%
+%varpt_:<variable_name>%
+# AcidIsland
+%acidisland_level%
+%acidisland_island_x%
+%acidisland_island_y%
+%acidisland_island_z%
+%acidisland_island_world%
+%acidisland_team_size%
+%acidisland_coop_islands%
+# AcidIslandRate
+%acidislandrate_top_rated_player%
+%acidislandrate_top_rated_amount%
+%acidislandrate_total_ratings_server%
+%acidislandrate_total_ratings_player%
+# Advanced Abilities
+%advancedabilities_<ability_name>_level%
+%advancedabilities_<ability_name>_bar%
+%advancedabilities_player_class%
+%advancedabilities_mana%
+%advancedabilities_max_mana%
+%advancedabilities_max_abilities_limit%
+%advancedabilities_selected_abilities%
+# Advanced Achievements
+%aach_achievements%
+%aach_achievements_percentage%
+%aach_total_achievements%
+%aach_connections%
+%aach_deaths%
+%aach_arrows%
+%aach_snowballs%
+%aach_eggs%
+%aach_fish%
+%aach_treasures%
+%aach_itembreaks%
+%aach_eatenitems%
+%aach_shear%
+%aach_milk%
+%aach_lavabuckets%
+%aach_waterbuckets%
+%aach_trades%
+%aach_anvilsused%
+%aach_enchantments%
+%aach_beds%
+%aach_maxlevel%
+%aach_consumedpotions%
+%aach_playedtime%
+%aach_itemdrops%
+%aach_itempickups%
+%aach_hoeplowings%
+%aach_fertilising%
+%aach_taming%
+%aach_brewing%
+%aach_fireworks%
+%aach_musicdiscs%
+%aach_enderpearls%
+%aach_smelting%
+%aach_petmastergive%
+%aach_petmasterreceive%
+%aach_distancefoot%
+%aach_distancepig%
+%aach_distancehorse%
+%aach_distanceminecart%
+%aach_distanceboat%
+%aach_distancegliding%
+%aach_distancellama%
+%aach_distancesneaking%
+%aach_raidswon%
+%aach_riptides%
+%aach_advancementscompleted%
+%aach_places_[blockname]%
+%aach_places_dirt%
+%aach_breaks_[blockname]%
+%aach_breaks_stone%
+%aach_kills_[entityname]%
+%aach_kills_zombie%
+%aach_targetsshot_[targetname]%
+%aach_targetsshot_zombie%
+%aach_crafts_[itemname]%
+%aach_crafts_bread%
+%aach_breeding_[entityname]%
+%aach_breeding_pig%
+%aach_playercommands_[command]%
+%aach_playercommands_aach list%
+%aach_custom_[customname]%
+%aach_custom_votes%
+%aach_jobsreborn_[job]%
+%aach_jobsreborn_hunter%
+%aach_total_connections%
+%aach_total_deaths%
+%aach_total_arrows%
+%aach_total_snowballs%
+%aach_total_eggs%
+%aach_total_fish%
+%aach_total_treasures%
+%aach_total_itembreaks%
+%aach_total_eatenitems%
+%aach_total_shear%
+%aach_total_milk%
+%aach_total_lavabuckets%
+%aach_total_waterbuckets%
+%aach_total_trades%
+%aach_total_anvilsused%
+%aach_total_enchantments%
+%aach_total_beds%
+%aach_total_maxlevel%
+%aach_total_consumedpotions%
+%aach_total_playedtime%
+%aach_total_itemdrops%
+%aach_total_itempickups%
+%aach_total_hoeplowings%
+%aach_total_fertilising%
+%aach_total_taming%
+%aach_total_brewing%
+%aach_total_fireworks%
+%aach_total_musicdiscs%
+%aach_total_enderpearls%
+%aach_total_smelting%
+%aach_total_petmastergive%
+%aach_total_petmasterreceive%
+%aach_total_distancefoot%
+%aach_total_distancepig%
+%aach_total_distancehorse%
+%aach_total_distanceminecart%
+%aach_total_distanceboat%
+%aach_total_distancegliding%
+%aach_total_distancellama%
+%aach_total_distancesneaking%
+%aach_total_raidswon%
+%aach_total_riptides%
+%aach_total_advancementscompleted%
+%aach_total_places%
+%aach_total_breaks%
+%aach_total_kills%
+%aach_total_targetsshot%
+%aach_total_crafts%
+%aach_total_breeding%
+%aach_total_playercommands%
+%aach_total_custom%
+%aach_total_commands%
+%aach_total_jobsreborn%
+# AdvancedAFK
+%aafk_prefix_tablist%
+%aafk_prefix_playertag%
+# AdvancedCustomMenu+
+%advancedcustommenu_total%
+%advancedcustommenu_name%
+%advancedcustommenu_items%
+# AdvancedLottery
+%advancedlottery_time%
+%advancedlottery_tickets_bought%
+%advancedlottery_money%
+# AdvancedModReq
+%advancedmodreq_flagged%
+%advancedmodreq_flagged_closed%
+%advancedmodreq_flagged_open%
+%advancedmodreq_total%
+%advancedmodreq_total_claimed%
+%advancedmodreq_total_closed%
+%advancedmodreq_total_open%
+%advancedmodreq_total_player%
+%advancedmodreq_total_player_closed%
+%advancedmodreq_total_player_open%
+%advancedmodreq_unflagged%
+%advancedmodreq_unflagged_closed%
+%advancedmodreq_unflagged_open%
+# AdvancedServerList
+%asl_favicon%
+%asl_motd%
+%asl_playercount_extraplayers%
+%asl_playercount_hideplayers%
+%asl_playercount_hideplayershover%
+%asl_playercount_hover%
+%asl_playercount_maxplayers%
+%asl_playercount_onlineplayers%
+%asl_playercount_text%
+%asl_server_playersmax%
+# AevorinReports
+%reports_submitted%
+%reports_pending_submitted%
+%reports_resolved_submitted%
+%reports_valid_submitted%
+%reports_rejected_submitted%
+%reports_against%
+%reports_pending_against%
+%reports_resolved_against%
+%reports_rejected_against%
+%reports_last_submitted_date%
+%reports_last_against_date%
+%reports_submitted_by_<player>%
+%reports_pending_submitted_by_<player>%
+%reports_resolved_submitted_by_<player>%
+%reports_valid_submitted_by_<player>%
+%reports_rejected_submitted_by_<player>%
+%reports_against_<player>%
+%reports_pending_against_<player>%
+%reports_resolved_against_<player>%
+%reports_rejected_against_<player>%
+%reports_total%
+%reports_total_pending%
+%reports_total_resolved%
+%reports_total_rejected%
+%reports_total_on_<server>%
+%reports_total_pending_on_<server>%
+%reports_total_resolved_on_<server>%
+%reports_total_rejected_on_<server>%
+# ajLeaderboards
+%ajlb_position_<board>_<type>%
+%ajlb_value_<board>_<type>%
+%ajlb_value_<board>_<type>_formatted%
+%ajlb_value_<board>_<type>_time%
+%ajlb_value_<board>_<type>_raw%
+%ajlb_lb_<board>_<number>_<type>_name%
+%ajlb_lb_<board>_<number>_<type>_value%
+%ajlb_lb_<board>_<number>_<type>_time%
+%ajlb_lb_<board>_<number>_<type>_rawvalue%
+%ajlb_lb_<board>_<number>_<type>_value_formatted%
+%ajlb_lb_<board>_<number>_<type>_prefix%
+%ajlb_lb_<board>_<number>_<type>_suffix%
+%ajlb_lb_<board>_<number>_<type>_color%
+# ajParkour
+%ajpk_stats_top_name_<number>%
+%ajpk_stats_top_name_<number>_<area>%
+%ajpk_stats_top_score_<number>%
+%ajpk_stats_top_score_<number>_<area>%
+%ajpk_stats_top_time_<number>%
+%ajpk_stats_highscore%
+%ajpk_stats_highscore_<area>%
+%ajpk_current%
+%ajpk_jumping%
+# AlonsoLevels
+%alonsolevels_developer%
+%alonsolevels_empty_progress_bar%
+%alonsolevels_experience%
+%alonsolevels_experience_format%
+%alonsolevels_experience_in_current_level%
+%alonsolevels_experience_to_level_up%
+%alonsolevels_experience_to_level_up_format%
+%alonsolevels_level%
+%alonsolevels_level_format%
+%alonsolevels_progress%
+%alonsolevels_progress_bar%
+%alonsolevels_progress_bar_format%
+%alonsolevels_progress_format%
+%alonsolevels_progress_stripped%
+%alonsolevels_progress_stripped_format%
+%alonsolevels_progress_percent%
+%alonsolevels_progress_percent_format%
+%alonsolevels_reqiored_experience_in_current_level%
+%alonsolevels_version%
+# AngelChest
+%angelchest_activechests%
+%angelchest_price%
+%angelchest_price_teleport%
+%angelchest_price_fetch%
+%angelchest_price_open%
+%angelchest_enabled%
+%angelchest_isactive_<ID>%
+%angelchest_time_<ID>%
+%angelchest_x_<ID>%
+%angelchest_y_<ID>%
+%angelchest_z_<ID>%
+%angelchest_world_<ID>%
+# Animated Menu
+%animatedmenu_motd_<ip>[_port]%
+%animatedmenu_status_<ip>[_port]_<onlinemessage>_<offlinemessage>%
+%animatedmenu_status_testplugins.com_&aOnline_&cOffline%
+%animatedmenu_status_testplugins.com_25565_&aOnline_&cOffline%
+# AntiCombatLogging
+%acl_tagged%
+%acl_remaining%
+%acl_tagged_time%
+# AParkour
+%aparkour_ct%
+%aparkour_ctf%
+%aparkour_lt_<parkourID>%
+%aparkour_ltf_<parkourID>%
+%aparkour_bt_<parkourID>%
+%aparkour_btf_<parkourID>%
+# ASkyBlock
+%askyblock_level%
+%askyblock_island_y%
+%askyblock_island_z%
+%askyblock_island_world%
+%askyblock_team_size%
+%askyblock_coop_islands%
+%askyblock_has_island%
+%askyblock_owner%
+# AsyncKeepAlive
+%asynckeepalive_ping%
+# Ath
+%ath_date%
+%ath_count%
+# AutoPickup
+%autopickup_pickup%
+%autopickup_autosell%
+%autopickup_autoplanting%
+%autopickup_autosmelt%
+%autopickup_autoblock%
+# AutoRank
+%autorank_total_time_of_player%
+%autorank_total_time_of_player_formatted%
+%autorank_daily_time_of_player%
+%autorank_daily_time_of_player_formatted%
+%autorank_weekly_time_of_player%
+%autorank_weekly_time_of_player_formatted%
+%autorank_monthly_time_of_player%
+%autorank_monthly_time_of_player_formatted%
+%autorank_local_time%
+%autorank_local_time_formatted%
+%autorank_global_time%
+%autorank_global_time_formatted%
+%autorank_completed_paths%
+%autorank_active_paths%
+%autorank_eligible_paths%
+# AutoSell
+%autosell_in_autosell_mode%
+%autosell_in_autoblocks_mode%
+%autosell_in_automelt_mode%
+%autosell_current_shop%
+%autosell_total_multiplier%
+%autosell_time_multiplier%
+%autosell_perm_multiplier%
+%autosell_perm_multiplier_name%
+%autosell_time_multiplier_minsleft%
+%autosell_time_multiplier_timeleft%
+# BankSystem
+%banksystem_name%
+%banksystem_balance%
+%banksystem_pocket%
+%banksystem_total%
+%banksystem_currency%
+# BasicQuests
+%bquests_detail%
+%bquests_count%
+%bquests_<index>%
+%bquests_<index>_title%
+%bquests_<index>_progress%
+%bquests_<index>_left%
+%bquests_<index>_<linenumber>%
+%bquests_<index>_reward_<linenumber>%
+# BattleLevels
+%battlelevels_level%
+%battlelevels_score%
+%battlelevels_bar%
+%battlelevels_topstreak%
+%battlelevels_killstreak%
+%battlelevels_kills%
+%battlelevels_deaths%
+%battlelevels_kdr%
+%battlelevels_globalbooster%
+%battlelevels_neededfornextremaining%
+# BeautyQuests
+%beautyquests_total_amount%
+%beautyquests_player_inprogress_amount%
+%beautyquests_player_finished_amount%
+%beautyquests_player_finished_total_amount%
+%beautyquests_started_ordered%
+%beautyquests_started_ordered_X%
+%beautyquests_advancement_X%
+%beautyquests_advancement_X_raw%
+%beautyquests_player_quest_finished_X%
+%beautyquests_started_id_list%
+# BedWars1058
+%bw1058_player_level%
+%bw1058_player_progress%
+%bw1058_player_rerq_xp%
+%bw1058_player_rerq_xp_formatted%
+%bw1058_player_team%
+%bw1058_player_xp%
+%bw1058_player_xp_formatted%
+%bw1058_stats_bedsdestroyed%
+%bw1058_stats_deaths%
+%bw1058_stats_finalkills%
+%bw1058_stats_finaldeaths%
+%bw1058_stats_firstplay%
+%bw1058_stats_gamesplayed%
+%bw1058_stats_kills%
+%bw1058_stats_lastplay%
+%bw1058_stats_losses%
+%bw1058_stats_wins%
+%bw1058_arena_status_[arena]%
+%bw1058_arena_count_[arena]%
+%bw1058_current_playing%
+%bw1058_current_arenas%
+# BentoBox
+%Level_[gamemode]_island_level%
+%Level_[gamemode]_top_value_#RANK#%
+%Level_[gamemode]_top_name_#RANK#%
+# BetonQuest
+%betonquest_<variable>%
+%betonquest_<package>:<variable>%
+# BetterTeams
+%betterteams_<variable>%
+%betterteams_position_<variable>_<rank>%
+%betterteams_balanceposition_<variable>_<rank>%
+%betterteams_membersposition_<variable>_<rank>%
+%betterteams_static_<variable>_<team>%
+%betterteams_staticplayer_<variable>_<player>%
+# BlockParty
+%blockparty_wins%
+%blockparty_points%
+%blockparty_gamesplayed%
+# BlockQuest
+%blockquest_blocksfound%
+%blockquest_blocksleft%
+%blockquest_allblocks%
+# Boxing
+%boxing_losses%
+%boxing_times_played%
+%boxing_wins%
+# BuildBattlePro
+%buildbattlepro_wins%
+%buildbattlepro_played%
+%buildbattlepro_most_points%
+%buildbattlepro_particles_placed%
+%buildbattlepro_blocks_placed%
+%buildbattlepro_super_votes%
+%buildbattlepro_status_<arena>%
+# BungeePerms
+%bungeeperms_groups%
+%bungeeperms_primary_group_name%
+%bungeeperms_prefix%
+%bungeeperms_prefix_primary_group%
+%bungeeperms_suffix%
+%bungeeperms_suffix_primary_group%
+%bungeeperms_in_group_<Group>%
+%bungeeperms_has_permission_<Permission>%
+# BuyCraft
+%buycraftAPI_recent_currency_<number>%
+%buycraftAPI_recent_name_<number>%
+%buycraftAPI_recent_price_<number>%
+%buycraftapi_top_donator_currency%
+%buycraftapi_top_donator_name%
+%buycraftapi_top_donator_price%
+# CarlTheCreeper
+%carlthecreeper_cooldown_<reward>%
+%carlthecreeper_statistic_rewards_claimed%
+# ChatColor+
+%chatcolorplus_chatcolor%
+%chatcolorplus_namecolor%
+# ChatColor+ Premium
+%chatcolorpluspremium_chat_color%
+%chatcolorpluspremium_tab_color%
+%chatcolorpluspremium_sign_color%
+%chatcolorpluspremium_font%
+%chatcolorpluspremium_chat_color_name%
+%chatcolorpluspremium_sign_color_name%
+%chatcolorpluspremium_name_color_name%
+%chatcolorpluspremium_tab_color_name%
+%chatcolorpluspremium_name_color%
+# ChatReaction
+%chatreaction_wins%
+%chatreaction_wins_<playername>%
+%chatreaction_top_player_<placement>%
+%chatreaction_top_wins_<placement>%
+%chatreaction_type%
+%chatreaction_active_round%
+%chatreaction_display_word%
+%chatreaction_reaction_word%
+%chatreaction_start_time%
+%chatreaction_latest_winner%
+%chatreaction_start_time_in_seconds%
+%chatreaction_time_remaining%
+# CheckNameHistory
+%checknamehistory_previous_name_<#>%
+%checknamehistory_previous_name_date_<#>%
+# ClaimChunk
+%claimchunk_my_name%
+%claimchunk_my_claims%
+%claimchunk_my_max_claims%
+%claimchunk_my_remaining_claims%
+%claimchunk_am_trusted%
+%claimchunk_current_owner%
+%claimchunk_current_name%
+# Clans
+%clans_clan_tag%
+%clans_colored_clan_tag%
+%clans_land_status%
+%clans_land_chunk_map_line#%
+%clans_clan_name%
+%clans_clan_description%
+%clans_clan_color%
+%clans_clan_pvp_mode%
+%clans_clan_balance%
+%clans_clan_power%
+%clans_clan_top_slot_#%
+%clans_clan_top_slot_#_power%
+%clans_clan_top_slot_#_color%
+%clans_clan_war_active%
+%clans_clan_war_score%
+%clans_clan_war_hours%
+%clans_clan_war_minutes%
+%clans_clan_war_seconds%
+%clans_clan_members_online%
+%clans_member_rank%
+%clans_member_rank_short%
+%clans_member_bio%
+%clans_raidshield_status%
+# Clans-API for Spigot/Clan tag in chat
+%clantagprovider_clantag_custom_design%
+%clantagprovider_clantag%
+# ClanSystem
+%clansystem_clan%
+%clansystem_clan_level%
+%clansystem_clan_leader%
+%clansystem_clan_balance%
+%clansystem_clan_rank%
+%clansystem_clan_deaths%
+%clansystem_clan_kills%
+%clansystem_clan_size%
+# CombatLogX
+%combatlogx_time_left%
+%combatlogx_enemy_name%
+%combatlogx_enemy_health%
+%combatlogx_enemy_health_rounded%
+%combatlogx_enemy_hearts%
+%combatlogx_status%
+%combatlogx_in_combat%
+# Compassance
+%compassance_p_string%
+%compassance_p_selectedtheme%
+%compassance_p_target%
+%compassance_p_target_location%
+%compassance_p_target_distance%
+%compassance_p_string_theme_<theme-id>%
+# CoordinateTool
+%coordinatetool_file%
+%coordiantetool_chunk%
+%coordiantetool_min_chunk%
+%coordiantetool_max_chunk%
+%coordiantetool_min_block%
+%coordiantetool_max_block%
+# Country on Join
+%countryonjoin_player_country_code%
+%countryonjoin_player_country_name%
+# CraftConomy
+%craftconomy_<currency>[option]%
+%craftconomy_currency_@10%
+# CraftingStore.net
+%craftingstore_donator%
+%craftingstore_donator_1%
+%craftingstore_donator_2%
+%craftingstore_donator_3%
+%craftingstore_donator_4%
+%craftingstore_donator_5%
+%craftingstore_payment%
+%craftingstore_payment_1%
+%craftingstore_payment_2%
+%craftingstore_payment_3%
+%craftingstore_payment_4%
+%craftingstore_payment_5%
+# CursedVIP
+%cursedvip_is_vip%
+%cursedvip_active_vip%
+%cursedvip_days_left%
+%cursedvip_initial_date%
+# Custom Advancements
+%customadvancements_available_advancements%
+%customadvancements_available_advancements_<tree>%
+%customadvancements_completed_advancements%
+%customadvancements_completed_advancements_<tree>%
+%customadvancements_active_advancements%
+%customadvancements_active_advancements_<tree>%
+%customadvancements_progress_percentage_<path>%
+%customadvancements_progress_<path>%
+%customadvancements_max_progress_<path>%
+%customadvancements_meet_requirements_<path>%
+# Custom Items
+%cui_version%
+%customitems_version%
+# Daily Rewards
+%dailyrewards_remaining_time%
+%dailyrewards_remaining_hours%
+%dailyrewards_remaining_minutes%
+%dailyrewards_remaining_seconds%
+%dailyrewards_player_reward_available%
+%dailyrewards_player_no_rewards%
+%dailyrewards_player_test_qualification%
+# DeliveryMan
+%deliveryman_prizes_all%
+%deliveryman_prizes_from:<menu_id>%
+%deliveryman_has_prize:<menu_id>:<prize_id>%
+# DeluxeChat
+%deluxechat_is_pm_toggled%
+%deluxechat_pm_recipient%
+%deluxechat_social_spy_enabled%
+# DeluxeCombat
+%deluxecombat_ranking_points%
+%deluxecombat_ranking_kills%
+%deluxecombat_ranking_deaths%
+%deluxecombat_ranking_combatlogs%
+%deluxecombat_ranking_kd%
+%deluxecombat_ranking_rank%
+%deluxecombat_ranking_streak%
+%deluxecombat_ranking_maxstreak%
+%deluxecombat_in_combat%
+%deluxecombat_combat_time%
+%deluxecombat_combat_opponent%
+%deluxecombat_ranking_<StatsType>_<Rank>%
+%deluxecombat_ranking_<StatsType>_<Rank>_<Group>%
+# DeluxeMenus
+%deluxemenus_meta_<key>_<dataType>_<default_value>%
+%deluxemenus_meta_<key>_<dataType>_<defaultValue>%
+%deluxemenus_meta_has_value_<key>_<dataType>%
+%deluxemenus_is_in_menu%
+%deluxemenus_opened_menu%
+%deluxemenus_last_menu%
+# DeluxePM
+%deluxepm_status%
+# DeluxeTags
+%deluxetags_tag%
+%deluxetags_identifier%
+%deluxetags_description%
+%deluxetags_amount%
+%deluxetags_tag_<TagID>%
+%deluxetags_description_<TagID>%
+%deluxetags_has_tag_<TagID>%
+# Denizen
+%denizen_<denizen-tag>%
+%denizen_<player.flag[MyFlag]>%
+# DimensionPlaceholders
+%dimplc_color%
+%dimplc_folder%
+%dimplc_namespacedkey%
+%dimplc_namespace%
+%dimplc_key%
+%dimplc_loadedchunks%
+# Disease
+%disease_disease%
+%disease_sickness%
+%disease_temperature%
+# Donations Holograms
+%donationsHolograms_percentage%
+%donationsHolograms_progressBar%
+%donationsHolograms_received%
+%donationsHolograms_goal%
+# DragonSlayer
+%dragonslayer_prefix%
+%dragonslayer_timer%
+%dragonslayer_nexttime%
+%dragonslayer_nexttimehms%
+%dragonslayer_nextmap%
+%dragonslayer_mykills%
+%dragonslayer_place_<n>%
+%dragonslayer_place_<n>_name%
+%dragonslayer_place_<n>_score%
+%dragonslayer_slayer%
+# DungeonsXL
+%dxl_floor_player_count%
+%dxl_dungeon_name%
+%dxl_game_player_count%
+%dxl_global_dungeon_count%
+%dxl_global_floor_count%
+%dxl_global_instance_count%
+%dxl_group_members%
+%dxl_group_name%
+%dxl_group_name_raw%
+%dxl_group_player_count%
+# Economy Bank
+%economybank_balance%
+# Enjin & DonationCraft 2.x
+%enjin_points%
+# EntityClearer
+%entityclearer_remaining_minutes_<world>%
+%entityclearer_remaining_seconds_<world>%
+%entityclearer_remaining_seconds_left_<world>%
+# EntityControl
+%entitycontrol_limit_for_<bukkit_entityname>%
+# Envoys
+%envoys_time_until_refill%
+# EpicFriends
+%epicfriends_friendcount%
+%epicfriends_friendcount_online%
+# EpicLevels
+%epiclevels_level%
+%epiclevels_experience%
+%epiclevels_kills%
+%epiclevels_deaths%
+%epiclevels_killstreak%
+%epiclevels_bestkillstreak%
+%epiclevels_kdr%
+%epiclevels_nextlevel%
+%epiclevels_neededfornextlevel%
+%epiclevels_boosterenabled%
+%epiclevels_booster%
+%epiclevels_globalboosterenabled%
+%epiclevels_globalbooster%
+%epiclevels_progressbar%
+%epiclevels_playerkills%
+%epiclevels_mobkills%
+# essCore
+%esscore_flight%
+%esscore_is_nicked%
+%esscore_nickname%
+%esscore_is_vanished%
+%esscore_is_muted%
+%esscore_is_frozen%
+# Essentials
+%essentials_afk%
+%essentials_afk_player_count%
+%essentials_afk_reason%
+%essentials_baltop_balance_<rank>%
+%essentials_baltop_balance_commas_<rank>%
+%essentials_baltop_balance_fixed_<rank>%
+%essentials_baltop_balance_formatted_<rank>%
+%essentials_baltop_player_<rank>%
+%essentials_baltop_player_stripped_<rank>%
+%essentials_baltop_rank%
+%essentials_baltop_player_stripped_<num>%
+%essentials_fly%
+%essentials_geolocation%
+%essentials_godmode%
+%essentials_home_has_<name>%
+%essentials_home_max%
+%essentials_home_name_<index>%
+%essentials_home_total%
+%essentials_home_world_<name|index>%
+%essentials_home_x_<name|index>%
+%essentials_home_y_<name|index>%
+%essentials_home_z_<name|index>%
+%essentials_homes_max%
+%essentials_homes_set%
+%essentials_is_clearinventory_confirm%
+%essentials_is_muted%
+%essentials_is_pay_confirm%
+%essentials_is_pay_enabled%
+%essentials_is_teleport_enabled%
+%essentials_jailed%
+%essentials_jailed_time_remaining%
+%essentials_kit_has_<kitname>%
+%essentials_kit_is_available_<kitname>%
+%essentials_kit_last_use_<kitname>%
+%essentials_kit_time_until_available_<kitname>%
+%essentials_kit_time_until_available_raw_<kitname>%
+%essentials_msg_ignore%
+%essentials_muted%
+%essentials_muted_time_remaining%
+%essentials_nickname%
+%essentials_nickname_stripped%
+%essentials_pm_recipient%
+%essentials_safe_online%
+%essentials_tp_cooldown%
+%essentials_unique%
+%essentials_vanished%
+%essentials_world_date%
+%essentials_world_time%
+%essentials_world_time_24%
+%essentials_worth%
+%essentials_worth:<material>%
+# EventCore
+%eventcore_alive%
+%eventcore_dead%
+%eventcore_status%
+%eventcore_revive%
+%eventcore_revives%
+# EZBlocks
+%ezblocks_broken%
+# EZPrestige
+%ezprestige_prestige%
+%ezprestige_prestigetag%
+%ezprestige_nextprestige%
+%ezprestige_nextprestigetag%
+# EZRanksPro
+%ezrankspro_player%
+%ezrankspro_displayname%
+%ezrankspro_world%
+%ezrankspro_rank%
+%ezrankspro_rankup%
+%ezrankspro_cost%
+%ezrankspro_cost_formatted%
+%ezrankspro_balance%
+%ezrankspro_balance_formatted%
+%ezrankspro_difference%
+%ezrankspro_difference_formatted%
+%ezrankspro_progress%
+%ezrankspro_progressexact%
+%ezrankspro_progressbar%
+%ezrankspro_rankprefix%
+%ezrankspro_rankupprefix%
+%ezrankspro_lastrank%
+%ezrankspro_lastrankprefix%
+%ezrankspro_rank_cost_<Rank>%
+%ezrankspro_rank_cost_formatted_<Rank>%
+%ezrankspro_rank_prefix_<Rank>%
+%ezrankspro_rankup_rank_prefix_<Rank>%
+%ezrankspro_rankup_rank_<Rank>%
+# Factions MCore
+%factions_faction%
+%factions_power%
+%factions_powermax%
+%factions_factionpower%
+%factions_factionpowermax%
+%factions_title%
+%factions_role%
+%factions_claims%
+%factions_onlinemembers%
+%factions_allmembers%
+# Factions relation placeholders
+%rel_[factions/factionsuuid]_relation%
+%rel_[factions/factionsuuid]_relation_color%
+# GAListener
+%galistener_votes%
+# GangsPlus
+%gangsplus_in_gang%
+%gangsplus_gang_name%
+%gangsplus_gang_name_formatted%
+%gangsplus_gang_rank%
+%gangsplus_gang_rank_number%
+%gangsplus_gang_friendly_fire%
+%gangsplus_gang_online_members_list%
+%gangsplus_gang_online_members_count%
+%gangsplus_gang_members_list%
+%gangsplus_gang_members_count%
+%gangsplus_gang_leader%
+%gangsplus_gang_level%
+%gangsplus_gang_wins%
+%gangsplus_gang_losses%
+%gangsplus_gang_wlr%
+%gangsplus_gang_kills%
+%gangsplus_gang_deaths%
+%gangsplus_gang_kdr%
+# GemsEconomy
+%gemseconomy_balance_default%
+%gemseconomy_balance_default_formatted%
+%gemseconomy_balance_<currency plural or singular>%
+%gemseconomy_balance_<currency plural or singular>_formatted%
+# GriefDefender
+%griefdefender_blocks_left%
+%griefdefender_blocks_total%
+%griefdefender_claim_admin%
+%griefdefender_claim_basic%
+%griefdefender_claim_subdivision%
+%griefdefender_claim_town%
+%griefdefender_claims_admin%
+%griefdefender_claims_basic%
+%griefdefender_claims_subdivision%
+%griefdefender_claims_town%
+%griefdefender_claim_name%
+%griefdefender_claim_owner%
+%griefdefender_claim_trust%
+%griefdefender_claim_type%
+%griefdefender_claim_for_sale%
+%griefdefender_pvp%
+# GriefPrevention
+%griefprevention_claims%
+%griefprevention_claims_formatted%
+%griefprevention_bonusclaims%
+%griefprevention_bonusclaims_formatted%
+%griefprevention_accruedclaims%
+%griefprevention_accruedclaims_formatted%
+%griefprevention_remainingclaims%
+%griefprevention_remainingclaims_formatted%
+%griefprevention_currentclaim_ownername%
+# GrimAC
+%grim_player%
+%grim_player_uuid%
+%grim_player_ping%
+%grim_player_brand%
+%grim_player_h_sensitivity%
+%grim_player_v_sensitivity%
+%grim_player_fast_math%
+%grim_player_tps%
+%grim_player_version%
+%grim_prefix%
+%grim_version%
+# Guilds
+%guilds_name%
+%guilds_master%
+%guilds_member_count%
+%guilds_prefix%
+%guilds_members_online%
+%guilds_status%
+%guilds_role%
+%guilds_tier%
+%guilds_balance%
+%guilds_tier_name%
+%guilds_role_node%
+%guilds_id%
+%guilds_code_amount%
+%guilds_max_members%
+%guilds_max_balance%
+%guilds_formatted%
+%guilds_challenge_wins%
+%guilds_challenge_loses%
+%guilds_motd%
+# GuiRedeemMCMMO
+%guiredeemmcmmo_credits%
+# Head Database
+%hdb_amount%
+%hdb_amount_formatted%
+%hdb_amount_<category>%
+%hdb_tags%
+# Heroes
+%heroes_skill_level_<skillname>%
+%heroes_main_class_name%
+%heroes_main_class_description%
+%heroes_main_class_tier%
+%heroes_second_class_name%
+%heroes_second_class_description%
+%heroes_second_class_tier%
+%heroes_level%
+%heroes_mana%
+%heroes_mana_regen%
+%heroes_max_mana%
+%heroes_mastered_classes%
+%heroes_mastered_classes_amount%
+%heroes_party_is_no_pvp%
+%heroes_party_size%
+%heroes_party_leader%
+# HoloBlock
+%holoblock_maxowned%
+%holoblock_maxline%
+%holoblock_owned:<player>%
+%holoblock_maxowned:<player>%
+%holoblock_maxline:<player>%
+%holoblock_isPlaceholder:<player>%
+%holoblock_isColor:<player>%
+%holoblock_isCustomSkin:<player>%
+%holoblock_isItemLine:<player>%
+# HoloMobHealth
+%holomobhealth_displaytoggle%
+# Honeypot
+%honeypot_current_count_broken%
+%honeypot_breaks_before_action%
+%honeypot_current_count_broken_<player>%
+# HPWizard
+%hpw_house%
+%hpw_house_coloured%
+%hpw_amount_of_spells%
+%hpw_housepoints%
+%hpw_{house}_housepoints%
+%hpw_hogwarts_last_winner%
+%hpw_hogwarts_last_winner_coloured%
+%hpw_ministry_last_winner%
+%hpw_ministry_last_winner_coloured%
+# Hugs
+%hugs_total%
+%hugs_player_total_given%
+%hugs_player_total_received%
+# ImageFrame
+%imageframe_imagemap_"<player>:<imagemap>"_playback_current%
+%imageframe_imagemap_"<player>:<imagemap>"_playback_total%
+%imageframe_imagemap_"<player>:<imagemap>"_playback_pause%
+%imageframe_player_preference_<preference>%
+# InteractionVisualizer
+%interactionvisualizer_all_<entry>%
+%interactionvisualizer_itemstand_<entry>%
+%interactionvisualizer_itemdrop_<entry>%
+%interactionvisualizer_hologram_<entry>%
+# InteractiveChat
+%interactivechat_mentiontoggle%
+%interactivechat_invdisplaylayout%
+# Island Border
+%isborder_status%
+%isborder_size%
+%isborder_color%
+# IslandRate
+%islandrate_top_rated_player%
+%islandrate_top_rated_amount%
+%islandrate_total_ratings_server%
+%islandrate_total_ratings_player%
+# IslandWorld
+%islandworld_points_with_party%
+%islandworld_points_without_party%
+%islandworld_island_members%
+%islandworld_all_members%
+%islandworld_can_build%
+%islandworld_in_party%
+# Jobs Reborn
+%jobsr_user_id%
+%jobsr_user_bstandcount%
+%jobsr_user_maxbstandcount%
+%jobsr_user_furncount%
+%jobsr_user_maxfurncount%
+%jobsr_user_doneq%
+%jobsr_user_seen%
+%jobsr_user_totallevels%
+%jobsr_user_issaved%
+%jobsr_user_displayhonorific%
+%jobsr_user_joinedjobcount%
+%jobsr_user_boost_(jname/number)_(money/exp/points)%
+%jobsr_user_isin_(jname/number)%
+%jobsr_user_canjoin_(jname/number)%
+%jobsr_user_jlevel_(jname/number)%
+%jobsr_user_jexp_(jname/number)%
+%jobsr_user_jmaxexp_(jname/number)%
+%jobsr_user_jmaxlvl_(jname/number)%
+%jobsr_user_points%
+%jobsr_user_total_points%
+%jobsr_user_archived_jobs%
+%jobsr_maxjobs%
+%jobsr_limit_(money/exp/points)%
+%jobsr_plimit_(money/exp/points)%
+%jobsr_plimit_tleft_(money/exp/points)%
+%jobsr_total_workers%
+%jobsr_totalplayers_(jname/number)%
+%jobsr_name_(jname/number)%
+%jobsr_shortname_(jname/number)%
+%jobsr_chatcolor_(jname/number)%
+%jobsr_description_(jname/number)%
+%jobsr_maxdailyq_(jname/number)%
+%jobsr_maxlvl_(jname/number)%
+%jobsr_maxviplvl_(jname/number)%
+%jobsr_maxslots_(jname/number)%
+%jobsr_bonus_(jname/number)%
+# Karma
+%karma_alignment%
+%karma_aligned_name%
+%karma_score%
+%karma_recent_points_gained%
+%karma_last_source%
+# KillStats
+%killstats_kills%
+%killstats_killrank%
+%killstats_deaths%
+%killstats_deathrank%
+%killstats_streak%
+%killstats_streakrank%
+%killstats_kdr%
+%killstats_kdrrank%
+# KitPvP
+%kitpvp_stats_kills%
+%kitpvp_stats_deaths%
+%kitpvp_stats_kdr%
+%kitpvp_stats_level%
+%kitpvp_stats_experience%
+%kitpvp_player_killstreak%
+%kitpvp_player_kit%
+# KP-PVP
+%kp-pvp_player_kills%
+%kp-pvp_player_deaths%
+%kp-pvp_player_coins%
+%kp-pvp_player_streak%
+%kp-pvp_player_is_on_kitpvp%
+%kp-pvp_players_count_total%
+%kp-pvp_player_kit%
+%kp-pvp_player_level%
+%kp-pvp_player_xp%
+# Lands
+%lands_next_tax%
+%lands_next_upkeep%
+%lands_affiliation%
+%lands_land_name%
+%lands_land_owner%
+%lands_land_role%
+%lands_land_members%
+%lands_land_balance%
+%lands_land_chunks%
+%lands_land_chunks_max%
+%lands_land_chunks_remaining%
+%lands_land_tax%
+%lands_land_upkeep%
+%lands_land_chunk_cost_next%
+%lands_nation_name%
+%lands_war_enemy%
+%lands_war_time%
+%lands_war_state%
+%lands_top_balance_NUMBER_name%
+%lands_top_balance_NUMBER_owner%
+%lands_top_balance_NUMBER_balance%
+%lands_top_balance_NUMBER_size%
+%lands_top_balance_NUMBER_members%
+%lands_top_chunks_NUMBER_name%
+%lands_top_chunks_NUMBER_owner%
+%lands_top_chunks_NUMBER_balance%
+%lands_top_chunks_NUMBER_size%
+%lands_top_chunks_NUMBER_members%
+%lands_top_members_NUMBER_name%
+%lands_top_members_NUMBER_owner%
+%lands_top_members_NUMBER_balance%
+%lands_top_members_NUMBER_size%
+%lands_top_members_NUMBER_members%
+# LastLoginAPI
+%lastloginapi_name%
+%lastloginapi_last_login_date%
+%lastloginapi_last_login_elapsed%
+%lastloginapi_last_logout_date%
+%lastloginapi_last_logout_elapsed%
+# LeaderHeads
+%leaderheads_name_<statistic>_<time>_<rank>%
+%leaderheads_value_<statistic>_<time>_<rank>%
+# LegendQuest
+%legendquest_race%
+%legendquest_mastered%
+%legendquest_class%
+%legendquest_subclass%
+%legendquest_level%
+%legendquest_exp%
+%legendquest_statline%
+%legendquest_hpbar%
+%legendquest_hp%
+%legendquest_manabar%
+%legendquest_mana%
+%legendquest_karma%
+%legendquest_party%
+%legendquest_shortstatline%
+%legendquest_statlineheaders%
+%legendquest_statlinenumbers%
+%legendquest_statlinemods%
+%legendquest_str%
+%legendquest_dex%
+%legendquest_con%
+%legendquest_int%
+%legendquest_wis%
+%legendquest_chr%
+%legendquest_strmod%
+%legendquest_dexmod%
+%legendquest_conmod%
+%legendquest_intmod%
+%legendquest_wismod%
+%legendquest_chrmod%
+# LemonMobCoins
+%lemonmobcoins_balance%
+%lemonmobcoins_balance_fixed%
+%lemonmobcoins_balance_formatted%
+# LevelledMobs
+%levelledmobs_level%
+%levelledmobs_displayname%
+# LevelUp
+%levelup_item_level%
+%levelup_player_level%
+%levelup_pickaxe_block_count%
+%levelup_pickaxe_level%
+%levelup_pickaxe_level_percentage%
+%levelup_pickaxe_level_meter%
+%levelup_pickaxe_xp%
+%levelup_pickaxe_xp_percentage%
+%levelup_pickaxe_xp_meter%
+%levelup_pickaxe_xp_to_next%
+%levelup_sword_kill_count%
+%levelup_sword_level%
+%levelup_sword_level_percentage%
+%levelup_sword_level_meter%
+%levelup_sword_xp%
+%levelup_sword_xp_percentage%
+%levelup_sword_xp_meter%
+%levelup_sword_xp_to_next%
+%levelup_bow_kill_count%
+%levelup_bow_level%
+%levelup_bow_level_percentage%
+%levelup_bow_level_meter%
+%levelup_bow_xp%
+%levelup_bow_xp_percentage%
+%levelup_bow_xp_meter%
+%levelup_bow_xp_to_next%
+# LotterySix
+%lotterysix_currentgame_Now%
+%lotterysix_currentgame_Now_<SimpleDateFormat>%
+%lotterysix_currentgame_GameNumber%
+%lotterysix_currentgame_GameNumberRaw%
+%lotterysix_currentgame_SpecialName%
+%lotterysix_currentgame_Date%
+%lotterysix_currentgame_Date_<SimpleDateFormat>%
+%lotterysix_currentgame_NumberOfChoices%
+%lotterysix_currentgame_PricePerBet%
+%lotterysix_currentgame_TotalBets%
+%lotterysix_currentgame_PrizePool%
+%lotterysix_currentgame_FIRSTOdds%
+%lotterysix_currentgame_SECONDOdds%
+%lotterysix_currentgame_THIRDOdds%
+%lotterysix_currentgame_FOURTHOdds%
+%lotterysix_currentgame_FIFTHOdds%
+%lotterysix_currentgame_SIXTHOdds%
+%lotterysix_currentgame_SEVENTHOdds%
+%lotterysix_currentgame_BetPlayerNames%
+%lotterysix_currentgame_<number>LastDrawn%
+%lotterysix_currentgame_<number>TimesDrawn%
+%lotterysix_lastgame_Now%
+%lotterysix_lastgame_Now_<SimpleDateFormat>%
+%lotterysix_lastgame_GameNumber%
+%lotterysix_lastgame_GameNumberRaw%
+%lotterysix_lastgame_SpecialName%
+%lotterysix_lastgame_Date%
+%lotterysix_lastgame_Date_<SimpleDateFormat>%
+%lotterysix_lastgame_NumberOfChoices%
+%lotterysix_lastgame_PricePerBet%
+%lotterysix_lastgame_TotalBets%
+%lotterysix_lastgame_TotalPrizes%
+%lotterysix_lastgame_FirstToThirdPlaceWinnersCount%
+%lotterysix_lastgame_FirstNumber%
+%lotterysix_lastgame_SecondNumber%
+%lotterysix_lastgame_ThirdNumber%
+%lotterysix_lastgame_FourthNumber%
+%lotterysix_lastgame_FifthNumber%
+%lotterysix_lastgame_SixthNumber%
+%lotterysix_lastgame_FirstNumberOrdered%
+%lotterysix_lastgame_SecondNumberOrdered%
+%lotterysix_lastgame_ThirdNumberOrdered%
+%lotterysix_lastgame_FourthNumberOrdered%
+%lotterysix_lastgame_FifthNumberOrdered%
+%lotterysix_lastgame_SixthNumberOrdered%
+%lotterysix_lastgame_SpecialNumber%
+%lotterysix_lastgame_BetPlayerNames%
+%lotterysix_lastgame_FIRSTPlayerNames%
+%lotterysix_lastgame_SECONDPlayerNames%
+%lotterysix_lastgame_THIRDPlayerNames%
+%lotterysix_lastgame_FOURTHPlayerNames%
+%lotterysix_lastgame_FIFTHPlayerNames%
+%lotterysix_lastgame_SIXTHPlayerNames%
+%lotterysix_lastgame_SEVENTHPlayerNames%
+%lotterysix_lastgame_FIRSTOdds%
+%lotterysix_lastgame_SECONDOdds%
+%lotterysix_lastgame_THIRDOdds%
+%lotterysix_lastgame_FOURTHOdds%
+%lotterysix_lastgame_FIFTHOdds%
+%lotterysix_lastgame_SIXTHOdds%
+%lotterysix_lastgame_SEVENTHOdds%
+%lotterysix_lastgame_FIRSTPrize%
+%lotterysix_lastgame_SECONDPrize%
+%lotterysix_lastgame_THIRDPrize%
+%lotterysix_lastgame_FOURTHPrize%
+%lotterysix_lastgame_FIFTHPrize%
+%lotterysix_lastgame_SIXTHPrize%
+%lotterysix_lastgame_SEVENTHPrize%
+%lotterysix_lastgame_FIRSTPrizeCount%
+%lotterysix_lastgame_SECONDPrizeCount%
+%lotterysix_lastgame_THIRDPrizeCount%
+%lotterysix_lastgame_FOURTHPrizeCount%
+%lotterysix_lastgame_FIFTHPrizeCount%
+%lotterysix_lastgame_SIXTHPrizeCount%
+%lotterysix_lastgame_SEVENTHPrizeCount%
+%lotterysix_lastgame_<number>LastDrawn%
+%lotterysix_lastgame_<number>TimesDrawn%
+%lotterysix_preference_hide_titles%
+%lotterysix_preference_hide_periodic_announcements%
+%lotterysix_preference_bet_limit_per_round%
+%lotterysix_preference_reopen_menu_on_purchase%
+%lotterysix_preference_suspend_account_until%
+%lotterysix_stats_total_bets_placed%
+%lotterysix_stats_total_rounds_participated%
+%lotterysix_stats_total_winnings%
+%lotterysix_stats_highest_won_tier%
+%lotterysix_stats_notify_balance_change%
+%lotterysix_stats_account_balance%
+%lotterysix_scheduler_interval%
+%lotterysix_scheduler_next%
+# LWC
+%lwc_locks%
+# Marcely's Bedwars
+%mbedwars_arena-<arena>-displayname%
+%mbedwars_arena-<arena>-authors%
+%mbedwars_arena-<arena>-players%
+%mbedwars_arena-<arena>-maxplayers%
+%mbedwars_arena-<arena>-minplayers%
+%mbedwars_arena-<arena>-status%
+%mbedwars_arena-<arena>-teams%
+%mbedwars_arena-<arena>-teamsize%
+%mbedwars_playerarena-name%
+%mbedwars_playerarena-displayname%
+%mbedwars_playerarena-authors%
+%mbedwars_playerarena-players%
+%mbedwars_playerarena-maxplayers%
+%mbedwars_playerarena-status%
+%mbedwars_playerarena-teams%
+%mbedwars_playerarena-teamsize%
+%mbedwars_playerarena-current-team%
+%mbedwars_playerarena-current-team-color%
+%mbedwars_playerarena-current-team-initials%
+%mbedwars_playerarena-team-<team>-size%
+%mbedwars_playerarena-team-<team>-status%
+%mbedwars_stats-<id>%
+%mbedwars_stats-rank%
+%mbedwars_stats-wins%
+%mbedwars_stats-loses%
+%mbedwars_stats-win_streak%
+%mbedwars_stats-top_win_streak%
+%mbedwars_stats-rounds_played%
+%mbedwars_stats-wl%
+%mbedwars_stats-kills%
+%mbedwars_stats-final_kills%
+%mbedwars_stats-deaths%
+%mbedwars_stats-final_deaths%
+%mbedwars_stats-kd%
+%mbedwars_stats-beds_destroyed%
+%mbedwars_stats-beds_lost%
+%mbedwars_stats-play_time%
+%mbedwars_gamestats-<id>%
+%mbedwars_gamestats-kills%
+%mbedwars_gamestats-final_kills%
+%mbedwars_gamestats-deaths%
+%mbedwars_gamestats-kd%
+%mbedwars_gamestats-beds_destroyed%
+%mbedwars_gamestats-play_time%
+%mbedwars_players-in-mode-all%
+%mbedwars_players-in-mode-solos%
+%mbedwars_players-in-mode-doubles%
+%mbedwars_players-in-mode-trios%
+%mbedwars_players-in-mode-quads%
+%mbedwars_achievements-earned-count%
+# Marriage
+%marriage_gender%
+%marriage_gender_color%
+%marriage_gender_symbol%
+%marriage_home%
+%marriage_partner%
+%marriage_partner_gender%
+%marriage_partner_gender_color%
+%marriage_partner_gender_symbol%
+%marriage_partner_lastseen%
+%marriage_partner_pvp%
+%marriage_pitch%
+%marriage_pvp%
+%marriage_state%
+%marriage_x%
+%marriage_y%
+%marriage_yaw%
+%marriage_z%
+# Marriage (reloaded)
+%marriage_is_married%
+%marriage_is_priest%
+%marriage_gender_chat_prefix%
+%marriage_last_name%
+%marriage_has_pvp_enabled%
+%marriage_has_home_set%
+%marriage_home_x%
+%marriage_home_y%
+%marriage_home_z%
+# MarriageMaster
+%marriagemaster_StatusHeart%
+%marriagemaster_MagicHeart%
+%marriagemaster_Heart%
+%marriagemaster_IsMarried%
+%marriagemaster_IsPriest%
+%marriagemaster_Partner%
+%marriagemaster_PartnerDisplayName%
+%marriagemaster_Surname%
+%marriagemaster_HasHome%
+%marriagemaster_HomeX%
+%marriagemaster_HomeY%
+%marriagemaster_HomeZ%
+%marriagemaster_HomeWorld%
+%marriagemaster_NearestPartnerName%
+%marriagemaster_NearestPartnerDisplayName%
+%marriagemaster_NearestSurname%
+%marriagemaster_HasNearestHome%
+%marriagemaster_NearestHomeX%
+%marriagemaster_NearestHomeY%
+%marriagemaster_NearestHomeZ%
+%marriagemaster_NearestHomeWorld%
+%marriagemaster_PartnerCount%
+%marriagemaster_PartnerList%
+%marriagemaster_PartnerDisplayNameList%
+# McInfected
+%mcinfected_lobby_name%
+%mcinfected_lobby_time%
+%mcinfected_lobby_arena_name%
+%mcinfected_lobby_state%
+%mcinfected_kit_human%
+%mcinfected_kit_infected%
+%mcinfected_team%
+%mcinfected_killstreak%
+# McJobs
+%mcjobs_jobslist%
+%mcjobs_playerjobs%
+%mcjobs_ranks%
+%mcjobs_levels%
+%mcjobs_(original jobname)_name%
+%mcjobs_(original jobname)_has%
+%mcjobs_(original jobname)_rank%
+%mcjobs_(original jobname)_level%
+%mcjobs_(original jobname)_exp%
+%mcjobs_(original jobname)_exptolvlup%
+%mcjobs_(original jobname)_nextlvlexp%
+%mcjobs_(original jobname)_language%
+%mcjobs_paycache%
+# McMMO
+%mcmmo_level_<skillname>%
+%mcmmo_rank_<skillname>%
+%mcmmo_xp_remaining_<skillname>%
+%mcmmo_xp_needed_<skillname>%
+%mcmmo_xp_<skillname>%
+%mcmmo_xprate_<skillname>%
+%mcmmo_power_level%
+%mcmmo_power_level_cap%
+%mcmmo_in_party%
+%mcmmo_party_name%
+%mcmmo_is_party_leader%
+%mcmmo_party_leader%
+%mcmmo_party_size%
+%mcmmo_xprate%
+%mcmmo_is_xp_event_active%
+# MineChess
+%minechess_wins%
+%minechess_loses%
+%minechess_ties%
+%minechess_played_time%
+%minechess_arenaplayers_count_<arena>%
+%minechess_arena_status_<arena>%
+# Minecord
+%minecord_servers%
+%minecord_view%
+%minecord_name%
+%minecord_nickname%
+%minecord_uuid%
+# MineCrates
+%minecrates_area_handler_type%
+%minecrates_area_name%
+%minecrates_in_reward_area%
+%minecrates_counter%
+%minecrates_chance%
+%minecrates_total_needed%
+%minecrates_reward_list_name%
+# MineResetLite
+%mineresetlite_<mine>_time%
+%mineresetlite_<mine>_time_remaining%
+%mineresetlite_<mine>_time_remaining_seconds%
+%mineresetlite_<mine>_precentage%
+%mineresetlite_<mine>_blocks_mined%
+%mineresetlite_<mine>_percentage_mined%
+%mineresetlite_<mine>_percentage_remaining%
+# MobHunting
+%mobhunting_rank%
+%mobhunting_total_kills%
+%mobhunting_total_cash%
+%mobhunting_dropped_rewards%
+%mobhunting_dropped_money%
+%mobhunting_balance%
+# Multiverse-Core
+%multiverse-core_alias_myworld%
+%multiverse-core_alias%
+%multiverse-core_animalspawn%
+%multiverse-core_autoheal%
+%multiverse-core_blacklist%
+%multiverse-core_currency%
+%multiverse-core_difficulty%
+%multiverse-core_entryfee%
+%multiverse-core_environment%
+%multiverse-core_flight%
+%multiverse-core_gamemode%
+%multiverse-core_generator%
+%multiverse-core_hunger%
+%multiverse-core_monstersspawn%
+%multiverse-core_name%
+%multiverse-core_playerlimit%
+%multiverse-core_price%
+%multiverse-core_pvp%
+%multiverse-core_seed%
+%multiverse-core_time%
+%multiverse-core_type%
+%multiverse-core_weather%
+%multiverse_world_alias%
+%multiverse_world_all_property_names%
+%multiverse_world_generator%
+%multiverse_world_name%
+%multiverse_world_name_colored%
+%multiverse_world_permissible_name%
+%multiverse_world_time%
+%multiverse_world_animals_spawn_enabled%
+%multiverse_world_monsters_spawn_enabled%
+%multiverse_world_access_permission%
+%multiverse_world_adjust_spawn_enabled%
+%multiverse_world_allow_flight_enabled%
+%multiverse_world_auto_heal_enabled%
+%multiverse_world_auto_load_enabled%
+%multiverse_world_bed_respawn_enabled%
+%multiverse_world_color%
+%multiverse_world_currency%
+%multiverse_world_difficulty%
+%multiverse_world_environment%
+%multiverse_world_gamemode%
+%multiverse_world_hunger_enabled%
+%multiverse_world_player_limit%
+%multiverse_world_price%
+%multiverse_world_seed%
+%multiverse_world_style%
+%multiverse_world_type%
+# MyCommand
+%mycommand_playerdata_<variable_name>%
+# MyPet
+%mypet_name%
+%mypet_level%
+%mypet_exp%
+%mypet_type%
+%mypet_status%
+%mypet_health%
+%mypet_health_max%
+%mypet_saturation%
+%mypet_uuid%
+%mypet_skilltree_display%
+%mypet_skilltree_name%
+%mypet_world_group%
+%mypet_has_pet%
+# MyPrefixSystem
+%myprefixsystem_rank_name%
+%myprefixsystem_rank_prefix%
+%myprefixsystem_rank_suffix%
+%myprefixsystem_rank_color%
+# NameColor
+%namecolor_display_name%
+# Nameless Plugin
+%nameless_notifications%
+%nameless_store_last_payment_received_username%
+%nameless_store_last_payment_paid_username%
+%nameless_store_last_payment_amount%
+%nameless_store_last_payment_currency%
+%nameless_store_last_payment_date%
+%nameless_store_credits%
+# NameMC-API-ServersMC
+%namemcapi_prefix%
+%namemcapi_namemcweb%
+%namemcapi_ip%
+%namemcapi_player%
+# Nicknamer
+%nicknamer_has_nickname%
+%nicknamer_has_skin%
+%nicknamer_nickname%
+# NickReloaded
+%nickreloaded_nick%
+%nickreloaded_skin%
+# Nicky
+%nicky_nickname%
+# OneBlock
+%ob_lvl%
+%ob_lvl_name%
+%ob_next_lvl%
+%ob_next_lvl_name%
+%ob_break_on_this_lvl%
+%ob_need_to_lvl_up%
+%ob_owner_name%
+%ob_top_(number)_name%
+%ob_top_(number)_lvl%
+%ob_number_of_invited%
+%ob_player_count%
+%ob_ver%
+# OnePlayerSleep
+%oneplayersleep_sleeping_player_count%
+%oneplayersleep_total_player_count%
+# OnTime
+%ontime_last_login%
+%ontime_last_vote%
+%ontime_time_played_month%
+%ontime_referrals_month%
+%ontime_votes_month%
+%ontime_time_played_today%
+%ontime_referrals_today%
+%ontime_votes_today%
+%ontime_time_played_total%
+%ontime_points_total%
+%ontime_referrals_total%
+%ontime_votes_total%
+%ontime_time_played_week%
+%ontime_referrals_week%
+%ontime_votes_week%
+# OpEconomy
+%opeconomy_money_<player_name>%
+%opeconomy_money%
+%opeconomy_baltop_number_<number>%
+%opeconomy_baltop_player_position_<player_name>%
+%opeconomy_baltop_player_position%
+%opeconomy_currency%
+%opeconomy_is_active_code_<code>%
+%opeconomy_max_uses_code_<code>%
+%opeconomy_uses_code_<code>%
+%opeconomy_reward_code_<code>%
+# OreMarket
+%oremarket_change_<slot>%
+%oremarket_cost_<slot>%
+%oremarket_name_<slot>%
+%oremarket_percent_<slot>%
+%oremarket_stock_<slot>%
+%oremarket_value_<slot>%
+# Outpost
+%outpost_data_id_<outpost>%
+%outpost_data_name_<outpost>%
+%outpost_data_world_<outpost>%
+%outpost_data_region_<outpost>%
+%outpost_conqueror_owner_<outpost>%
+%outpost_conqueror_invader_<outpost>%
+%outpost_conqueror_percentage_<outpost>%
+%outpost_perks_money_<outpost>%
+%outpost_perks_exp_<outpost>%
+# P-LifeSteal
+%ls_hearts%
+%ls_health%
+%ls_banned%
+# Paintball Battle
+%paintball_wins%
+%paintball_loses%
+%paintball_ties%
+%paintball_kills%
+%paintball_coins%
+# Parkour
+%parkour_course_completed_<course>%
+%parkour_course_completions_<course>%
+%parkour_course_record_<course>_deaths%
+%parkour_course_record_<course>_milliseconds%
+%parkour_course_record_<course>_player%
+%parkour_course_record_<course>_time%
+%parkour_course_views%
+%parkour_current_checkpoint%
+%parkour_current_course_checkpoints%
+%parkour_current_course_completed%
+%parkour_current_course_deaths%
+%parkour_current_course_name%
+%parkour_current_course_personal_best_deaths%
+%parkour_current_course_personal_best_milliseconds%
+%parkour_current_course_personal_best_player%
+%parkour_current_course_personal_best_time%
+%parkour_current_course_record_deaths%
+%parkour_current_course_record_milliseconds%
+%parkour_current_course_record_player%
+%parkour_current_course_record_time%
+%parkour_current_course_timer%
+%parkour_global_course_count%
+%parkour_global_player_count%
+%parkour_global_version%
+%parkour_leaderboard_<course>_<position>_deaths%
+%parkour_leaderboard_<course>_<position>_milliseconds%
+%parkour_leaderboard_<course>_<position>_player%
+%parkour_leaderboard_<course>_<position>_time%
+%parkour_player_courses_completed%
+%parkour_player_courses_uncompleted%
+%parkour_player_last_completed%
+%parkour_player_last_joined%
+%parkour_player_level%
+%parkour_player_parkoins%
+%parkour_player_personal_best_<course>_deaths%
+%parkour_player_personal_best_<course>_milliseconds%
+%parkour_player_personal_best_<course>_player%
+%parkour_player_personal_best_<course>_time%
+%parkour_player_prize_delay_<course>%
+%parkour_player_rank%
+%parkour_topten_<course>_<position>%
+# Parkour Maker
+%parkourmaker_player_name%
+%parkourmaker_parkour_name%
+%parkourmaker_current_checkpoint%
+%parkourmaker_current_checkpoint_position%
+%parkourmaker_join_cooldown%
+%parkourmaker_reward_cooldown%
+%parkourmaker_start_message%
+%parkourmaker_finish_message%
+%parkourmaker_map_join_cooldown%
+%parkourmaker_map_reward_cooldown%
+%parkourmaker_best-time_<map_name>.<player_name>%
+%parkourmaker_leaderboard_<map_name>.<position>%
+# ParkPlusMC
+%pp_name:<AttractionID>%
+%pp_status:<AttractionID>%
+%pp_region:<AttractionID>%
+%pp_ridecount%
+%pp_ridecount:<AttractionID>%
+%pp_ridecounttop_name:<AttractionID>:<Position>[:Type]%
+%pp_ridecounttop_value:<AttractionID>:<Position>[:Type]%
+# Parties
+%parties_color_code%
+%parties_color_command%
+%parties_color_name%
+%parties_desc%
+%parties_kills%
+%parties_motd%
+%parties_party%
+%parties_rank_chat%
+%parties_rank_name%
+# Party and Friends
+%friendsapi_friendcount%
+%friendsapi_friendrequestcount%
+%friendsapi_onlinefriendcount%
+# PermissionTimer
+%pt_all%
+%pt_perm_#%
+%pt_timeleft_#%
+# PixelVip
+%pixelvip_expiration_millis%
+%pixelvip_expiration_desc%
+%pixelvip_active_vip%
+# PlayerStats
+%playerstats_prefix%
+%playerstats_prefixtitle%
+%playerstats_rainbowprefix%
+%playerstats_rainbowprefixtitle%
+%playerstats_top:<n>,<statistic>%
+%playerstats_top:<n>,<statistic:item/block>%
+%playerstats_top:<n>,<statistic:entity>%
+%playerstats_top:<n>,<statistic>,only:number%
+%playerstats_top:<n>,<statistic>,only:number_raw%
+%playerstats_top:<n>,<statistic>,only:player_name%
+%playerstats_player:<player-name>,<statistic>%
+%playerstats_player:<player-name>,<statistic:item/block>%
+%playerstats_player:<player-name>,<statistic:entity>%
+%playerstats_player:<player-name>,<statistic>,only:number%
+%playerstats_player:<player-name>,<statistic>,only:number_raw%
+%playerstats_me,<statistic>%
+%playerstats_me,<statistic:item/block>%
+%playerstats_me,<statistic:entity>%
+%playerstats_me,<statistic>,only:number%
+%playerstats_me,<statistic>,only:number_raw%
+%playerstats_server,<statistic>%
+%playerstats_server,<statistic:item/block>%
+%playerstats_server,<statistic:entity>%
+%playerstats_server,<statistic>,only:number%
+%playerstats_server,<statistic>,only:number_raw%
+%playerstats_title,<statistic>%
+%playerstats_title:[n],<statistic>%
+%playerstats_title:[n],<statistic:item/block>%
+%playerstats_title:[n],<statistic:entity>%
+# PlayTime
+%playtime_player%
+%playtime_time%
+%playtime_timesjoined%
+%playtime_serveruptime%
+# PlayTimeManager
+%PTM_playtime%
+%PTM_afk_playtime%
+%PTM_playtime_#%
+%PTM_afk_playtime_#%
+%PTM_playtime_<nickname>%
+%PTM_afk_playtime_<nickname>%
+%PTM_playtime_#_<nickname>%
+%PTM_afk_playtime_#_<nickname>%
+%PTM_firstjoin%
+%PTM_firstjoin_<nickname>%
+%PTM_lastseen_<nickname>%
+%PTM_lastseen_elapsed_<nickname>%
+%PTM_lastseen_elapsed_#_<nickname>%
+%PTM_playtime_top_<rank>%
+%PTM_playtime_top_#_<rank>%
+%PTM_nickname_top_<rank>%
+%PTM_lastseen_top_<rank>%
+%PTM_lastseen_elapsed_top_<rank>%
+%PTM_lastseen_elapsed_top_#_<rank>%
+%PTM_rank%
+%PTM_rank_<nickname>%
+%PTM_lp_prefix_top_<rank>%
+%PTM_joinstreak%
+%PTM_joinstreak_<nickname>%
+%PTM_relative_joinstreak%
+%PTM_relative_joinstreak_<nickname>%
+%PTM_streak_reward_<id>_<property>%
+%PTM_streak_reward_<id>_<property>_<nickname>%
+%PTM_streak_reward_<id>.<requiredJoins>_<property>%
+%PTM_streak_reward_<id>.<requiredJoins>_<property>_<nickname>%
+%PTM_goal_count%
+%PTM_goal_count_<nickname>%
+%PTM_goal_completed_<goalName>%
+%PTM_goal_completed_<goalName>_<nickname>%
+# PlaytimeRewards
+%ptr_playtime%
+%ptr_playtime_days%
+%ptr_playtime_days_trimmed%
+%ptr_playtime_hours%
+%ptr_playtime_hours_trimmed%
+%ptr_playtime_minutes%
+%ptr_playtime_minutes_trimmed%
+%ptr_playtime_seconds%
+%ptr_playtime_seconds_trimmed%
+%ptr_sessiontime%
+%ptr_sessiontime_days%
+%ptr_sessiontime_days_trimmed%
+%ptr_sessiontime_hours%
+%ptr_sessiontime_hours_trimmed%
+%ptr_sessiontime_minutes%
+%ptr_sessiontime_minutes_trimmed%
+%ptr_sessiontime_seconds%
+%ptr_sessiontime_seconds_trimmed%
+# PlayerPoints
+%playerpoints_points%
+%playerpoints_points_formatted%
+%playerpoints_points_shorthand%
+# PlotSquared
+%plotsquared_currentplot_alias%
+%plotsquared_currentplot_owner%
+%plotsquared_currentplot_members%
+%plotsquared_currentplot_members_added%
+%plotsquared_currentplot_members_added_list%
+%plotsquared_currentplot_members_trusted%
+%plotsquared_currentplot_members_trusted_list%
+%plotsquared_currentplot_members_denied%
+%plotsquared_currentplot_members_denied_list%
+%plotsquared_currentplot_world_name%
+%plotsquared_currentplot_can_build%
+%plotsquared_has_plot_<world>%
+%plotsquared_currentplot_x%
+%plotsquared_currentplot_y%
+%plotsquared_currentplot_xy%
+%plotsquared_currentplot_rating%
+%plotsquared_currentplot_biome%
+%plotsquared_has_plot%
+%plotsquared_has_build_rights%
+%plotsquared_plot_count%
+%plotsquared_plot_count_<world>%
+%plotsquared_allowed_plot_count%
+%plotsquared_currentplot_localflag_<flag>%
+%plotsquared_currentplot_flag_<flag>%
+%plotsquared_currentplot_creationdate%
+# PocketHorses
+%pockethorses_<horse>_id%
+%pockethorses_<horse>_displayName%
+%pockethorses_<horse>_color%
+%pockethorses_<horse>_style%
+%pockethorses_<horse>_speed%
+%pockethorses_<horse>_jumpStrength%
+%pockethorses_<horse>_maxHealth%
+%pockethorses_<horse>_buyable%
+%pockethorses_<horse>_price%
+%pockethorses_<horse>_permission%
+%pockethorses_<horse>_storage%
+%pockethorses_<horse>_recyclable%
+%pockethorses_<horse>_recyclePrice%
+%pockethorses_<horse>_model%
+# PointsAPI
+%pointsapi_points%
+# PowerBoard
+%powerboard_prefix%
+%powerboard_suffix%
+%powerboard_chat_prefix%
+%powerboard_display_name%
+%powerboard_tps%
+# PowerRanks
+%powerranks_rank%
+%powerranks_prefix%
+%powerranks_suffix%
+%powerranks_subrankprefix%
+%powerranks_subranksuffix%
+%powerranks_chatcolor%
+%powerranks_namecolor%
+%powerranks_usertag%
+%powerranks_world%
+%powerranks_playtime%
+# PrefiX
+%prefix_prefix%
+%prefix_startcolor%
+%prefix_startchar%
+%prefix_tagcolor%
+%prefix_tag%
+%prefix_endchar%
+%prefix_namecolor%
+%prefix_template_<name>%
+%suffix_suffix%
+%suffix_startcolor%
+%suffix_startchar%
+%suffix_tagcolor%
+%suffix_tag%
+%suffix_endchar%
+%suffix_namecolor%
+# PremiumReports
+%premiumreports_points%
+%premiumreports_blocked%
+%premiumreports_reports%
+%premiumreports_validReports%
+%premiumreports_invalidReports%
+# PremiumVanish
+%premiumvanish_isvanished%
+%premiumvanish_vanishedplayers%
+%premiumvanish_playercount%
+%premiumvanish_playercountwithoutshowintab%
+%premiumvanish_bungeeplayercount%
+%premiumvanish_bungeeplayercount@<server>%
+%premiumvanish_target%
+%premiumvanish_uselevel%
+%premiumvanish_seelevel%
+# Prison
+%prison_mines_size_mine5::nFormat:#,##0%
+%prison_mines_size_mine5::nFormat:#,##0.00:1:kmg%
+%prison_mines_size_mine5::nFormat:'#af33ff'#,##0.00:1:binary:hex%
+%prison_mines_timeleft_bar_mine5::bar:40:&2:O:&d:x:debug%
+%prison_rank%
+%prison_r%
+%prison_rank_number%
+%prison_rn%
+%prison_rank_tag%
+%prison_rt%
+%prison_rank_ladder_position%
+%prison_rlp%
+%prison_rankup_cost%
+%prison_rc%
+%prison_rankup_cost_formatted%
+%prison_rcf%
+%prison_rankup_cost_percent%
+%prison_rcp%
+%prison_rankup_cost_bar%
+%prison_rcb%
+%prison_rankup_cost_remaining%
+%prison_rcr%
+%prison_rankup_cost_remaining_formatted%
+%prison_rcrf%
+%prison_rankup_cost_remaining_percent%
+%prison_rcrp%
+%prison_rankup_cost_remaining_bar%
+%prison_rcrb%
+%prison_rankup_rank%
+%prison_rr%
+%prison_rankup_rank_tag%
+%prison_rrt%
+%prison_player_balance%
+%prison_pb%
+%prison_player_balance_formatted%
+%prison_pbf%
+%prison_player_balance_earnings_per_minute%
+%prison_pb_epm%
+%prison_player_balance_earnings_per_minute_formatted%
+%prison_pb_epmf%
+%prison_player_token_balance%
+%prison_ptb%
+%prison_player_token_balance_formatted%
+%prison_ptbf%
+%prison_player_token_balance_formatted_metric%
+%prison_ptbfm%
+%prison_player_token_balance_formatted_kmbt%
+%prison_ptbfk%
+%prison_player_token_balance_earnings_per_minute%
+%prison_ptb_epm%
+%prison_player_token_balance_earnings_per_minute_formatted%
+%prison_ptb_epmf%
+%prison_player_sellall_multiplier%
+%prison_psm%
+%prison_player_blocks_total%
+%prison_pbt%
+%prison_player_blocks_total_formatted%
+%prison_pbtf%
+%prison_player_tool_id%
+%prison_ptid%
+%prison_player_tool_name%
+%prison_ptn%
+%prison_player_tool_type%
+%prison_ptt%
+%prison_player_tool_material_type%
+%prison_ptmt%
+%prison_player_tool_data%
+%prison_ptdata%
+%prison_player_tool_lore%
+%prison_ptlore%
+%prison_player_tool_durability_used%
+%prison_ptdu%
+%prison_player_tool_durability_max%
+%prison_ptdm%
+%prison_player_tool_durability_remaining%
+%prison_ptdr%
+%prison_player_tool_durability_percent%
+%prison_ptdp%
+%prison_player_tool_durability_bar%
+%prison_ptdb%
+%prison_player_tool_enchantment_fortune%
+%prison_ptef%
+%prison_player_tool_enchantment_efficency%
+%prison_ptee%
+%prison_player_tool_enchantment_silktouch%
+%prison_ptes%
+%prison_player_tool_enchantment_unbreaking%
+%prison_pteu%
+%prison_player_tool_enchantment_mending%
+%prison_ptem%
+%prison_player_tool_enchantment_luck%
+%prison_ptel%
+%prison_player_health%
+%prison_ph%
+%prison_player_health_max%
+%prison_phm%
+%prison_player_air_max%
+%prison_pam%
+%prison_player_air_remaining%
+%prison_par%
+%prison_player_food_level%
+%prison_pfl%
+%prison_player_food_saturation%
+%prison_pfs%
+%prison_player_food_exhaustion%
+%prison_pfe%
+%prison_player_xp%
+%prison_pxp%
+%prison_player_xp_to_level%
+%prison_pxptl%
+%prison_player_level%
+%prison_pl%
+%prison_player_walk_speed%
+%prison_pws%
+%prison_rank_<laddername>%
+%prison_r_<laddername>%
+%prison_rank_number_<laddername>%
+%prison_rn_<laddername>%
+%prison_rank_tag_<laddername>%
+%prison_rt_<laddername>%
+%prison_rank_ladder_position_<laddername>%
+%prison_rlp_<laddername>%
+%prison_rankup_cost_<laddername>%
+%prison_rc_<laddername>%
+%prison_rankup_cost_formatted_<laddername>%
+%prison_rcf_<laddername>%
+%prison_rankup_cost_percent_<laddername>%
+%prison_rcp_<laddername>%
+%prison_rankup_cost_bar_<laddername>%
+%prison_rcb_<laddername>%
+%prison_rankup_cost_remaining_<laddername>%
+%prison_rcr_<laddername>%
+%prison_rankup_cost_remaining_formatted_<laddername>%
+%prison_rcrf_<laddername>%
+%prison_rankup_cost_remaining_percent_<laddername>%
+%prison_rcrp_<laddername>%
+%prison_rankup_cost_remaining_bar_<laddername>%
+%prison_rcrb_<laddername>%
+%prison_rankup_rank_<laddername>%
+%prison_rr_<laddername>%
+%prison_rankup_rank_tag_<laddername>%
+%prison_rrt_<laddername>%
+%prison_player_balance_<laddername>%
+%prison_pb_<laddername>%
+%prison_player_balance_formatted_<laddername>%
+%prison_pbf_<laddername>%
+%prison_rank__name_<rankname>%
+%prison_r_n_<rankname>%
+%prison_rank__tag_<rankname>%
+%prison_r_t_<rankname>%
+%prison_rank__ladder_<rankname>%
+%prison_r_l_<rankname>%
+%prison_rank__ladder_position_<rankname>%
+%prison_r_lp_<rankname>%
+%prison_rank__cost_<rankname>%
+%prison_r_c_<rankname>%
+%prison_rank__cost_formatted_<rankname>%
+%prison_r_cf_<rankname>%
+%prison_rank__cost_multiplier_<rankname>%
+%prison_r_cm_<rankname>%
+%prison_rank__currency_<rankname>%
+%prison_r_cu_<rankname>%
+%prison_rank__id_<rankname>%
+%prison_r_id_<rankname>%
+%prison_rank__player_count_<rankname>%
+%prison_r_pc_<rankname>%
+%prison_rank__linked_mines_<rankname>%
+%prison_r_lm_<rankname>%
+%prison_rank__player_cost_<rankname>%
+%prison_r_pcst_<rankname>%
+%prison_rank__player_cost_formatted_<rankname>%
+%prison_r_pcf_<rankname>%
+%prison_rank__player_cost_remaining_<rankname>%
+%prison_rank__player_cost_remaining_formatted_<rankname>%
+%prison_rank__player_cost_percent_<rankname>%
+%prison_r_pcp_<rankname>%
+%prison_rank__player_cost_bar_<rankname>%
+%prison_r_pcb_<rankname>%
+%prison_mines_name_<minename>%
+%prison_mn_<minename>%
+%prison_mines_tag_<minename>%
+%prison_mt_<minename>%
+%prison_mines_interval_<minename>%
+%prison_mi_<minename>%
+%prison_mines_interval_formatted_<minename>%
+%prison_mif_<minename>%
+%prison_mines_timeleft_<minename>%
+%prison_mtl_<minename>%
+%prison_mines_timeleft_bar_<minename>%
+%prison_mtlb_<minename>%
+%prison_mines_timeleft_formatted_<minename>%
+%prison_mtlf_<minename>%
+%prison_mines_size_<minename>%
+%prison_ms_<minename>%
+%prison_mines_remaining_<minename>%
+%prison_mr_<minename>%
+%prison_mines_remaining_bar_<minename>%
+%prison_mrb_<minename>%
+%prison_mines_percent_<minename>%
+%prison_mp_<minename>%
+%prison_mines_player_count_<minename>%
+%prison_mpc_<minename>%
+%prison_mines_blocks_mined_<minename>%
+%prison_mbm_<minename>%
+%prison_mines_reset_count_<minename>%
+%prison_mrc_<minename>%
+%prison_top_mine_block_line_header_<minename>%
+%prison_tmbl_header_<minename>%
+%prison_top_mine_block_line_totals_<minename>%
+%prison_tmbl_totals_<minename>%
+%prison_player_blocks_total_<minename>%
+%prison_pbt_<minename>%
+%prison_player_blocks_raw_total_<minename>%
+%prison_pbtr_<minename>%
+%prison_mines_name_playermines%
+%prison_mn_pm%
+%prison_mines_tag_playermines%
+%prison_mt_pm%
+%prison_mines_interval_playermines%
+%prison_mi_pm%
+%prison_mines_interval_formatted_playermines%
+%prison_mif_pm%
+%prison_mines_timeleft_playermines%
+%prison_mtl_pm%
+%prison_mines_timeleft_bar_playermines%
+%prison_mtlb_pm%
+%prison_mines_timeleft_formatted_playermines%
+%prison_mtlf_pm%
+%prison_mines_size_playermines%
+%prison_ms_pm%
+%prison_mines_remaining_playermines%
+%prison_mr_pm%
+%prison_mines_remaining_bar_playermines%
+%prison_mrb_pm%
+%prison_mines_percent_playermines%
+%prison_mp_pm%
+%prison_mines_player_count_playermines%
+%prison_mpc_pm%
+%prison_mines_blocks_mined_playermines%
+%prison_mbm_pm%
+%prison_mines_reset_count_playermines%
+%prison_mrc_pm%
+%prison_player_total_blocks__<blockname>%
+%prison_ptb__<blockname>%
+%prison_player_total_blocks_raw__<blockname>%
+%prison_ptbr__<blockname>%
+%prison_top_mine_block_line_nnn_<minename>%
+%prison_tmbl_nnn_<minename>%
+%prison_top_mine_block_name_nnn_<minename>%
+%prison_tmbn_nnn_<minename>%
+%prison_top_mine_block_chance_nnn_<minename>%
+%prison_tmbc_nnn_<minename>%
+%prison_top_mine_block_placed_nnn_<minename>%
+%prison_tmbpl_nnn_<minename>%
+%prison_top_mine_block_remaing_nnn_<minename>%
+%prison_tmbr_nnn_<minename>%
+%prison_top_mine_block_remaing_bar_nnn_<minename>%
+%prison_tmbrb_nnn_<minename>%
+%prison_top_mine_block_total_nnn_<minename>%
+%prison_tmbt_nnn_<minename>%
+%prison_top_rank_balance_name_nnn_<rankname>%
+%prison_trbn_nnn_<rankname>%
+%prison_top_rank_balance_score_nnn_<rankname>%
+%prison_trbs_nnn_<rankname>%
+%prison_top_rank_balance_balance_nnn_<rankname>%
+%prison_trbb_nnn_<rankname>%
+# PrisonMines
+%prisonmines_blocks_mined_<mine name>%
+%prisonmines_percent_mined_<mine name>%
+%prisonmines_percent_left_<mine name>%
+%prisonmines_time_until_reset_<mine name>%
+%prisonmines_has_timed_reset_<mine name>%
+%prisonmines_has_percentage_reset_<mine name>%
+%prisonmines_name%
+%prisonmines_blocks_mined%
+%prisonmines_percent_mined%
+%prisonmines_percent_left%
+%prisonmines_time_until_reset%
+%prisonmines_has_timed_reset%
+%prisonmines_has_percentage_reset%
+# PrisonRanksX
+%prisonranksx_currentrank_name%
+%prisonranksx_currentrank_displayname%
+%prisonranksx_rankup_name%
+%prisonranksx_rankup_displayname%
+%prisonranksx_rankup_progress%
+%prisonranksx_rankup_progress_double%
+%prisonranksx_rankup_percentage%
+%prisonranksx_rankup_cost%
+%prisonranksx_rankup_cost_formatted%
+%prisonranksx_prestige_name%
+%prisonranksx_prestige_displayname%
+%prisonranksx_nextprestige_cost%
+%prisonranksx_nextprestige_cost_formatted%
+%prisonranksx_money%
+# ProCosmetics
+%procosmetics_coins%
+%procosmetics_cosmetics_activated%
+%procosmetics_treasures_<treasure_name>%
+# ProfessionalBans
+%professionalbans_onlinetime%
+%professionalbans_firstjoin%
+%professionalbans_reports%
+# ProQuest
+%proquests_completed_quests%
+%proquests_active_quests%
+%proquests_monthly_points%
+%proquests_total_points%
+%proquests_progress_bar_<quest identifier>%
+%proquests_progress_<quest identifier>%
+%proquests_total_<quest identifier>%
+# PvPLevels
+%pvplevels_kills%
+%pvplevels_deaths%
+%pvplevels_xp%
+%pvplevels_level%
+%pvplevels_kdr%
+%pvplevels_killstreak%
+%pvplevels_xp_required%
+%pvplevels_xp_progress%
+%pvplevels_xp_progress_style%
+%pvplevels_prefix%
+%pvplevels_group%
+# PvPManager
+%pvpmanager_in_combat%
+%pvpmanager_combat_timeleft%
+%pvpmanager_combat_prefix%
+%pvpmanager_pvp_status%
+%pvpmanager_pvp_status_prefix%
+%pvpmanager_pvp_command_timeleft%
+%pvpmanager_is_newbie%
+%pvpmanager_newbie_timeleft%
+%pvpmanager_newbie_timeleft_formatted%
+%pvpmanager_grant_timeleft%
+%pvpmanager_has_override%
+%pvpmanager_has_respawn_prot%
+%pvpmanager_has_teleport_prot%
+%pvpmanager_current_enemy%
+%pvpmanager_current_enemy_health%
+# PVP Stats
+%pvpstats_kills%
+%pvpstats_deaths%
+%pvpstats_elo%
+%pvpstats_killstreak%
+%pvpstats_maxstreak%
+# PvPStats Plugin
+%pvpstats_kdr%
+# QualityArmory
+%qualityarmory_ammo_type%
+%qualityarmory_ammo_amount%
+# Quests
+%quests_player_quest_points%
+%quests_player_has_journal%
+%quests_player_current_quest_amount%
+%quests_player_completed_quest_amount%
+%quests_player_current_quest_names%
+%quests_player_completed_quest_names%
+%quests_player_current_objectives_<quest>%
+%quests_player_has_current_quest_<quest>%
+%quests_player_has_completed_quest_<quest>%
+%quests_player_cooldown_time_remaining_<quest>%
+%quests_player_current_stage_number_<quest>%
+%quests_player_can_accept_quest_<quest>%
+%quests_player_meets_requirements_to_start_<quest>%
+# QuestCreator
+%questcreator_status_[model id]%
+%questcreator_completion_[model id]%
+%questcreator_cooldownmillis_[model id]%
+%questcreator_cooldown_[model id]%
+%questcreator_lastcompletionmillis_[model id]%
+%questcreator_lastcompletion_[model id]%
+%questcreator_variable_[variable name]%
+%questcreator_hasjournaltoggle%
+# QuickSell
+%quicksell_booster%
+%quicksell_booster_time%
+# RecentFind (Treasures Add-on)
+%treasuresrecentfind_find_number_<number>%
+%treasuresrecentfind_from_first_<number>%
+# RabbitsVSPenguins
+%rvp_arenaplayers_count_< arena >%
+%rvp_arena_status_< arena >%
+%rvp_kills%
+%rvp_loses%
+%rvp_ties%
+%rvp_wins%
+# RageMode
+%ragemode_kills%
+%ragemode_axe_kills%
+%ragemode_direct_arrow_kills%
+%ragemode_explosion_kills%
+%ragemode_knife_kills%
+%ragemode_deaths%
+%ragemode_axe_deaths%
+%ragemode_direct_arrow_deaths%
+%ragemode_explosion_deaths%
+%ragemode_knife_deaths%
+%ragemode_current_streak%
+%ragemode_longest_streak%
+%ragemode_points%
+%ragemode_games%
+%ragemode_wins%
+%ragemode_kd%
+%ragemode_rank%
+# Rankup
+%rankup_current_rank%
+%rankup_next_rank%
+%rankup_current_prestige%
+%rankup_next_prestige%
+%rankup_money%
+%rankup_money_formatted%
+%rankup_prestige_money%
+%rankup_prestige_money_formatted%
+%rankup_money_left%
+%rankup_money_left_formatted%
+%rankup_percent_left%
+%rankup_percent_left_formatted%
+%rankup_percent_done_formatted%
+%rankup_requirement_<requirement>[_<left/percent_left/percent_done>]%
+%rankup_rank_requirement_<rank>_<requirement>[_<left/percent_left/percent_done>]%
+%rankup_rank_money_<rank>%
+%rankup_rank_money_<rank>_left%
+%rankup_rank_requirement_<rank>_money_percent_[done/left]%
+# RealisticWorldGenerator
+%rwg_schematicAmount%
+%rwg_schematics%
+%rwg_biome%
+%rwg_position1%
+%rwg_position2%
+# RedProtect
+%redprotect_player_in_region%
+%redprotect_player_used_claims%
+%redprotect_player_used_blocks%
+%redprotect_player_total_claims%
+%redprotect_player_total_blocks%
+%redprotect_player_region_names_leader%
+%redprotect_player_region_names_admin%
+%redprotect_player_region_names_member%
+%redprotect_player_region_names_leader_<world name>%
+%redprotect_player_region_names_admin_<world name>%
+%redprotect_player_region_names_member_<world name>%
+%redprotect_region_value%
+%redprotect_region_area%
+%redprotect_region_welcome%
+%redprotect_region_center_x%
+%redprotect_region_center_y%
+%redprotect_region_center_z%
+%redprotect_region_flag_value_<flag name>%
+# ReferralSystem
+%rs_points%
+%rs_referrals%
+# RestrictedDimensions
+%restricteddimensions_has_access_<dimension>%
+# RocketPlaceholders
+%rp_<name>%
+# RogueParkour
+%RogueParkour-temporary_top_<number>;<type>%
+%RogueParkour-temporary_get_<player>%
+# RoyalCommands
+%royalcommands_nickname%
+# RPGInventory
+%rpginv_damage_bonus%
+%rpginv_bow_damage_bonus%
+%rpginv_hand_damage_bonus%
+%rpginv_crit_damage_bonus%
+%rpginv_crit_chance%
+%rpginv_armor_bonus%
+%rpginv_speed_bonus%
+%rpginv_jump_bonus%
+# RTP
+%rtp_player_status%
+%rtp_total_queue_length%
+%rtp_public_queue_length%
+%rtp_personal_queue_length%
+%rtp_teleport_world%
+%rtp_teleport_x%
+%rtp_teleport_y%
+%rtp_teleport_z%
+# Sack
+%sack_name%
+%sack_slots%
+%sack_num_of_sacks%
+%sack_empty_slots%
+%sack_filled_slots%
+%sack_total_slots%
+%sack_total_item_count%
+# ScreamingBedWars
+%bedwars_all_games_players%
+%bedwars_all_games_maxplayers%
+%bedwars_all_games_anyrunning%
+%bedwars_all_games_anywaiting%
+%bedwars_current_game%
+%bedwars_current_game_players%
+%bedwars_current_game_minplayers%
+%bedwars_current_game_maxplayers%
+%bedwars_current_game_world%
+%bedwars_current_game_state%
+%bedwars_current_game_time%
+%bedwars_current_game_timeformat%
+%bedwars_current_game_elapsedtime%
+%bedwars_current_game_elapsedtimeformat%
+%bedwars_current_game_running%
+%bedwars_current_game_waiting%
+%bedwars_current_available_teams%
+%bedwars_current_connected_teams%
+%bedwars_current_teamchests%
+%bedwars_current_team%
+%bedwars_current_team_color%
+%bedwars_current_team_colored%
+%bedwars_current_team_players%
+%bedwars_current_team_maxplayers%
+%bedwars_current_team_bed%
+%bedwars_current_team_teamchests%
+%bedwars_current_team_bedsymbol%
+%bedwars_current_game_team_<team_name>_colored%
+%bedwars_current_game_team_<team_name>_color%
+%bedwars_current_game_team_<team_name>_ingame%
+%bedwars_current_game_team_<team_name>_players%
+%bedwars_current_game_team_<team_name>_maxplayers%
+%bedwars_current_game_team_<team_name>_bed%
+%bedwars_current_game_team_<team_name>_bedsymbol%
+%bedwars_current_game_team_<team_name>_teamchests%
+%bedwars_game_<game>_name%
+%bedwars_game_<game>_players%
+%bedwars_game_<game>_minplayers%
+%bedwars_game_<game>_maxplayers%
+%bedwars_game_<game>_world%
+%bedwars_game_<game>_state%
+%bedwars_game_<game>_available_teams%
+%bedwars_game_<game>_connected_teams%
+%bedwars_game_<game>_teamchests%
+%bedwars_game_<game>_time%
+%bedwars_game_<game>_timeformat%
+%bedwars_game_<game>_elapsedtime%
+%bedwars_game_<game>_elapsedtimeformat%
+%bedwars_game_<game>_running%
+%bedwars_game_<game>_waiting%
+%bedwars_game_<game>_team_<team_name>_colored%
+%bedwars_game_<game>_team_<team_name>_color%
+%bedwars_game_<game>_team_<team_name>_ingame%
+%bedwars_game_<game>_team_<team_name>_players%
+%bedwars_game_<game>_team_<team_name>_maxplayers%
+%bedwars_game_<game>_team_<team_name>_bed%
+%bedwars_game_<game>_team_<team_name>_bedsymbol%
+%bedwars_game_<game>_team_<team_name>_teamchests%
+%bedwars_stats_deaths%
+%bedwars_stats_destroyed_beds%
+%bedwars_stats_kills%
+%bedwars_stats_loses%
+%bedwars_stats_score%
+%bedwars_stats_wins%
+%bedwars_stats_games%
+%bedwars_stats_kd%
+%bedwars_otherstats_<player>_deaths%
+%bedwars_otherstats_<player>_destroyed_beds%
+%bedwars_otherstats_<player>_kills%
+%bedwars_otherstats_<player>_loses%
+%bedwars_otherstats_<player>_score%
+%bedwars_otherstats_<player>_wins%
+%bedwars_otherstats_<player>_games%
+%bedwars_otherstats_<player>_kd%
+%bedwars_leaderboard_score_<position>_name%
+%bedwars_leaderboard_score_<position>_uuid%
+%bedwars_leaderboard_score_<position>_deaths%
+%bedwars_leaderboard_score_<position>_destroyed_beds%
+%bedwars_leaderboard_score_<position>_kills%
+%bedwars_leaderboard_score_<position>_loses%
+%bedwars_leaderboard_score_<position>_score%
+%bedwars_leaderboard_score_<position>_wins%
+%bedwars_leaderboard_score_<position>_games%
+%bedwars_leaderboard_score_<position>_kd%
+# Seasons
+%seasons_season%
+%seasons_season_[world]%
+%seasons_weather%
+%seasons_weather_[world]%
+%seasons_day%
+%seasons_day_[world]%
+# SellAll
+%sellall_multiplier%
+%sellall_multitime%
+# SignLink
+%sl_[variable name]%
+# SimpleCoins
+%simplecoins_balane%
+%simplecoins_currency_name%
+# SimpleCoinsAPI
+%simplecoinsapi_coins%
+# SimpleKillTracker
+%simplekilltracker_kills%
+%simplekilltracker_deaths%
+%simplekilltracker_kdr%
+# SimplePrefix
+%simpleprefix_prefix%
+%simpleprefix_suffix%
+# Simple Suffix
+%simplesuffix_prefix%
+%simplesuffix_suffix%
+# SkillAPI
+%skillapi_attribute_points%
+%skillapi_mana%
+%skillapi_max_mana%
+%skillapi_skill_level_<skillName>%
+%skillapi_skill_points_<skillName>%
+%skillapi_skill_cost_<skillName>%
+%skillapi_skill_levelreq_<skillName>%
+%skillapi_skill_is_maxed_<skillName>%
+%skillapi_skill_message_<skillName>%
+%skillapi_skill_type_<skillName>%
+%skillapi_skill_req_<skillName>%
+%skillapi_player_skill_points_<#>%
+%skillapi_player_skill_level_<#>%
+%skillapi_player_skill_levelreq_<#>%
+%skillapi_player_skill_name_<#>%
+%skillapi_player_skill_message_<#>%
+%skillapi_player_skill_req_<#>%
+%skillapi_player_skill_type_<#>%
+%skillapi_player_skill_can_autolevel_<#>%
+%skillapi_player_skill_can_cast_<#>%
+# SkinsRestorer
+%skinsrestorer_getSkinName%
+%skinsrestorer_getTextureUrl_Or_PlayerName%
+%skinsrestorer_getTextureUrl_Or_Empty%
+%skinsrestorer_getTextureUrl_Or_Null%
+%skinsrestorer_getTextureUrl_Or_Steve%
+%skinsrestorer_getTextureUrl_Or_Alex%
+# Skript
+%skript_<variable name>%
+# SkyWars
+%skywars_coins%
+%skywars_stats_deaths%
+%skywars_stats_kills%
+%skywars_stats_wins%
+%skywars_stats_played%
+%skywars_stats_arrow_shot%
+%skywars_stats_arrow_hit%
+%skywars_stats_blocks_broken%
+%skywars_stats_blocks_placed%
+%skywars_stats_distance_walked%
+%skywars_stats_time_played%
+%skywars_glass%
+%skywars_arena_name%
+%skywars_arena_max_players%
+%skywars_arena_ingame_players%
+# SkyWars X
+%skywars_players_count%
+%skywars_parties_count%
+%skywars_lobby_players_count%
+%skywars_arenas_count%
+%skywars_kits_count%
+%skywars_trails_count%
+%skywars_cages_count%
+%skywars_kills%
+%skywars_deaths%
+%skywars_wins%
+%skywars_modifier%
+%skywars_projectiles_launched%
+%skywars_projectiles_hit%
+%skywars_player_exp%
+%skywars_player_rank%
+%skywars_blocks_placed%
+%skywars_blocks_broken%
+%skywars_arena%
+%skywars_party_leader%
+%skywars_selected_kit%
+%skywars_selected_trail%
+%skywars_selected_cage%
+# SkywarsReloaded
+%skywarsreloaded_score%
+%skywarsreloaded_wins%
+%skywarsreloaded_kills%
+%skywarsreloaded_deaths%
+%skywarsreloaded_games%
+%skywarsreloaded_games_played%
+%skywarsreloaded_map_name%
+%skywarsreloaded_selected_kit%
+%skywarsreloaded_blocks%
+%skywarsreloaded_timevote%
+%skywarsreloaded_time_vote%
+%skywarsreloaded_opvote%
+%skywarsreloaded_op_vote%
+%swr_wins%
+%swr_losses%
+%swr_kills%
+%swr_deaths%
+%swr_xp%
+%swr_level%
+%swr_games_played%
+%swr_kill_death%
+%swr_win_loss%
+# Soul
+%soul_balance%
+%soul_togal_gather%
+%soul_gather%
+%soul_gather_amount%
+%soul_gather_rate%
+%soul_capacity%
+# Spark
+%spark_tps%
+%spark_tps_5s%
+%spark_tps_10s%
+%spark_tps_1m%
+%spark_tps_5m%
+%spark_tps_15m%
+%spark_cpu_system%
+%spark_cpu_system_10s%
+%spark_cpu_system_1m%
+%spark_cpu_system_15m%
+%spark_cpu_process%
+%spark_cpu_process_10s%
+%spark_cpu_process_1m%
+%spark_cpu_process_15m%
+%spark_tickduration%
+%spark_tickduration_10s%
+%spark_tickduration_1m%
+# SQLPerms
+%sqlperms_rank_<channel>%
+%sqlperms_prefix_<chanel>%
+# SQLTokens
+%sqltokens_tokens%
+# Staff Facilities
+%stafffacilities_bungeetotal%
+%stafffacilities_staffonline%
+%stafffacilities_onlineplayers%
+%stafffacilities_dutysize%
+%stafffacilities_ischatmuted%
+%stafffacilities_playergamemode%
+%stafffacilities_isplayerfrozen%
+%stafffacilities_maintenancemode%
+%stafffacilities_amountofreports%
+%stafffacilities_onduty%
+%stafffacilities_ongodmode%
+%stafffacilities_onfly%
+%stafffacilities_vanished%
+%stafffacilities_fakeleaved%
+%stafffacilities_watchovered%
+%stafffacilities_staffwatched%
+%stafffacilities_staffvanished%
+%stafffacilities_tab_duty%
+%stafffacilities_tab_fakeleave%
+%stafffacilities_tab_freeze%
+%stafffacilities_tab_staffvanish%
+%stafffacilities_tab_vanish%
+# Statz
+%statz_deaths%
+%statz_blocks_broken%
+%statz_blocks_placed%
+%statz_blocks_broken_<block_ID:data>%
+%statz_blocks_placed_<block_ID:data>%
+%statz_blocks_broken_<block_name>%
+%statz_blocks_placed_<block_name>%
+%statz_caught_items%
+%statz_crafted_items%
+%statz_damage_taken%
+%statz_distance_traveled%
+%statz_distance_traveled_allworlds_<moveType>%
+%statz_distance_traveled_<world>%
+%statz_distance_traveled_<world>:<moveType>%
+%statz_food_eaten%
+%statz_food_eaten_<food_name>%
+%statz_joins%
+%statz_mobs_killed%
+%statz_mobs_killed_<mob_name>%
+%statz_players_killed%
+%statz_time_formated_dhm%
+%statz_time_formated_dh%
+%statz_time_formated_d%
+%statz_time_day%
+%statz_time_hour%
+%statz_time_minute%
+%statz_time_played%
+%statz_times_shorn%
+%statz_villager_trades%
+%statz_villager_trades_<item_name>%
+%statz_xp_gained%
+# Streaming Drops
+%streamingdrops_dropsamount%
+%streamingdrops_generaldropsamount%
+%streamingdrops_globallivetag%
+%streamingdrops_nextdroptime%
+%streamingdrops_senddrops%
+%streamingdrops_streamerlivetag%
+%streamingdrops_topdropsprefix%
+%streamingdrops_twitch%
+# StrikePractice 2
+%strikepractice_players%
+%strikepractice_next_event_name%
+%strikepractice_next_event_time%
+%strikepractice_in_fight%
+%strikepractice_in_queue%
+%strikepractice_in_ranked_queue%
+%strikepractice_in_unranked_queue%
+%strikepractice_online_staff%
+%strikepractice_tps%
+%strikepractice_time%
+%strikepractice_ping%
+%strikepractice_kills%
+%strikepractice_deaths%
+%strikepractice_premiummatches%
+%strikepractice_brackets_wins%
+%strikepractice_lms_wins%
+%strikepractice_party_vs_party_wins%
+%strikepractice_player%
+%strikepractice_custom_name%
+%strikepractice_display_name%
+%strikepractice_world%
+%strikepractice_global_elo%
+%strikepractice_elo_rank%
+%strikepractice_elo_<kit>%
+%strikepractice_party_members%
+%strikepractice_party_owner%
+%strikepractice_enderpearl_cooldown%
+%strikepractice_is_enderpearl_cooldown%
+%strikepractice_arena%
+%strikepractice_kit%
+%strikepractice_raw_arena%
+%strikepractice_raw_kit%
+%strikepractice_ranked%
+%strikepractice_is_cooldown_(tag)%
+%strikepractice_cooldown _(tag)%
+%strikepractice_duration%
+%strikepractice_total_duration%
+%strikepractice_opponent%
+%strikepractice_opponent_ping%
+%strikepractice_cps%
+%strikepractice_opponent_cps%
+%strikepractice_total_rounds%
+%strikepractice_round%
+%strikepractice_own_wins%
+%strikepractice_opponent_wins%
+%strikepractice_is_bestof%
+%strikepractice_build%
+%strikepractice_ffa_players%
+%strikepractice_ffa_rollback%
+%strikepractice_[sumo/juggernaut/koth/lms/brackets]_started%
+%strikepractice_enemy_team_members%
+%strikepractice_own_team_members%
+%strikepractice_enemy_team_left%
+%strikepractice_own_team_left%
+%strikepractice_search_range1%
+%strikepractice_queuetype%
+%strikepractice_wait_time%
+%strikepractice_current_fight_player1%
+%strikepractice_current_fight_player2%
+%strikepractice_player1_ping%
+%strikepractice_player2_ping%
+%strikepractice_player1_cps%
+%strikepractice_player2_cps%
+%strikepractice_players_left%
+%strikepractice_total_players%
+%strikepractice_estimated_time_left%
+%strikepractice_alive%
+%strikepractice_timer%
+%strikepractice_capper%
+%strikepractice_capper_team%
+%strikepractice_juggernaut%
+%strikepractice_limits_update%
+%strikepractice_rankeds_left%
+%strikepractice_rank%
+%strikepractice_unrankeds_left%
+%strikepractice_top_[stats][number]%
+%strikepractice_top_[stats][number]_value%
+# stTitles
+%sttitles_name%
+%sttitles_id%
+%sttitles_display%
+%sttitles_content%
+# SubServers
+%subservers_proxies()%
+%subservers_proxy.displayname(<Proxy>)%
+%subservers_proxy.type(<Proxy>)_{Master Proxy, Proxy}%
+%subservers_proxy.players(<Proxy>)%
+%subservers_proxy.subdata(<Proxy>)_{Connected, Disconnected}%
+%subservers_proxy.subdata.channels(<Proxy>)%
+%subservers_proxy.subdata.subchannels(<Proxy>)%
+%subservers_proxy.signature(<Proxy>)%
+%subservers_hosts()%
+%subservers_host.displayname(<Host>)%
+%subservers_host.available(<Host>)_{Available, Unavailable}%
+%subservers_host.enabled(<Host>)_{Enabled, Disabled}%
+%subservers_host.address(<Host>)%
+%subservers_host.creator.templates(<Host>)%
+%subservers_host.creator.template.displayname(<Host>, <Template>)%
+%subservers_host.creator.template.enabled(<Host>, <Template>)_{Enabled, Disabled}%
+%subservers_host.creator.template.type(<Host>, <Template>)%
+%subservers_host.creator.template.requiresversion(<Host>, <Template>)_{Optional, Required}%
+%subservers_host.creator.template.updatable(<Host>, <Template>)_{Updatable, Not Updatable}%
+%subservers_host.subservers(<Host>)%
+%subservers_host.players(<Host>)%
+%subservers_host.subdata(<Host>)_{Connected, Unsupported, Disconnected}%
+%subservers_host.subdata.channels(<Host>)%
+%subservers_host.subdata.subchannels(<Host>)%
+%subservers_host.signature(<Host>)%
+%subservers_servers()%
+%subservers_server.displayname(<Server>)%
+%subservers_server.type(<Server>)_{Subserver, Server}%
+%subservers_server.groups(<Server>)%
+%subservers_server.address(<Server>)%
+%subservers_server.motd(<Server>)%
+%subservers_server.restricted(<Server>)_{Public, Private}%
+%subservers_server.hidden(<Server>)_{Visible, Hidden}%
+%subservers_server.players(<Server>)%
+%subservers_server.subdata(<Server>)_{Connected, Disconnected}%
+%subservers_server.subdata.channels(<Server>)%
+%subservers_server.subdata.subchannels(<Server>)%
+%subservers_server.signature(<Server>)%
+%subservers_subservers()%
+%subservers_subserver.displayname(<Subserver>)%
+%subservers_subserver.available(<Subserver>)_{Available, Unavailable}%
+%subservers_subserver.enabled(<Subserver>)_{Enabled, Disabled}%
+%subservers_subserver.editable(<Subserver>)_{Editable, Locked}%
+%subservers_subserver.host(<Subserver>)%
+%subservers_subserver.template(<Subserver>)%
+%subservers_subserver.template.displayname(<Subserver>)%
+%subservers_subserver.template.enabled(<Subserver>)_{Enabled, Disabled}%
+%subservers_subserver.template.type(<Subserver>)%
+%subservers_subserver.template.requiresversion(<Subserver>)_{Optional, Required}%
+%subservers_subserver.template.updatable(<Subserver>)_{Updatable, Not Updatable}%
+%subservers_subserver.groups(<Subserver>)%
+%subservers_subserver.address(<Subserver>)%
+%subservers_subserver.motd(<Subserver>)%
+%subservers_subserver.logging(<Subserver>)_{Logging, Muted}%
+%subservers_subserver.running(<Subserver>)_{Running, Offline}%
+%subservers_subserver.online(<Subserver>)_{Online, Starting, Offline}%
+%subservers_subserver.temporary(<Subserver>)_{Permanent, Temporary}%
+%subservers_subserver.stopaction(<Subserver>)%
+%subservers_subserver.incompatibilities(<Subserver>)%
+%subservers_subserver.incompatibilities.current(<Subserver>)%
+%subservers_subserver.restricted(<Subserver>)_{Public, Private}%
+%subservers_subserver.hidden(<Subserver>)_{Visible, Hidden}%
+%subservers_subserver.players(<Subserver>)%
+%subservers_subserver.subdata(<Subserver>)_{Connected, Disconnected}%
+%subservers_subserver.subdata.channels(<Subserver>)%
+%subservers_subserver.subdata.subchannels(<Subserver>)%
+%subservers_subserver.signature(<Subserver>)%
+# SuperbVote
+%superbvote_votes%
+%superbvote_has_voted%
+%superbvote_top_voter_name_<index>%
+%superbvote_top_voter_votes_<index>%
+# SuperCredits
+%scredits_value%
+# SuperVanish
+%supervanish_isvanished%
+%supervanish_vanishedplayers%
+%supervanish_playercount%
+# The Time
+%thetime_date_tick%
+%thetime_date_second%
+%thetime_date_minute%
+%thetime_date_hour%
+%thetime_date_day%
+%thetime_date_day_name%
+%thetime_date_dayOfWeek%
+%thetime_date_week%
+%thetime_date_month%
+%thetime_date_month_name%
+%thetime_date_year%
+%thetime_date_era%
+%thetime_date_era_name%
+# ThemePark
+%tp_name:<AttractionID>%
+%tp_status:<AttractionID>%
+%tp_region:<AttractionID>%
+%tp_ridecount%
+%tp_ridecount:<AttractionID>%
+%tp_ridecounttop_name:<AttractionID>:<Position>[:Type]%
+%tp_ridecounttop_value:<AttractionID>:<Position>[:Type]%
+# Thirst
+%thirst_level%
+# TicketGUI
+%ticketgui_blacklist_points_current%
+%ticketgui_blacklist_points_max%
+%ticketgui_tickets_handled%
+%ticketgui_tickets_sent%
+# Timed Rewards
+%trs_claimed_<reward>%
+%trs_time_remaining_<reward>%
+%trs_name_<reward>%
+# TimeManager
+%tm_currentday%
+%tm_daypart%
+%tm_dd%
+%tm_elapseddays%
+%tm_mm%
+%tm_monthname%
+%tm_time%
+%tm_yearweek%
+%tm_yy%
+%tm_yyyy%
+# Time Tokens
+%timetokens_time_played%
+%timetokens_token_name_plural%
+%timetokens_token_name_singular%
+%timetokens_player_name%
+%timetokens_player_tokens%
+%timetokens_daily_bonus_remaining%
+%timetokens_server_name%
+%timetokens_currently_open_menu%
+# TNTRun_Reloaded
+%tntrun_allplayers_<arena>%
+%tntrun_arena_count%
+%tntrun_currency_<arena>%
+%tntrun_current_arena%
+%tntrun_doublejumps%
+%tntrun_joinfee_<arena>%
+%tntrun_leaderboard_losses_player_<position>%
+%tntrun_leaderboard_losses_score_<position>%
+%tntrun_leaderboard_played_player_<position>%
+%tntrun_leaderboard_played_score_<position>%
+%tntrun_leaderboard_wins_player_<position>%
+%tntrun_leaderboard_wins_score_<position>%
+%tntrun_losses%
+%tntrun_nopvp_arena_count%
+%tntrun_nopvp_player_count%
+%tntrun_played%
+%tntrun_players_<arena>%
+%tntrun_player_count%
+%tntrun_player_count_<arena>%
+%tntrun_pvp_arena_count%
+%tntrun_pvp_player_count%
+%tntrun_spectators_<arena>%
+%tntrun_status_<arena>%
+%tntrun_version%
+%tntrun_wins%
+# TokenEnchant
+%tokenenchant_tokens%
+%nf_%
+%tokenenchant_token%
+%tokenenchant_token_long%
+%tokenenchant_token_num%
+%tokenenchant_token_num_long%
+%tokenenchant_<enchantment>_level%
+%tokenenchant_<enchantment>_affordablelevel%
+%tokenenchant_<enchantment>_affordablecost%
+%tokenenchant_<enchantment>_cost%
+%tokenenchant_<enchantment>_costmax%
+%tokenenchant_<enchantment>_cost_<X>%
+%tokenenchant_<enchantment>_fullcostmax%
+%tokenenchant_<enchantment>_fullcost_<X>%
+%tokenenchant_<enchantment>_max%
+%tokenenchant_<enchantment>_playermax%
+%tokenenchant_<enchantment>_description%
+%tokenenchant_<enchantment>_version%
+%tokenenchant_<enchantment>_fullrefund%
+%tokenenchant_<enchantment>_fullrefund_long%
+%tokenenchant_<enchantment>_refund_Y%
+%tokenenchant_<enchantment>_refund_Y_long%
+%tokenenchant_<enchantment>_alias%
+%tokenenchant_tokenmultiplier%
+%tokenenchant_<enchantment>_occurrencemultiplier%
+%tokenenchant_<enchantment>_occurrence_<X>%
+%tokenenchant_repair_cost%
+%tokenenchant_repair_cost_long%
+%tokenenchant_repair_cost_num%
+%tokenenchant_repair_cost_num_long%
+%tokenenchant_enchantments%
+%tokenenchant_baltop_<X>_name%
+%tokenenchant_baltop_<X>_balance%
+%tokenenchant_<enchantment>_allowed%
+%tokenenchant_<enchantment>_permission_node%
+%tokenenchant_<enchantment>_has_permission%
+%tokenenchant_<enchantment>_conflict_list%
+# TokenManager
+%tm_tokens%
+%tm_tokens_commas%
+%tm_tokens_formatted%
+%tm_rank%
+%tm_top_name_[position]%
+%tm_top_tokens_[position]%
+# Tokens
+%tokens_getTokens%
+# TokensPlus
+%tokensplus_tokens%
+%tokensplus_tokens_commas%
+%tokensplus_tokens_formatted%
+# TownyChat
+%townychat_channel_tag%
+%townychat_channel_name%
+%townychat_message_color%
+%townychat_world%
+%townychat_town%
+%townychat_townformatted%
+%townychat_towntag%
+%townychat_towntagoverride%
+%townychat_nation%
+%townychat_nationformatted%
+%townychat_nationtag%
+%townychat_nationtagoverride%
+%townychat_townytag%
+%townychat_townyformatted%
+%townychat_townytagoverride%
+%townychat_title%
+%townychat_surname%
+%townychat_townynameprefix%
+%townychat_townynamepostfix%
+%townychat_townycolor%
+%townychat_group%
+%townychat_permprefix%
+%townychat_permsuffix%
+%townychat_channeltag%
+# TransmuteIt
+%transmuteit_emc%
+%transmuteit_discoveries%
+%transmuteit_total_discoveries%
+%transmuteit_discovered_[ITEM]%
+# Treasures
+%treasures_keys_<treasure name>%
+%treasures_canbuy_treasure_<treasure name>-<config file>%
+%treasures_treasure_price_<treasure name>-<config file>%
+# Trey's Double Jump
+%tdj_cooldown%
+%tdj_flightenabled%
+%tdj_doublejumpenabled%
+%tdj_groundpoundenabled%
+%tdj_canusegroundpound%
+# TrickOrTreat
+%trickortreat_sweets%
+%trickortreat_doors_found%
+%trickortreat_sweets_average%
+%trickortreat_is_at_door%
+%trickortreat_current_ingredient%
+%trickortreat_current_head%
+%trickortreat_chestplate%
+%trickortreat_leggings%
+%trickortreat_boots%
+# UltimateChat
+%uchat_player_channel_name%
+%uchat_player_channel_alias%
+%uchat_player_tell_with%
+%uchat_player_ignoring%
+%uchat_placeholder_<some uchat placeholder>%
+%uchat_tag_<uchat tag name>%
+# UltimateClaims
+%ultimateclaims_claims%
+%ultimateclaims_owner%
+%ultimateclaims_bans%
+%ultimateclaims_totalpower%
+%ultimateclaims_remainingpower%
+%ultimateclaims_totalchunks%
+# UltimateServerManager
+%usm_plugins%
+%usm_uptime%
+%usm_tps%
+%usm_allocatedMemory%
+%usm_maxMemory%
+%usm_<world>_chunks%
+%usm_<world>_entities%
+%usm_<world>_tiles%
+# UltimateVotes
+%ultimatevotes_monthlyvotes%
+%ultimatevotes_totalvotes%
+%ultimatevotes_hasvoted%
+# UnityGen
+%unitygen_userlimit%
+%unitygen_usergens%
+# uSkyBlock
+%uskyblock_version%
+%uskyblock_island_level%
+%uskyblock_island_level_int%
+%uskyblock_island_rank%
+%uskyblock_island_leader%
+%uskyblock_island_biome%
+%uskyblock_island_schematic%
+%uskyblock_island_partysize%
+%uskyblock_island_partysize_max%
+%uskyblock_island_members%
+%uskyblock_island_trustees%
+%uskyblock_island_bans%
+%uskyblock_island_location%
+%uskyblock_island_location_x%
+%uskyblock_island_location_y%
+%uskyblock_island_location_z%
+%uskyblock_island_animals%
+%uskyblock_island_animals_max%
+%uskyblock_island_monsters%
+%uskyblock_island_monsters_max%
+%uskyblock_island_villagers%
+%uskyblock_island_villagers_max%
+%uskyblock_island_golems%
+%uskyblock_island_golems_max%
+%uskyblock_island_copper_golems%
+%uskyblock_island_copper_golems_max%
+# Vault
+%vault_eco_balance%
+%vault_eco_balance_<number>dp%
+%vault_eco_balance_fixed%
+%vault_eco_balance_formatted%
+%vault_eco_balance_commas%
+%vault_group%
+%vault_group_capital%
+%vault_groups%
+%vault_groups_capital%
+%vault_prefix%
+%vault_suffix%
+%vault_groupprefix%
+%vault_groupprefix_<position>%
+%vault_groupsuffix%
+%vault_groupsuffix_<position>%
+%vault_hasgroup_<group>%
+%vault_inprimarygroup_<group>%
+# VenturaCalendar
+%venturacalendar_date_tick%
+%venturacalendar_date_second%
+%venturacalendar_date_minute%
+%venturacalendar_date_hour%
+%venturacalendar_date_day%
+%venturacalendar_date_day_name%
+%venturacalendar_date_dayofweek%
+%venturacalendar_date_week%
+%venturacalendar_date_month%
+%venturacalendar_date_month_name%
+%venturacalendar_date_year%
+%venturacalendar_date_era%
+%venturacalendar_date_era_name%
+# ViaVersion
+%viaversion_player_protocol_id%
+%viaversion_player_protocol_version%
+# VKBackPack/)
+%vkbackpack_bpname%
+%vkbackpack_bpslots%
+%vkbackpack_maxbp%
+# VoteRoulette
+%voteroulette_votes_lifetime%
+%voteroulette_votes_day%
+%voteroulette_current_vote_cycle%
+%voteroulette_current_vote_streak%
+%voteroulette_hours_since_last_vote%
+%voteroulette_longest_vote_streak%
+%voteroulette_unclaimed_milestone_count%
+%voteroulette_unclaimed_reward_count%
+%voteroulette_last_vote_timestamp%
+# VotingPlugin
+%VotingPlugin_total%
+%VotingPlugin_alltimetotal%
+%VotingPlugin_lastmonthtotal%
+%VotingPlugin_DisableBroadcast%
+%VotingPlugin_MilestoneCount%
+%VotingPlugin_VoteShopLimit_VOTESHOP%
+%VotingPlugin_Total_AllTime%
+%VotingPlugin_Total_Monthly%
+%VotingPlugin_Total_Weekl%
+%VotingPlugin_Total_Daily%
+%VotingPlugin_BestDailyTotal%
+%VotingPlugin_BestWeeklyTotal%
+%VotingPlugin_BestMonthlyTotal%
+%VotingPlugin_DailyVoteStreak%
+%VotingPlugin_WeeklyVoteStreak%
+%VotingPlugin_MonthVoteStreak%
+%VotingPlugin_BestDailyVoteStreak%
+%VotingPlugin_BestWeeklyVoteStreak%
+%VotingPlugin_BestMonthVoteStreak%
+%VotingPlugin_Points%
+%VotingPlugin_Points_Format%
+%VotingPlugin_CanVote%
+%VotingPlugin_CanVoteSite%
+%VotingPlugin_Next_AnySite%
+%VotingPlugin_Next_VOTESITE%
+%VotingPlugin_Last_VOTESITE%
+%VotingPlugin_CanVote_VOTESITE%
+%VotingPlugin_Top_All_Position%
+%VotingPlugin_Top_Month_Position%
+%VotingPlugin_Top_Week_Position%
+%VotingPlugin_Top_Daily_Position%
+%VotingPlugin_VotePartyContributedVotes%
+%VotingPlugin_Top_AllVotes_#%
+%VotingPlugin_Top_All_#%
+%VotingPlugin_Top_Month_#%
+%VotingPlugin_Top_MonthVotes_#%
+%VotingPlugin_Top_Week_#%
+%VotingPlugin_Top_WeekVotes_#%
+%VotingPlugin_Top_Daily_#%
+%VotingPlugin_Top_DailyVotes_#%
+%VotingPlugin_VotePartyVotesCurrent%
+%VotingPlugin_VotePartyVotesNeeded%
+%VotingPlugin_VotePartyVotesRequired%
+%VotingPlugin_BungeeVotePartyVotesCurrent%
+%VotingPlugin_BungeeVotePartyVotesNeeded%
+%VotingPlugin_BungeeVotePartyVotesRequired%
+%VotingPlugin_GlobalMonthTotal%
+%VotingPlugin_GlobalAllTimeTotal%
+%VotingPlugin_GlobalWeeklyTotal%
+%VotingPlugin_GlobalDailyTotal%
+%VotingPlugin_TimeUntilDayReset%
+# Weight-RPG
+%weight-rpg_current_weight%
+%weight-rpg_max_weight%
+%weight-rpg_armor_weight%
+%weight-rpg_item_in_main_hand%
+%weight-rpg_item_in_second_hand%
+%weight-rpg_weight_level1%
+%weight-rpg_weight_level2%
+%weight-rpg_weight_level3%
+# WickedSkyWars
+%wickedskywars_score%
+%wickedskywars_kills%
+%wickedskywars_deaths%
+%wickedskywars_played%
+%wickedskywars_won%
+# WorldBorder
+%worldborder_size%
+%worldborder_center_z%
+%worldborder_center_x%
+%worldborder_damage_amount%
+%worldborder_damage_buffer%
+%worldborder_warning_time%
+%worldborder_warning_distance%
+# WorldGuard
+%worldguard_region_name%
+%worldguard_region_name_capitalized%
+%worldguard_region_owner%
+%worldguard_region_owner_groups%
+%worldguard_region_members%
+%worldguard_region_members_groups%
+%worldguard_region_flags%
+%worldguard_region_has_flag_<FlagName>%
+%worldguard_region_min_point_x%
+%worldguard_region_min_point_y%
+%worldguard_region_min_point_z%
+%worldguard_region_max_point_x%
+%worldguard_region_max_point_y%
+%worldguard_region_max_point_z%
+%worldguard_<Any WG Placeholder>_<Priority (Lowest number = Highest priority)>%
+%worldguard_<Any WG Placeholder>:<World>,<X>,<Y>,<Z>%
+# XLTournaments
+%xlt_{tournamentId}_top1name%
+%xlt_{tournamentId}_top2name%
+%xlt_{tournamentId}_top3name%
+%xlt_{tournamentId}_top1score%
+%xlt_{tournamentId}_top2score%
+%xlt_{tournamentId}_top3score%
+%xlt_{tournamentId}_score%
+%xlt_{tournamentId}_position%
+%xlt_{tournamentId}_type%
+# LuckPerms
+%luckperms_prefix%
+%luckperms_suffix%
+%luckperms_primary_group_name%
+%luckperms_groups%
+%luckperms_inherited_groups%
+%luckperms_highest_group_by_weight%
+%luckperms_highest_inherited_group_by_weight%
+%luckperms_lowest_group_by_weight%
+%luckperms_lowest_inherited_group_by_weight%
+%luckperms_meta_<key>%
+%luckperms_meta_all_<key>%
+%luckperms_prefix_element_<element>%
+%luckperms_suffix_element_<element>%
+%luckperms_context_<key>%
+%luckperms_has_permission_<permission>%
+%luckperms_inherits_permission_<permission>%
+%luckperms_check_permission_<permission>%
+%luckperms_in_group_<group>%
+%luckperms_inherits_group_<group>%
+%luckperms_on_track_<track>%
+%luckperms_has_groups_on_track_<track>%
+%luckperms_current_group_on_track_<track>%
+%luckperms_next_group_on_track_<track>%
+%luckperms_previous_group_on_track_<track>%
+%luckperms_first_group_on_tracks_<tracks>%
+%luckperms_last_group_on_tracks_<tracks>%
+%luckperms_expiry_time_<permission>%
+%luckperms_inherited_expiry_time_<permission>%
+%luckperms_group_expiry_time_<group>%
+%luckperms_inherited_group_expiry_time_<group>%

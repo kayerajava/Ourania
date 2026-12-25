@@ -1,0 +1,51 @@
+# Example kits menu. It only uses items of the game itself.
+menu_title: '&#2F2FE4&lKits'
+open_command:
+  - kits
+size: 45
+items:
+  border:
+    material: BLUE_STAINED_GLASS_PANE
+    slots: [0, 1, 2, 3, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 37, 38, 39, 41, 42, 43, 44]
+    display_name: ' '
+  profile:
+    material: head-%player_name%
+    slot: 4
+    display_name: '&#5CC8FF&l%player_name%'
+    lore:
+      - '&7Rank &f%vault_group%'
+      - '&7Balance &e%vault_eco_balance_formatted%'
+  starter:
+    material: CHEST
+    slot: 20
+    display_name: '&6&lStarter kit'
+    lore:
+      - '&7Tools and food for day one.'
+      - ''
+      - '&a▶ &fClick to claim'
+    left_click_commands:
+      - '[player] kit starter'
+      - '[close]'
+  builder:
+    material: BRICKS
+    slot: 22
+    display_name: '&c&lBuilder kit'
+    lore:
+      - '&7Blocks for your first base.'
+    left_click_commands:
+      - '[player] kit builder'
+  daily:
+    material: CLOCK
+    slot: 24
+    display_name: '&e&lDaily kit'
+    lore:
+      - '&7Comes back every 24 hours.'
+    left_click_commands:
+      - '[player] kit daily'
+  # The close button stays in the last row.
+  close:
+    material: BARRIER
+    slot: 40
+    display_name: '&cClose'
+    left_click_commands:
+      - '[close]'

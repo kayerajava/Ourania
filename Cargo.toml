@@ -1,0 +1,26 @@
+[package]
+name = "ourania"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+gpui-kit = { version = "1.1", features = ["tree-sitter-yaml", "tree-sitter-toml"] }
+serde_json = "1"
+lsp-types = "0.97"
+yaml-rust2 = { version = "0.13", default-features = false }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[features]
+# Lets tests drive a window that never appears on the screen.
+driver = ["gpui-kit/driver"]
+
+# Debug info for the whole GPUI tree costs gigabytes of disk.
+[profile.dev]
+opt-level = 1
+debug = 0
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 1

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Ourania Light",
+    "mode": "light",
+    "colors": {
+      "desk": "#E8E8FA", "field": "#DCDCF5", "paper": "#FFFFFF", "slot": "#F1F1FC", "tint": "#DEDEFF",
+      "ink": "#0B0A1F", "muted": "#5F5D84", "faint": "#A3A1C2", "accent": "#2F2FE4", "folder": "#8583D9", "red": "#C0262D",
+      "string": "#0A7550", "number": "#A8480A", "comment": "#6F6D94", "special": "#8A2BA8"
+    }
+  },
+  {
+    "name": "Ourania Dark",
+    "mode": "dark",
+    "colors": {
+      "desk": "#12111F", "field": "#2A2942", "paper": "#1B1A2C", "slot": "#242339", "tint": "#35346B",
+      "ink": "#E9E8F7", "muted": "#9E9CBD", "faint": "#5F5D80", "accent": "#9A9AFF", "folder": "#8583D9", "red": "#FF7B81",
+      "string": "#7FD1A6", "number": "#F0A878", "comment": "#8A88AD", "special": "#D3A0F0"
+    }
+  },
+  {
+    "name": "Deepslate",
+    "mode": "dark",
+    "colors": {
+      "desk": "#141416", "field": "#303035", "paper": "#1E1E21", "slot": "#28282C", "tint": "#2F4566",
+      "ink": "#EDEDEF", "muted": "#A3A3AB", "faint": "#62626B", "accent": "#7FB2FF", "folder": "#8A97AD", "red": "#FF8080",
+      "string": "#9BCB8A", "number": "#E5B07B", "comment": "#8C8C95", "special": "#C8A6E8"
+    }
+  },
+  {
+    "name": "Warped",
+    "mode": "dark",
+    "colors": {
+      "desk": "#0C1A1B", "field": "#1F3A3C", "paper": "#122426", "slot": "#1A3032", "tint": "#1F5550",
+      "ink": "#E3F3F1", "muted": "#8FB3B0", "faint": "#4F7370", "accent": "#3FD9C1", "folder": "#4FA79C", "red": "#FF8A80",
+      "string": "#B5D67F", "number": "#FFB27A", "comment": "#7FA09D", "special": "#F08CB0"
+    }
+  },
+  {
+    "name": "Sandstone",
+    "mode": "light",
+    "colors": {
+      "desk": "#EFE7D6", "field": "#E4D9C2", "paper": "#FFFCF5", "slot": "#F7F0E1", "tint": "#F3DDBF",
+      "ink": "#2B2313", "muted": "#685B42", "faint": "#AFA285", "accent": "#A0521A", "folder": "#C29A4E", "red": "#B3261E",
+      "string": "#4E6B1E", "number": "#1F6A8A", "comment": "#7A6E55", "special": "#7A3E8C"
+    }
+  }
+]
