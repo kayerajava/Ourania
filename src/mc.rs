@@ -37,6 +37,17 @@ pub fn versions_folder() -> Option<PathBuf> {
     Some(if mac.is_dir() { mac } else { home.join(".minecraft/versions") })
 }
 
+/// The folder with the versions, in the Minecraft folder that the user picked
+/// or where the game puts it.
+pub fn versions_in(picked: &str) -> Option<PathBuf> {
+    if picked.trim().is_empty() {
+        return versions_folder();
+    }
+    let dir = PathBuf::from(picked.trim());
+    let inside = dir.join("versions");
+    Some(if inside.is_dir() { inside } else { dir })
+}
+
 fn open(jar: &Path) -> Option<(i64, bool, Game)> {
     let mut zip = ZipArchive::new(BufReader::new(File::open(jar).ok()?)).ok()?;
     let info: Value = serde_json::from_reader(zip.by_name("version.json").ok()?).ok()?;

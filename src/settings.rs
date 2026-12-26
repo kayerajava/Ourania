@@ -9,17 +9,36 @@ use serde_json::{Map, Value, json};
 fn defaults() -> Map<String, Value> {
     let all = json!({
         "theme": "Ourania Light",
+        "theme.system": false,
+        "theme.light": "Ourania Light",
+        "theme.dark": "Ourania Dark",
         "editor.font_family": if cfg!(windows) { "Consolas" } else if cfg!(target_os = "macos") { "Menlo" } else { "monospace" },
         "editor.font_size": 14,
+        "editor.line_height": "comfortable",
         "editor.word_wrap": false,
         "editor.line_numbers": true,
+        "editor.indent_guides": true,
+        "editor.folding": true,
+        "editor.whitespace": false,
+        "editor.path": true,
         "editor.tab_size": 2,
+        "editor.suggest_placeholders": true,
+        "editor.problems": true,
         "files.auto_save": false,
+        "files.trim_spaces": false,
+        "files.final_newline": false,
         "files.reopen_folder": true,
+        "files.reopen_tabs": true,
         "layout.files_width": 270,
         "layout.panel_width": 438,
         "layout.chat_height": 0.32,
+        "minecraft.folder": "",
         "model": "",
+        "discord.show": false,
+        "discord.file_name": false,
+        "discord.folder_name": false,
+        "discord.time": true,
+        "discord.hide_idle": true,
         "placeholders": {},
         "symbols": {},
     });
@@ -48,6 +67,22 @@ pub fn dir() -> Option<PathBuf> {
 
 pub fn file() -> Option<PathBuf> {
     Some(dir()?.join("settings.json"))
+}
+
+/// The files that were open, and which of them was in front. They have a file
+/// of their own, because the user may be editing the settings.
+pub fn last_open() -> (usize, Vec<PathBuf>) {
+    let text = dir().and_then(|d| std::fs::read_to_string(d.join("open.json")).ok()).unwrap_or_default();
+    let (front, files): (usize, Vec<String>) = serde_json::from_str(&text).unwrap_or_default();
+    (front, files.into_iter().map(PathBuf::from).collect())
+}
+
+pub fn set_last_open<'a>(front: usize, files: impl Iterator<Item = &'a PathBuf>) {
+    let files: Vec<_> = files.map(|f| f.to_string_lossy()).collect();
+    // Not worth a message, the next start only opens fewer files.
+    if let (Some(dir), Ok(text)) = (dir(), serde_json::to_string(&(front, files))) {
+        std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(dir.join("open.json"), text)).ok();
+    }
 }
 
 impl Settings {

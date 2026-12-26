@@ -24,7 +24,11 @@ To try it, open the `examples` folder with Ctrl O and pick `kits.yml`. So far Ou
 | Keys | Action |
 | --- | --- |
 | Ctrl O | Open a folder |
+| Ctrl Shift P | Find a command |
 | Ctrl P | Find a file |
+| Ctrl Shift F | Search in all files |
+| Ctrl Shift O | Go to a place in the file |
+| F8 | Go to the next problem |
 | Ctrl N | New file |
 | Ctrl S | Save |
 | Ctrl W | Close the tab |
@@ -36,8 +40,10 @@ To try it, open the `examples` folder with Ctrl O and pick `kits.yml`. So far Ou
 
 Settings, your own placeholders and the panel sizes are in `settings.json`. The settings window has a button that opens it. On Windows it is in `%APPDATA%\Ourania`.
 
+Ourania can show on your Discord profile what you are doing. This is off until you turn it on, and file and folder names are separate options that are off too.
+
 ## Credits
 
 The icons are from the [Solar icon set](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed under CC BY 4.0. The placeholder list comes from the [PlaceholderAPI wiki](https://wiki.placeholderapi.com) and the LuckPerms wiki.
 
-Ourania is not affiliated with Mojang, Microsoft or Anthropic.
+Ourania is not affiliated with Mojang, Microsoft, Anthropic or Discord.

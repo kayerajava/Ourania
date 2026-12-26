@@ -3,6 +3,7 @@
 use std::collections::HashSet;
 use std::fs;
 use std::io::{self, Write};
+use std::ops::Range;
 use std::path::{Path, PathBuf};
 
 const MAX_BYTES: u64 = 5 * 1024 * 1024;
@@ -249,6 +250,64 @@ pub fn recycle(path: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// One place in a file where the words of a search are.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Hit {
+    /// Bytes in the whole text.
+    pub at: Range<usize>,
+    pub line: usize,
+    /// The line around it, shortened, and where the words are in it.
+    pub shown: String,
+    pub mark: Range<usize>,
+}
+
+/// Finds words in a text, a line at a time.
+pub fn grep(text: &str, query: &str, case: bool, limit: usize) -> Vec<Hit> {
+    let same = |a: char, b: char| a == b || (!case && a.to_lowercase().eq(b.to_lowercase()));
+    let query: Vec<char> = query.chars().collect();
+    let (mut out, mut start) = (Vec::new(), 0);
+    if query.is_empty() {
+        return out;
+    }
+    for (number, row) in text.split('\n').enumerate() {
+        let mut free = 0;
+        for (from, _) in row.char_indices() {
+            let mut rest = row[from..].chars();
+            if from < free || !query.iter().all(|q| rest.next().is_some_and(|c| same(c, *q))) {
+                continue;
+            }
+            if out.len() == limit {
+                return out;
+            }
+            let to = row.len() - rest.as_str().len();
+            free = to;
+            // A long line begins a little before the words.
+            let first = row.len() - row.trim_start().len();
+            let near = row[..from].char_indices().rev().nth(23).map_or(0, |(i, _)| i);
+            let cut = if near > first { near } else { first.min(from) };
+            let dots = if cut > first { "…" } else { "" };
+            let end = row[to..].char_indices().nth(120).map_or(row.len(), |(i, _)| to + i);
+            let mark = from - cut + dots.len()..to - cut + dots.len();
+            out.push(Hit { at: start + from..start + to, line: number, shown: format!("{dots}{}", &row[cut..end]), mark });
+        }
+        start += row.len() + 1;
+    }
+    out
+}
+
+/// Tidies a text up before it is saved.
+pub fn clean(text: &str, trim: bool, end: bool) -> String {
+    let mut out = if trim {
+        text.split('\n').map(|line| line.trim_end_matches([' ', '\t'])).collect::<Vec<_>>().join("\n")
+    } else {
+        text.to_string()
+    };
+    if end && !out.is_empty() && !out.ends_with('\n') {
+        out.push('\n');
+    }
+    out
+}
+
 fn key(line: &str) -> Option<&str> {
     let end = match line.as_bytes().first()? {
         q @ (b'"' | b'\'') => line[1..].find(*q as char)? + 2,
@@ -420,6 +479,27 @@ mod tests {
             assert_eq!(recycle(&path), Ok(()));
             assert!(!path.exists());
         }
+    }
+
+    #[test]
+    fn words_are_found_with_the_line_around_them() {
+        let text = "ada: 1\n  İcon: GRASS_BLOCK grass_block\n";
+        let hits = grep(text, "grass", false, 9);
+        assert_eq!(hits.len(), 2);
+        assert_eq!((&text[hits[1].at.clone()], hits[1].line), ("grass", 1));
+        assert!(hits.iter().all(|h| h.shown[h.mark.clone()].eq_ignore_ascii_case("grass") && h.shown.starts_with('İ')));
+        assert_eq!((grep(text, "grass", true, 9).len(), grep(text, "grass", false, 1).len(), grep(text, "", false, 9).len()), (1, 1, 0));
+        let long = format!("{}needle{}", "ş".repeat(300), "x".repeat(300));
+        let hit = &grep(&long, "needle", true, 9)[0];
+        assert!(hit.shown.starts_with('…') && hit.shown.chars().count() < 160 && &hit.shown[hit.mark.clone()] == "needle");
+        assert_eq!(grep("aaaa", "aa", true, 9).len(), 2);
+    }
+
+    #[test]
+    fn a_text_is_only_tidied_as_far_as_wanted() {
+        assert_eq!(clean("a: 1  \n\t\nb: 2", true, true), "a: 1\n\nb: 2\n");
+        assert_eq!(clean("a: 1  \nb", false, true), "a: 1  \nb\n");
+        assert_eq!((clean("a ", false, false), clean("", true, true)), ("a ".into(), String::new()));
     }
 
     #[test]

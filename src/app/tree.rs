@@ -151,6 +151,24 @@ impl Ourania {
         cx.notify();
     }
 
+    /// Asks for the name of something new, next to the open file if that is in
+    /// the folder.
+    pub fn make(&mut self, make: Make, window: &mut Window, cx: &mut Context<Self>) {
+        let near = self.tabs.get(self.active).and_then(|t| t.path.parent());
+        let near = near.filter(|dir| self.root.as_ref().is_some_and(|root| dir.starts_with(root))).map(Path::to_path_buf);
+        let dir = near.or_else(|| self.root.clone()).unwrap_or_default();
+        self.name(dir, make, window, cx)
+    }
+
+    pub fn rename_active(&mut self, _: &Rename, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(path) = self.tabs.get(self.active).map(|t| t.path.clone()) else { return };
+        // Only the file list has a field for the name.
+        if let Some(dir) = path.parent().filter(|dir| self.root.as_ref().is_some_and(|root| dir.starts_with(root))) {
+            self.unfold(&path);
+            self.name(dir.to_path_buf(), Make::Rename(path.clone()), window, cx)
+        }
+    }
+
     /// Asks for a name inside the file list.
     pub fn name(&mut self, dir: PathBuf, make: Make, window: &mut Window, cx: &mut Context<Self>) {
         let Some(root) = &self.root else { return self.pick_folder(&OpenFolder, window, cx) };
@@ -158,6 +176,7 @@ impl Ourania {
             self.open.insert(dir.clone());
         }
         self.rows = files::rows(root, &self.open);
+        self.find.open = false;
         self.hits.clear();
         self.search.update(cx, |s, cx| s.set_value("", window, cx));
         let old = match &make {

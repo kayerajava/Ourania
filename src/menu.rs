@@ -1,10 +1,14 @@
 //! Reads a DeluxeMenus menu out of YAML text and keeps the line of every value,
 //! so that a click on a slot can find its place in the file.
 
+mod check;
+
 use std::ops::Range;
 
 use yaml_rust2::parser::{Event, MarkedEventReceiver, Parser};
 use yaml_rust2::scanner::Marker;
+
+pub use check::{Problem, find as problems};
 
 #[derive(Debug)]
 enum Node {
@@ -144,7 +148,10 @@ fn slots(node: &Node) -> Vec<usize> {
 pub fn read(text: &str) -> Option<Menu> {
     let mut builder = Builder::default();
     Parser::new_from_str(text).load(&mut builder, false).ok()?;
-    let root = builder.root?;
+    from(&builder.root?)
+}
+
+fn from(root: &Node) -> Option<Menu> {
     let Some(Node::Map(entries)) = root.get("items") else { return None };
     let items: Vec<Item> = entries
         .iter()
@@ -171,6 +178,40 @@ pub fn read(text: &str) -> Option<Menu> {
         size: size.clamp(9, 54).div_ceil(9) * 9,
         items,
     })
+}
+
+/// A name in a YAML file that somebody may want to go to.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Place {
+    pub name: String,
+    /// The names around it, outermost first.
+    pub above: Vec<String>,
+    pub line: usize,
+}
+
+/// Every name in a file. A menu only gives its settings and items, without
+/// the settings of each item.
+pub fn places(text: &str) -> Vec<Place> {
+    fn walk(node: &Node, above: &[String], deep: usize, out: &mut Vec<Place>) {
+        match node {
+            Node::Map(map) if above.len() < deep => {
+                for (name, line, below) in map.iter().filter(|(name, ..)| !name.is_empty()) {
+                    out.push(Place { name: name.clone(), above: above.to_vec(), line: *line });
+                    walk(below, &[above, &[name.clone()]].concat(), deep, out);
+                }
+            }
+            Node::List(list) => list.iter().for_each(|n| walk(n, above, deep, out)),
+            _ => {}
+        }
+    }
+    let mut builder = Builder::default();
+    // What comes before a mistake is still worth going to.
+    Parser::new_from_str(text).load(&mut builder, false).ok();
+    let mut out = Vec::new();
+    if let Some(root) = builder.root {
+        walk(&root, &[], if from(&root).is_some() { 2 } else { usize::MAX }, &mut out);
+    }
+    out
 }
 
 impl Menu {
@@ -515,6 +556,13 @@ mod tests {
         assert_eq!(menu.items[1].slots, [0, 1, 2, 3, 4, 5, 6, 7, 8, 11]);
         let keys: Vec<_> = menu.at(11).iter().map(|i| i.key.as_str()).collect();
         assert_eq!(keys, ["glass", "starter"], "the lower priority number is tried first");
+    }
+
+    #[test]
+    fn places_have_their_names_and_lines() {
+        let brief = |text: &str| places(text).into_iter().map(|p| format!("{} {}/{}", p.line, p.above.join("/"), p.name)).collect::<Vec<_>>();
+        assert_eq!(brief("a:\n  b:\n    - c: 1\nd: 2\n"), ["0 /a", "1 a/b", "2 a/b/c", "3 /d"]);
+        assert_eq!(brief("menu_title: x\nitems:\n  one:\n    material: STONE\n    slot: 1\n"), ["0 /menu_title", "1 /items", "2 items/one"]);
     }
 
     #[test]

@@ -1,7 +1,10 @@
 mod complete;
+mod find;
 mod form;
 mod options;
+mod palette;
 mod panel;
+mod presence;
 mod tip;
 mod tree;
 
@@ -18,18 +21,22 @@ use gpui_kit::prelude::*;
 use gpui_kit::*;
 
 use crate::files::{self, Format, Row, SaveError};
-use crate::menu::Menu;
+use crate::menu::{Menu, Problem};
 use crate::settings::{self, Settings};
 use crate::themes::{self, ui};
 use complete::Completer;
+use find::Find;
 use options::Options;
+use palette::Palette;
 use panel::{Panel, Talk};
+use presence::Presence;
 use tree::{Make, Naming};
 
 const TOP: f32 = 54.;
 const STATUS: f32 = 42.;
 
-actions!(ourania, [OpenFolder, Save, CloseTab, FindFile, NextTab, TogglePanel, NewFile, ReopenTab, OpenSettings, Bigger, Smaller, NormalSize]);
+actions!(ourania, [OpenFolder, Save, CloseTab, FindFile, NextTab, TogglePanel, NewFile, ReopenTab, OpenSettings, Bigger, Smaller, NormalSize,
+    FindCommand, FindText, GoToPlace, NextProblem, Rename]);
 
 pub struct Assets;
 
@@ -85,6 +92,11 @@ pub fn init(cx: &mut App) {
         KeyBinding::new("ctrl-+", Bigger, None),
         KeyBinding::new("ctrl--", Smaller, None),
         KeyBinding::new("ctrl-0", NormalSize, None),
+        KeyBinding::new("ctrl-shift-p", FindCommand, None),
+        KeyBinding::new("ctrl-shift-f", FindText, None),
+        KeyBinding::new("ctrl-shift-o", GoToPlace, None),
+        KeyBinding::new("f8", NextProblem, None),
+        KeyBinding::new("f2", Rename, None),
     ]);
 }
 
@@ -102,6 +114,9 @@ struct Tab {
     menu: Option<Menu>,
     /// The text no longer parses, `menu` is from before that.
     broken: bool,
+    problems: Vec<Problem>,
+    /// When it was opened, in seconds since 1970.
+    since: u64,
     /// The symbols of its custom items and glyphs.
     signs: Rc<HashMap<String, &'static str>>,
     talk: Talk,
@@ -123,13 +138,16 @@ pub struct Ourania {
     themes: Vec<themes::Theme>,
     completer: Completer,
     options: Options,
+    palette: Option<Palette>,
+    find: Find,
+    presence: Presence,
     naming: Option<Naming>,
     /// Files whose tabs were closed, the last one at the end.
     closed: Vec<PathBuf>,
     /// The widths in use, which a small window may limit.
     side: f32,
     wide: f32,
-    _watch: [Subscription; 2],
+    _watch: [Subscription; 3],
 }
 
 /// An edge between two parts of the window that the mouse can move.
@@ -168,6 +186,10 @@ fn symbol(name: &str, size: f32, color: u32) -> Svg {
 
 /// The mark: a ring of eight slots, the corner one picked.
 fn mark(size: f32) -> impl IntoElement {
+    mark_in(size, ui().accent, ui().ink)
+}
+
+fn mark_in(size: f32, color: u32, picked: u32) -> impl IntoElement {
     let cell = size * 0.28;
     div().relative().size(px(size)).flex_none().children((0..9).filter(|i| *i != 4).map(move |i| {
         div()
@@ -176,7 +198,7 @@ fn mark(size: f32) -> impl IntoElement {
             .top(px((i / 3) as f32 * size * 0.36))
             .size(px(cell))
             .rounded(px(cell * 0.29))
-            .bg(rgb(if i == 2 { ui().ink } else { ui().accent }))
+            .bg(rgb(if i == 2 { picked } else { color }))
     }))
 }
 
@@ -201,6 +223,11 @@ impl Ourania {
                 this.refresh(window, cx);
             }
         });
+        let look = cx.observe_window_appearance(window, |this, window, cx| {
+            if this.settings.flag("theme.system") {
+                this.apply_settings(window, cx);
+            }
+        });
         let mut this = Self {
             root: None,
             open: HashSet::new(),
@@ -216,11 +243,14 @@ impl Ourania {
             themes: Vec::new(),
             completer: Completer::default(),
             options: Options::new(window, cx),
+            palette: None,
+            find: Find::new(window, cx),
+            presence: Presence::new(cx),
             naming: None,
             closed: Vec::new(),
             side: 0.,
             wide: 0.,
-            _watch: [_search, front],
+            _watch: [_search, front, look],
         };
         this.apply_settings(window, cx);
         this.focus.focus(window, cx);
@@ -228,9 +258,14 @@ impl Ourania {
         window.on_window_should_close(cx, move |window, cx| {
             view.update(cx, |this, cx| this.may_quit(window, cx)).unwrap_or(true)
         });
-        let mut start = start;
+        let (mut start, mut front) = (start, None);
         if start.is_empty() && this.settings.flag("files.reopen_folder") {
             start.extend(Some(PathBuf::from(this.settings.text_of("files.last_folder"))).filter(|dir| dir.is_dir()));
+            if this.settings.flag("files.reopen_tabs") {
+                let (at, files) = settings::last_open();
+                front = files.get(at).cloned();
+                start.extend(files);
+            }
         }
         for path in start {
             if path.is_dir() {
@@ -241,6 +276,9 @@ impl Ourania {
                 }
                 this.open_file(path, window, cx);
             }
+        }
+        if let Some(i) = this.tabs.iter().position(|t| Some(&t.path) == front.as_ref()) {
+            this.select(i, window, cx);
         }
         this
     }
@@ -260,7 +298,12 @@ impl Ourania {
     /// Puts the settings to use everywhere.
     fn apply_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.themes = themes::all(settings::dir().map(|d| d.join("themes")).as_deref());
-        let name = self.settings.text_of("theme");
+        let dark = matches!(window.appearance(), WindowAppearance::Dark | WindowAppearance::VibrantDark);
+        let name = self.settings.text_of(match (self.settings.flag("theme.system"), dark) {
+            (false, _) => "theme",
+            (_, false) => "theme.light",
+            (_, true) => "theme.dark",
+        });
         let theme = self.themes.iter().find(|t| t.name == name).unwrap_or(&self.themes[0]);
         themes::set(theme.colors);
         let config = themes::config(theme, self.settings.number("editor.font_size"));
@@ -272,6 +315,7 @@ impl Ourania {
             t.mono_font_family = mono;
         });
         self.completer.own.replace(self.settings.pairs("placeholders"));
+        self.completer.off.set(!self.settings.flag("editor.suggest_placeholders"));
         for tab in &mut self.tabs {
             if let Some(menu) = &tab.menu {
                 tab.signs = Rc::new(crate::signs::assign(menu, &self.settings.pairs("symbols")));
@@ -280,16 +324,22 @@ impl Ourania {
         for tab in &self.tabs {
             self.settings_for(&tab.editor, window, cx);
         }
+        self.check_all(cx);
         cx.refresh_windows();
         cx.notify();
     }
 
     fn settings_for(&self, editor: &Entity<EditorState>, window: &mut Window, cx: &mut Context<Self>) {
-        let (wrap, lines) = (self.settings.flag("editor.word_wrap"), self.settings.flag("editor.line_numbers"));
+        let flag = |key| self.settings.flag(key);
+        let (wrap, lines, guides) = (flag("editor.word_wrap"), flag("editor.line_numbers"), flag("editor.indent_guides"));
+        let (folding, spaces) = (flag("editor.folding"), flag("editor.whitespace"));
         let tab_size = TabSize { tab_size: self.settings.number("editor.tab_size") as usize, hard_tabs: false };
         editor.update(cx, |editor, cx| {
             editor.set_soft_wrap(wrap, window, cx);
             editor.set_line_number(lines, window, cx);
+            editor.set_indent_guides(guides, window, cx);
+            editor.set_folding(folding, window, cx);
+            editor.set_show_whitespaces(spaces, window, cx);
             editor.set_tab_size(tab_size, cx);
         });
     }
@@ -389,7 +439,7 @@ impl Ourania {
         let editor = cx.new(|cx| {
             EditorState::new(window, cx)
                 .language(language)
-                .folding(false)
+                .folding(true)
                 .cursor_surrounding_lines(Some(6))
                 .default_value(text.clone())
         });
@@ -423,6 +473,8 @@ impl Ourania {
             cursor: (u32::MAX, 0),
             menu: None,
             broken: false,
+            problems: Vec::new(),
+            since: presence::now(),
             signs: Rc::default(),
             talk: Talk::default(),
             _watch: [changed, moved],
@@ -466,7 +518,98 @@ impl Ourania {
             self.search.update(cx, |search, cx| search.set_value("", window, cx));
         }
         self.tabs[i].editor.update(cx, |editor, cx| editor.focus(window, cx));
+        self.keep_open();
         cx.notify();
+    }
+
+    /// Writes down which files are open, for the next start.
+    fn keep_open(&self) {
+        let ours = settings::file();
+        let files = || self.tabs.iter().map(|t| &t.path).filter(|p| Some(*p) != ours.as_ref());
+        let now = self.tabs.get(self.active).map(|t| &t.path);
+        settings::set_last_open(files().position(|p| Some(p) == now).unwrap_or(0), files());
+    }
+
+    /// Puts the cursor back into the text.
+    fn focus_text(&self, window: &mut Window, cx: &mut Context<Self>) {
+        match self.tabs.get(self.active) {
+            Some(tab) => tab.editor.clone().update(cx, |editor, cx| editor.focus(window, cx)),
+            None => self.focus.focus(window, cx),
+        }
+    }
+
+    fn go_to_line(&mut self, line: usize, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(tab) = self.tabs.get(self.active) else { return };
+        tab.editor.clone().update(cx, |editor, cx| {
+            let column = editor.value().lines().nth(line).map_or(0, |l| l.len() - l.trim_start().len());
+            let place = gpui_kit::component::input::Position::new(line as u32, column as u32);
+            editor.unfold_at(place, cx);
+            editor.set_cursor_position(place, window, cx);
+            editor.focus(window, cx);
+        });
+    }
+
+    /// Goes to the first problem below the cursor, or to the first of all.
+    fn next_problem(&mut self, _: &NextProblem, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(tab) = self.tabs.get(self.active) else { return };
+        let next = tab.problems.iter().find(|p| p.line > tab.cursor.0 as usize).or(tab.problems.first());
+        if let Some(line) = next.map(|p| p.line) {
+            self.go_to_line(line, window, cx);
+        }
+    }
+
+    fn fold(&mut self, shut: bool, cx: &mut Context<Self>) {
+        let Some(tab) = self.tabs.get(self.active) else { return };
+        tab.editor.clone().update(cx, |editor, cx| {
+            if !shut {
+                return editor.unfold_all(cx);
+            }
+            editor.fold_all(cx);
+            // The whole file counts as a section too, which begins at its first name.
+            let first = editor.value().lines().position(|l| !l.trim().is_empty() && !l.starts_with(['#', '-', '%']));
+            if let Some(line) = first {
+                editor.set_folded(line, false, cx);
+            }
+        });
+    }
+
+    fn flip(&mut self, key: &str, window: &mut Window, cx: &mut Context<Self>) {
+        self.change(key, !self.settings.flag(key), window, cx);
+    }
+
+    fn find_file(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.find.open = false;
+        self.search.update(cx, |s, cx| s.focus(window, cx));
+        cx.notify();
+    }
+
+    fn next_tab(&mut self, _: &NextTab, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.tabs.is_empty() {
+            self.select((self.active + 1) % self.tabs.len(), window, cx);
+        }
+    }
+
+    fn normal_size(&mut self, _: &NormalSize, window: &mut Window, cx: &mut Context<Self>) {
+        self.settings.reset("editor.font_size");
+        self.apply_settings(window, cx);
+        self.remember(window, cx);
+    }
+
+    fn save_active(&mut self, _: &Save, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(editor) = self.tabs.get(self.active).map(|t| t.editor.clone()) else { return };
+        self.tidy(&editor, window, cx);
+        self.save_tab(&editor, false, window, cx);
+    }
+
+    /// Cleans the text up as the settings say. Saving on its own leaves this
+    /// out, or it would take away the space that was typed last.
+    fn tidy(&mut self, editor: &Entity<EditorState>, window: &mut Window, cx: &mut Context<Self>) {
+        let (text, place) = (editor.read(cx).value(), editor.read(cx).cursor_position());
+        let new = files::clean(&text, self.settings.flag("files.trim_spaces"), self.settings.flag("files.final_newline"));
+        if new != *text {
+            self.put(editor, &new, window, cx);
+            editor.update(cx, |editor, cx| editor.set_cursor_position(place, window, cx));
+        }
     }
 
     /// Saves after a second without another change, if the user wants that.
@@ -587,6 +730,7 @@ impl Ourania {
             self.active = self.active.saturating_sub(1);
         }
         if self.tabs.is_empty() {
+            self.keep_open();
             self.focus.focus(window, cx);
         } else {
             self.select(self.active, window, cx);
@@ -685,13 +829,12 @@ impl Ourania {
             self.tree(cx)
         };
         let nothing = searching && list.is_empty();
-        div()
-            .flex()
-            .flex_col()
-            .flex_none()
-            .relative()
-            .w(px(self.side))
-            .pt(px(4.))
+        let side = div().flex().flex_col().flex_none().relative().w(px(self.side)).pt(px(4.));
+        let edge = div().absolute().top_0().bottom_0().right(px(-6.)).flex().child(self.edge(Edge::Files, cx));
+        if self.find.open {
+            return side.child(self.found(cx)).child(edge);
+        }
+        side
             .child(
                 div()
                     .flex()
@@ -708,14 +851,10 @@ impl Ourania {
                     .child(div().flex_1().min_w_0().child(Input::new(&self.search).appearance(false)))
                     .child(div().flex_none().text_size(px(12.)).text_color(rgb(ui().muted)).child("Ctrl P")),
             )
-            .children(self.root.clone().filter(|_| !searching).map(|root| {
+            .children(self.root.as_ref().filter(|_| !searching).map(|_| {
                 let button = |id: &'static str, glyph, tip: &'static str, make: Make| {
-                    let root = root.clone();
-                    small_button(id, icon(glyph, 17., ui().muted), tip).on_click(cx.listener(move |this, _, window, cx| {
-                        // Next to the open file, if it is in this folder.
-                        let near = this.tabs.get(this.active).and_then(|t| t.path.parent()).filter(|dir| dir.starts_with(&root));
-                        this.name(near.unwrap_or(&root).to_path_buf(), make.clone(), window, cx)
-                    }))
+                    small_button(id, icon(glyph, 17., ui().muted), tip)
+                        .on_click(cx.listener(move |this, _, window, cx| this.make(make.clone(), window, cx)))
                 };
                 div()
                     .flex()
@@ -748,7 +887,7 @@ impl Ourania {
                         rest.context_menu(move |menu, window, _| tree::root_menu(menu, &view, &root, window))
                     })),
             )
-            .child(div().absolute().top_0().bottom_0().right(px(-6.)).flex().child(self.edge(Edge::Files, cx)))
+            .child(edge)
     }
 
     fn tab(&self, i: usize, tab: &Tab, cx: &mut Context<Self>) -> impl IntoElement + use<> {
@@ -897,8 +1036,12 @@ impl Ourania {
         };
         let font = self.settings.number("editor.font_size");
         let last = tab.crumbs.len().saturating_sub(1);
-        sheet
-            .child(
+        let room = match self.settings.text_of("editor.line_height") {
+            "compact" => 1.5,
+            "wide" => 2.2,
+            _ => 1.85,
+        };
+        let path = self.settings.flag("editor.path").then(|| {
                 div().flex().flex_none().items_center().gap(px(8.)).h(px(48.)).px(px(24.)).text_size(px(13.)).font_family(SharedString::from(self.settings.text_of("editor.font_family").to_string())).children(
                     tab.crumbs.iter().enumerate().flat_map(|(i, crumb)| {
                         [
@@ -908,10 +1051,13 @@ impl Ourania {
                         .into_iter()
                         .flatten()
                     }),
-                ),
-            )
+                )
+        });
+        let top = if path.is_some() { 0. } else { 12. };
+        sheet
+            .children(path)
             .child(
-                div().flex_1().min_h_0().pl(px(8.)).pb(px(10.)).child(
+                div().flex_1().min_h_0().pl(px(8.)).pt(px(top)).pb(px(10.)).child(
                     Editor::new(&tab.editor)
                         .gutter_style(
                             GutterStyle::default()
@@ -922,7 +1068,7 @@ impl Ourania {
                         .h(relative(1.))
                         .appearance(false)
                         .text_size(px(font))
-                        .line_height(px((font * 1.85).round())),
+                        .line_height(px((font * room).round())),
                 ),
             )
     }
@@ -959,7 +1105,17 @@ impl Ourania {
                 small_button("settings", icon("settings", 18., ui().muted), "Settings (Ctrl ,)")
                     .on_click(cx.listener(|this, _, window, cx| this.toggle_options(&OpenSettings, window, cx))),
             )
-            .child(left)
+            .children((!left.is_empty()).then_some(left))
+            .children(self.tabs.get(self.active).filter(|t| !t.problems.is_empty()).map(|tab| {
+                let label = if tab.problems.len() == 1 { "1 problem".into() } else { format!("{} problems", tab.problems.len()) };
+                div()
+                    .id("problems")
+                    .cursor_pointer()
+                    .text_color(rgb(ui().red))
+                    .child(label)
+                    .tooltip(|window, cx| Tooltip::new("Go to the next one (F8)").build(window, cx))
+                    .on_click(cx.listener(|this, _, window, cx| this.next_problem(&NextProblem, window, cx)))
+            }))
             .child(div().flex_1())
             .children(right)
     }
@@ -1045,42 +1201,43 @@ impl Render for Ourania {
         self.panel.scale = window.scale_factor();
         // Only now the size of a slot is known, and a stretched icon is a blurry one.
         self.read_icons(cx);
+        self.tell_discord();
         div()
             .track_focus(&self.focus)
             .on_action(cx.listener(Self::pick_folder))
-            .on_action(cx.listener(|this, _: &Save, window, cx| {
-                if let Some(editor) = this.tabs.get(this.active).map(|t| t.editor.clone()) {
-                    this.save_tab(&editor, false, window, cx);
-                }
-            }))
+            .on_action(cx.listener(Self::save_active))
             .on_action(cx.listener(|this, _: &CloseTab, window, cx| this.close(this.active, window, cx)))
-            .on_action(cx.listener(|this, _: &FindFile, window, cx| this.search.update(cx, |s, cx| s.focus(window, cx))))
-            .on_action(cx.listener(|this, _: &NextTab, window, cx| {
-                if !this.tabs.is_empty() {
-                    this.select((this.active + 1) % this.tabs.len(), window, cx);
-                }
-            }))
+            .on_action(cx.listener(|this, _: &FindFile, window, cx| this.find_file(window, cx)))
+            .on_action(cx.listener(Self::next_tab))
+            .on_action(cx.listener(Self::pick_command))
+            .on_action(cx.listener(Self::pick_place))
+            .on_action(cx.listener(Self::find_text))
+            .on_action(cx.listener(Self::next_problem))
+            .on_action(cx.listener(Self::rename_active))
+            .on_action(cx.listener(Self::normal_size))
             .on_action(cx.listener(Self::toggle_panel::<TogglePanel>))
             .on_action(cx.listener(Self::reopen))
             .on_action(cx.listener(Self::toggle_options))
-            .on_action(cx.listener(|this, _: &NewFile, window, cx| {
-                let near = this.tabs.get(this.active).and_then(|t| t.path.parent());
-                let near = near.filter(|dir| this.root.as_ref().is_some_and(|root| dir.starts_with(root))).map(Path::to_path_buf);
-                let dir = near.or_else(|| this.root.clone()).unwrap_or_default();
-                this.name(dir, Make::File, window, cx)
-            }))
+            .on_action(cx.listener(|this, _: &NewFile, window, cx| this.make(Make::File, window, cx)))
             .on_action(cx.listener(|this, _: &Bigger, window, cx| this.zoom(1., window, cx)))
             .on_action(cx.listener(|this, _: &Smaller, window, cx| this.zoom(-1., window, cx)))
-            .on_action(cx.listener(|this, _: &NormalSize, window, cx| {
-                this.settings.reset("editor.font_size");
-                this.apply_settings(window, cx);
-                this.remember(window, cx);
-            }))
+            .capture_any_mouse_down(cx.listener(|this, _, _, _| this.presence.seen()))
             .capture_key_down(cx.listener(|this, event: &KeyDownEvent, window, cx| {
-                if this.options.open && event.keystroke.key == "escape" {
-                    cx.stop_propagation();
-                    this.toggle_options(&OpenSettings, window, cx);
+                this.presence.seen();
+                if event.keystroke.key != "escape" {
+                    return;
                 }
+                let finding = this.find.open && this.find.focused(window, cx);
+                if this.palette.is_some() {
+                    this.close_palette(window, cx);
+                } else if this.options.open {
+                    this.toggle_options(&OpenSettings, window, cx);
+                } else if finding {
+                    this.close_find(window, cx);
+                } else {
+                    return;
+                }
+                cx.stop_propagation();
             }))
             .on_drag_move::<Edge>(cx.listener(Self::move_edge))
             .on_drop::<Edge>(cx.listener(|this, _, window, cx| this.edge_moved(window, cx)))
@@ -1096,5 +1253,6 @@ impl Render for Ourania {
             .child(div().relative().flex().flex_1().min_h_0().child(self.side(cx)).child(self.sheet(cx)).children(self.panel(cx)).children(self.form(cx)))
             .child(self.status(cx))
             .children(self.options(cx))
+            .children(self.palette(cx))
     }
 }

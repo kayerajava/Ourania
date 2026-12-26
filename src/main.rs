@@ -2,6 +2,7 @@
 
 mod app;
 mod claude;
+mod discord;
 mod files;
 mod mc;
 mod menu;

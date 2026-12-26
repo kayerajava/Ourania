@@ -15,6 +15,8 @@ pub struct Completer {
     pub own: Rc<RefCell<Own>>,
     /// Set while the panel changes the text, which is not typing.
     pub quiet: Rc<Cell<bool>>,
+    /// The user does not want suggestions.
+    pub off: Rc<Cell<bool>>,
 }
 
 impl CompletionProvider for Completer {
@@ -40,6 +42,6 @@ impl CompletionProvider for Completer {
     fn is_completion_trigger(&self, _: usize, new: &str, _: &mut App) -> bool {
         let mut chars = new.chars();
         let typed = matches!((chars.next(), chars.next()), (Some(c), None) if c.is_ascii_alphanumeric() || "%_-.:".contains(c));
-        typed && !self.quiet.get()
+        typed && !self.quiet.get() && !self.off.get()
     }
 }

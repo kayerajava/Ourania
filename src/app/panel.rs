@@ -3,7 +3,8 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use gpui_kit::component::input::{Input, InputEvent, InputState};
+use gpui_kit::component::input::{Input, InputEvent, InputState, Position};
+use gpui_kit::base::input::{Diagnostic, DiagnosticSeverity};
 use gpui_kit::prelude::*;
 use gpui_kit::*;
 
@@ -101,8 +102,8 @@ pub struct Talk {
     scroll: ScrollHandle,
 }
 
-fn load(size: u32) -> Icons {
-    let Some(mut game) = mc::versions_folder().and_then(|dir| Game::find(&dir)) else { return Icons::default() };
+fn load(size: u32, folder: &str) -> Icons {
+    let Some(mut game) = mc::versions_in(folder).and_then(|dir| Game::find(&dir)) else { return Icons::default() };
     let names: Vec<SharedString> = game.items().into_iter().map(Into::into).collect();
     let mut images = HashMap::new();
     for name in &names {
@@ -216,6 +217,54 @@ impl Ourania {
             tab.signs = Rc::new(signs::assign(&new, &self.settings.pairs("symbols")));
             tab.menu = Some(new);
         }
+        self.check(editor, cx);
+    }
+
+    /// Looks for mistakes in a file and marks them in the text.
+    pub fn check(&mut self, editor: &Entity<EditorState>, cx: &mut Context<Self>) {
+        let wanted = self.settings.flag("editor.problems") && editor.read(cx).language_name() == "yaml";
+        let game = self.panel.icons.as_ref().filter(|i| !i.names.is_empty()).map(|i| (i.version.as_str(), i.names.as_slice()));
+        let found = if wanted { menu::problems(&editor.read(cx).value(), game) } else { Vec::new() };
+        let Some(tab) = self.tabs.iter_mut().find(|t| &t.editor == editor) else { return };
+        let marks: Vec<_> = found
+            .iter()
+            .map(|p| {
+                let at = |column: usize| Position::new(p.line as u32, column as u32);
+                Diagnostic::new(at(p.from)..at(p.to), p.text.clone())
+                    .with_severity(if p.error { DiagnosticSeverity::Error } else { DiagnosticSeverity::Warning })
+            })
+            .collect();
+        tab.problems = found;
+        editor.update(cx, |editor, cx| {
+            let text = editor.text().clone();
+            if let Some(set) = editor.diagnostics_mut() {
+                set.reset(&text);
+                set.extend(marks);
+            }
+            cx.notify();
+        });
+    }
+
+    pub fn check_all(&mut self, cx: &mut Context<Self>) {
+        let editors: Vec<_> = self.tabs.iter().map(|t| t.editor.clone()).collect();
+        editors.iter().for_each(|editor| self.check(editor, cx));
+    }
+
+    /// Forgets the pictures, so that they are read from the folder in use now.
+    pub fn forget_icons(&mut self) {
+        self.panel.pixels = 0;
+    }
+
+    /// The version of the game that the pictures come from.
+    pub fn game_version(&self) -> Option<&str> {
+        self.panel.icons.as_ref().map(|i| i.version.as_str()).filter(|v| !v.is_empty())
+    }
+
+    /// Puts the cursor into the field for Claude.
+    pub fn start_prompt(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.panel.open = true;
+        self.panel.prompt.update(cx, |prompt, cx| prompt.focus(window, cx));
+        cx.notify();
     }
 
     /// The size of a slot, nine of them fill the panel.
@@ -237,8 +286,9 @@ impl Ourania {
             return;
         }
         self.panel.pixels = size;
+        let folder = self.settings.text_of("minecraft.folder").to_string();
         cx.spawn(async move |this, cx| {
-            let icons = cx.background_executor().spawn(async move { load(size) }).await;
+            let icons = cx.background_executor().spawn(async move { load(size, &folder) }).await;
             this.update(cx, |this, cx| {
                 if this.panel.pixels != size {
                     return;
@@ -247,6 +297,7 @@ impl Ourania {
                     cx.drop_image(image, None);
                 }
                 this.panel.find(cx);
+                this.check_all(cx);
                 cx.notify();
             })
             .ok();
@@ -285,7 +336,8 @@ impl Ourania {
             let line = item.line;
             tab.editor.clone().update(cx, |e, cx| {
                 let column = e.value().lines().nth(line).map_or(0, |l| (l.len() - l.trim_start().len()) as u32);
-                e.set_cursor_position(gpui_kit::component::input::Position::new(line as u32, column), window, cx)
+                e.unfold_at(Position::new(line as u32, column), cx);
+                e.set_cursor_position(Position::new(line as u32, column), window, cx)
             });
         }
         cx.notify();
