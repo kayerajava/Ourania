@@ -29,8 +29,13 @@ fn beat() -> Option<PathBuf> {
 /// Says that a window is open.
 pub fn here() {
     if let (Some(dir), Some(file)) = (dir(), beat()) {
-        std::fs::create_dir_all(dir).and_then(|()| std::fs::write(file, "")).ok();
+        std::fs::create_dir_all(dir).and_then(|()| touch(&file)).ok();
     }
+}
+
+/// Something has to be written: Windows keeps the old time of a file that stays empty.
+fn touch(file: &Path) -> std::io::Result<()> {
+    std::fs::write(file, "1")
 }
 
 /// Whether a window is open. Forgets the steps when there is none.
@@ -260,6 +265,18 @@ pub fn write_plugin() -> Result<PathBuf, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_window_that_stays_open_is_not_taken_for_a_closed_one() {
+        let file = std::env::temp_dir().join(format!("ourania-beat-{}", std::process::id()));
+        touch(&file).unwrap();
+        let old = std::time::SystemTime::now() - GONE * 2;
+        std::fs::File::options().write(true).open(&file).unwrap().set_modified(old).unwrap();
+        touch(&file).unwrap();
+        let age = std::fs::metadata(&file).unwrap().modified().unwrap().elapsed().unwrap_or_default();
+        std::fs::remove_file(&file).ok();
+        assert!(age < GONE, "looks {age:?} old");
+    }
 
     fn step(event: &str, tool: &str, id: &str, before: Option<&str>) -> Value {
         json!({ "event": event, "session": "s", "cwd": "/r", "tool": tool, "file": "/r/a.rs", "id": id, "before": before, "line": 12 })
