@@ -57,8 +57,10 @@ Settings, your own placeholders and the panel sizes are in `settings.json`. The 
 
 Ourania can show on your Discord profile what you are doing. This is off until you turn it on, and file and folder names are separate options that are off too.
 
-## Credits
+## License and credits
 
-The icons are from the [Solar icon set](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed under CC BY 4.0. The placeholder list comes from the [PlaceholderAPI wiki](https://wiki.placeholderapi.com) and the LuckPerms wiki.
+Ourania is under the [MIT License](LICENSE). The files below keep their own licenses.
+
+The font is [Inter](https://github.com/rsms/inter), under the [SIL Open Font License](assets/fonts/OFL.txt). The icons are from the [Solar icon set](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed under CC BY 4.0. The placeholder list comes from the [PlaceholderAPI wiki](https://wiki.placeholderapi.com) and the LuckPerms wiki.
 
 Ourania is not affiliated with Mojang, Microsoft, Anthropic or Discord.
