@@ -36,6 +36,9 @@ similar = "2.7"
 alacritty_terminal = "0.26"
 image = { version = "0.25", default-features = false, features = ["png"] }
 
+[build-dependencies]
+embed-resource = "3"
+
 [features]
 # Lets tests drive a window that never appears on the screen.
 driver = ["gpui-kit/driver"]
