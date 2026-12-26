@@ -15,6 +15,10 @@ placeholders.txt lists the placeholders that you can use, search it instead of g
 Slots count from 0 with nine in a row. When the user only asks something, answer without an edit. \
 Reply in the language of the user with one or two short sentences and no Markdown.";
 
+const WORK: &str = "You work inside the code editor Ourania, in the folder that the user has open. The user sees every change \
+of yours and keeps it or takes it back, so do not ask before you edit. Leave unrelated lines alone. You cannot run commands. \
+Reply in the language of the user, and be short.";
+
 const LOOK: &str = "You list the PlaceholderAPI placeholders of one Minecraft plugin. Look them up on the web, first in the plugin's \
 own documentation or source code. Answer with one JSON object and nothing else. Its keys are the placeholders with their percent signs, \
 such as %plugin_name%, and its values are what a player could see there, \
@@ -39,12 +43,15 @@ pub struct Reply {
 }
 
 fn start(dir: &Path, args: &[&str]) -> Result<Child, String> {
+    spawn(dir, &[&["-p", "--restricted", "--strict-mcp-config", "--output-format", "json"], args].concat())
+}
+
+fn spawn(dir: &Path, args: &[&str]) -> Result<Child, String> {
     let home = std::env::home_dir().unwrap_or_default().join(".local/bin/claude");
     // npm installs a .cmd file on Windows.
     for program in [PathBuf::from("claude"), home, PathBuf::from("claude.cmd")] {
         let mut command = Command::new(program);
         command
-            .args(["-p", "--restricted", "--strict-mcp-config", "--output-format", "json"])
             .args(args)
             .current_dir(dir)
             .stdin(Stdio::piped())
@@ -82,6 +89,41 @@ pub fn placeholders(plugin: &str, model: &str, running: &Running) -> Result<Stri
     let tools = "WebSearch,WebFetch";
     let args = ["--tools", tools, "--allowedTools", tools, "--model", model, "--append-system-prompt", LOOK];
     run(&dir, &args, &format!("The plugin: {plugin}"), running).map(|(answer, _)| answer)
+}
+
+/// Works on a whole folder. `more` holds lists that Claude may search.
+pub fn work(dir: &Path, more: &Path, prompt: &str, model: &str, session: Option<&str>, running: &Running) -> Result<(String, Option<String>), String> {
+    let hooks = serde_json::json!({ "hooks": crate::live::hooks() }).to_string();
+    let more = more.to_string_lossy();
+    let mut args = vec!["--tools", "Read,Edit,Write,Grep,Glob", "--permission-mode", "acceptEdits", "--model", model, "--append-system-prompt", WORK];
+    args.extend(["--settings", &hooks, "--add-dir", &more]);
+    if let Some(id) = session {
+        args.extend(["--resume", id]);
+    }
+    run(dir, &args, prompt, running)
+}
+
+/// Runs a command of Claude Code itself, such as one for its plugins.
+fn command(args: &[&str]) -> Result<(), String> {
+    let mut child = spawn(&std::env::temp_dir(), args)?;
+    drop(child.stdin.take());
+    let out = child.wait_with_output().map_err(|e| e.to_string())?;
+    if out.status.success() {
+        return Ok(());
+    }
+    let said = [out.stderr, out.stdout].map(|t| String::from_utf8_lossy(&t).trim().to_string());
+    Err(said.into_iter().find(|t| !t.is_empty()).unwrap_or_else(|| "Claude Code gave no reason.".into()))
+}
+
+/// Installs the plugin that was written into `dir`.
+pub fn add_plugin(dir: &Path) -> Result<(), String> {
+    command(&["plugin", "marketplace", "add", &dir.to_string_lossy()])?;
+    command(&["plugin", "install", "ourania@ourania"])
+}
+
+pub fn remove_plugin() -> Result<(), String> {
+    command(&["plugin", "uninstall", "ourania@ourania"])?;
+    command(&["plugin", "marketplace", "remove", "ourania"])
 }
 
 fn run(dir: &Path, args: &[&str], prompt: &str, running: &Running) -> Result<(String, Option<String>), String> {

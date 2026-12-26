@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use gpui_kit::component::input::{Input, InputEvent, InputState, Position};
 use gpui_kit::base::input::{Diagnostic, DiagnosticSeverity};
+use gpui_kit::component::text::TextView;
 use gpui_kit::prelude::*;
 use gpui_kit::*;
 
@@ -21,7 +22,7 @@ use super::tip::{Tip, picture};
 
 const CELL: f32 = 42.;
 const GAP: f32 = 3.;
-const CLAUDE: u32 = 0xD97757;
+use super::review::CLAUDE;
 
 /// The items of the installed game and their pictures.
 #[derive(Default)]
@@ -89,9 +90,13 @@ pub struct Panel {
     search: Entity<InputState>,
     found: Vec<SharedString>,
     prompt: Entity<InputState>,
-    /// The file that Claude works on now.
-    job: Option<(Entity<EditorState>, Running)>,
-    _watch: [Subscription; 2],
+    /// The field for questions about the whole folder.
+    wide: Entity<InputState>,
+    /// The user wants to talk about the folder although a menu is open.
+    whole: bool,
+    /// The file that Claude works on now, `None` for the whole folder.
+    job: Option<(Option<Entity<EditorState>>, Running)>,
+    _watch: [Subscription; 3],
 }
 
 /// What was said about one file.
@@ -122,7 +127,13 @@ impl Panel {
     pub fn new(window: &mut Window, cx: &mut Context<Ourania>) -> Self {
         let search = cx.new(|cx| InputState::new(window, cx).placeholder("Find an item").clean_on_escape());
         let prompt = cx.new(|cx| InputState::new(window, cx).placeholder("Ask Claude to change this menu"));
+        let wide = cx.new(|cx| InputState::new(window, cx).placeholder("Ask Claude about this folder"));
         let _watch = [
+            cx.subscribe_in(&wide, window, |this, _, event, window, cx| {
+                if matches!(event, InputEvent::PressEnter { .. }) {
+                    this.ask_folder(window, cx);
+                }
+            }),
             cx.subscribe(&search, |this, _, event, cx| {
                 if matches!(event, InputEvent::Change) {
                     this.panel.find(cx);
@@ -142,7 +153,7 @@ impl Panel {
         })
         .detach();
         let scale = window.scale_factor();
-        Self { open: true, slot: None, nth: 0, form: Form::new(window, cx), choosing: None, models: false, icons: None, pixels: 0, scale, search, found: Vec::new(), prompt, job: None, _watch }
+        Self { open: true, slot: None, nth: 0, form: Form::new(window, cx), choosing: None, models: false, icons: None, pixels: 0, scale, search, found: Vec::new(), prompt, wide, whole: false, job: None, _watch }
     }
 
     fn find(&mut self, cx: &App) {
@@ -262,8 +273,15 @@ impl Ourania {
 
     /// Puts the cursor into the field for Claude.
     pub fn start_prompt(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.panel.open = true;
-        self.panel.prompt.update(cx, |prompt, cx| prompt.focus(window, cx));
+        if self.in_menu() {
+            self.panel.open = true;
+        } else if self.root.is_none() {
+            return self.pick_folder(&OpenFolder, window, cx);
+        } else if !self.settings.flag("claude.panel") {
+            self.flip("claude.panel", window, cx);
+        }
+        let field = if self.whole() { &self.panel.wide } else { &self.panel.prompt };
+        field.clone().update(cx, |prompt, cx| prompt.focus(window, cx));
         cx.notify();
     }
 
@@ -413,7 +431,7 @@ impl Ourania {
         let running = Running::default();
         let model = self.model_id();
         let list = placeholders::list(&self.completer.own.borrow());
-        self.panel.job = Some((editor.clone(), running.clone()));
+        self.panel.job = Some((Some(editor.clone()), running.clone()));
         self.panel.prompt.update(cx, |p, cx| p.set_value("", window, cx));
         cx.spawn_in(window, async move |this, cx| {
             let sent = text.clone();
@@ -446,6 +464,95 @@ impl Ourania {
                     tab.talk.lines.push((false, say.into()));
                     tab.talk.scroll.scroll_to_bottom();
                 }
+                cx.notify();
+            })
+            .ok();
+        })
+        .detach();
+        cx.notify();
+    }
+
+    /// Whether the talk is about the folder and not about one menu.
+    fn whole(&self) -> bool {
+        !self.in_menu() || (self.panel.whole && self.root.is_some())
+    }
+
+    /// What Claude cannot see in the folder: which file is open, and for a
+    /// menu its slots and problems.
+    fn around(&self, cx: &App) -> String {
+        let Some(tab) = self.tabs.get(self.active) else { return String::new() };
+        let mut out = format!("The user has {} open, the cursor is in line {}.", tab.path.display(), tab.cursor.0.wrapping_add(1));
+        let editor = tab.editor.read(cx);
+        let picked = editor.selected_value();
+        if !picked.trim().is_empty() && picked.len() < 4000 {
+            out += &format!(" This part is selected:\n{picked}\n");
+        }
+        for problem in tab.problems.iter().take(20) {
+            out += &format!("\nProblem in line {}: {}", problem.line + 1, problem.text);
+        }
+        if let Some(menu) = &tab.menu {
+            out += &format!(
+                "\nIt is a menu of the Minecraft plugin DeluxeMenus with {} slots, counted from 0 with nine in a row. \
+                 placeholders.txt in the other folder lists placeholders that work, items.txt the items of the game. Search them instead of guessing a name.\nIts items:",
+                menu.size
+            );
+            for item in menu.items.iter().take(120) {
+                out += &format!("\n- {} ({}), line {}, slots {:?}", item.key, item.material, item.line + 1, item.slots);
+            }
+            if let Some(slot) = self.panel.slot {
+                out += &format!("\nThe user has slot {slot} selected.");
+            }
+        }
+        out
+    }
+
+    fn ask_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let prompt = self.panel.wide.read(cx).value().trim().to_string();
+        let Some(root) = self.root.clone() else { return };
+        if prompt.is_empty() || self.panel.job.is_some() {
+            return;
+        }
+        // Claude works on the files on the disk.
+        let unsaved = self.tabs.iter().filter(|t| t.dirty && t.path.starts_with(&root)).map(|t| t.name.to_string()).collect::<Vec<_>>();
+        if !unsaved.is_empty() {
+            self.talk.lines.push((false, format!("Save {} first, so that Claude sees your changes.", unsaved.join(", ")).into()));
+            self.talk.scroll.scroll_to_bottom();
+            return cx.notify();
+        }
+        let full = format!("{prompt}\n\n({})", self.around(cx));
+        self.talk.lines.push((true, prompt.into()));
+        self.talk.scroll.scroll_to_bottom();
+        let running = Running::default();
+        self.panel.job = Some((None, running.clone()));
+        self.panel.wide.update(cx, |p, cx| p.set_value("", window, cx));
+        let (session, model, dir) = (self.talk.session.clone(), self.model_id(), root.clone());
+        let more = std::env::temp_dir().join(format!("ourania-{}-lists", std::process::id()));
+        let list = placeholders::list(&self.completer.own.borrow());
+        let items = self.panel.icons.iter().flat_map(|i| &i.names).map(|n| n.to_uppercase()).collect::<Vec<_>>().join("\n");
+        cx.spawn_in(window, async move |this, cx| {
+            let work = async move {
+                let io = |e: std::io::Error| e.to_string();
+                std::fs::create_dir_all(&more).map_err(io)?;
+                std::fs::write(more.join("placeholders.txt"), list).map_err(io)?;
+                std::fs::write(more.join("items.txt"), items).map_err(io)?;
+                claude::work(&dir, &more, &full, model, session.as_deref(), &running)
+            };
+            let reply = cx.background_executor().spawn(work).await;
+            this.update_in(cx, |this, window, cx| {
+                this.panel.job = None;
+                // The answer belongs to a folder that is no longer open.
+                if this.root.as_ref() == Some(&root) {
+                    let say = match reply {
+                        Err(why) => why,
+                        Ok((answer, session)) => {
+                            this.talk.session = session;
+                            if answer.is_empty() { "Done.".into() } else { answer }
+                        }
+                    };
+                    this.talk.lines.push((false, say.into()));
+                    this.talk.scroll.scroll_to_bottom();
+                }
+                this.refresh(window, cx);
                 cx.notify();
             })
             .ok();
@@ -659,37 +766,98 @@ impl Ourania {
         )
     }
 
-    fn talk(&self, tab: &Tab, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+    fn talk(&self, tab: Option<&Tab>, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let (whole, menu) = (self.whole(), self.in_menu());
         let busy = self.panel.job.as_ref();
-        let here = busy.is_some_and(|(editor, _)| *editor == tab.editor);
-        let lines = tab.talk.lines.iter().map(|(mine, text)| {
-            let line = div().flex_none().max_w(relative(0.9)).text_size(px(13.)).child(text.clone());
+        let talk = tab.filter(|_| !whole).map_or(&self.talk, |tab| &tab.talk);
+        let here = busy.is_some_and(|(editor, _)| if whole { editor.is_none() } else { editor.as_ref() == tab.map(|t| &t.editor) });
+        let lines = talk.lines.iter().enumerate().map(|(i, (mine, text))| {
+            let line = div().flex_none().max_w(relative(0.9)).text_size(px(13.));
             if *mine {
-                line.self_end().px(px(12.)).py(px(6.)).rounded(px(10.)).bg(rgb(ui().tint))
+                line.self_end().px(px(12.)).py(px(6.)).rounded(px(10.)).bg(rgb(ui().tint)).child(text.clone())
+            } else if whole {
+                line.self_start().max_w_full().child(TextView::markdown(("answer", i), text.clone()).selectable(true))
             } else {
-                line.self_start()
+                line.self_start().child(text.clone())
             }
         });
+        let which = |id: &'static str, label: &'static str, on: bool, want: bool| {
+            div()
+                .id(id)
+                .flex()
+                .items_center()
+                .h(px(26.))
+                .px(px(9.))
+                .rounded(px(7.))
+                .cursor_pointer()
+                .text_size(px(12.))
+                .text_color(rgb(if on { ui().ink } else { ui().muted }))
+                .when(on, |d| d.bg(rgb(ui().slot)).font_weight(FontWeight::SEMIBOLD))
+                .child(label)
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.panel.whole = want;
+                    cx.notify();
+                }))
+        };
+        let head = if menu && self.root.is_some() {
+            Some(div().flex().flex_none().gap(px(2.)).child(which("about-menu", "This menu", !whole, false)).child(which("about-folder", "Whole folder", whole, true)))
+        } else {
+            let title = div().flex().flex_none().items_center().gap(px(8.)).h(px(26.)).px(px(4.)).text_size(px(15.)).font_weight(FontWeight::SEMIBOLD);
+            let again = small_button("new-talk", icon("plus", 17., ui().muted), "Start over").on_click(cx.listener(|this, _, _, cx| {
+                if this.panel.job.is_none() {
+                    this.talk = Talk::default();
+                    cx.notify();
+                }
+            }));
+            (!menu).then(|| title.child(icon("claude", 18., CLAUDE)).child(div().flex_1().child("Claude")).children((!talk.lines.is_empty()).then_some(again)))
+        };
+        let changed = self.watch.live.changed().count();
+        let review = (whole && changed > 0).then(|| {
+            let link = |id: &'static str, label: &'static str, color: u32| {
+                div().id(id).flex_none().cursor_pointer().font_weight(FontWeight::SEMIBOLD).text_color(rgb(color)).hover(|s| s.opacity(0.8)).child(label)
+            };
+            div()
+                .flex()
+                .flex_none()
+                .items_center()
+                .gap(px(14.))
+                .px(px(12.))
+                .h(px(34.))
+                .rounded(px(9.))
+                .bg(rgb(ui().slot))
+                .text_size(px(12.))
+                .child(div().flex_1().child(if changed == 1 { "1 changed file".into() } else { format!("{changed} changed files") }))
+                .child(link("talk-look", "Look at them", ui().accent).on_click(cx.listener(|this, _, window, cx| this.look_at_changes(window, cx))))
+                .child(link("talk-keep", "Keep all", super::review::green()).on_click(cx.listener(|this, _, _, cx| this.keep_everything(cx))))
+        });
+        let doing = self.root.as_ref().filter(|_| whole).and_then(|root| self.watch.live.sessions.values().find(|s| s.cwd == *root)?.doing.clone());
+        let field = if whole { &self.panel.wide } else { &self.panel.prompt };
         div()
             .flex()
             .flex_col()
             .flex_none()
-            .h(relative(self.settings.number("layout.chat_height")))
+            .map(|d| if menu { d.flex_none().h(relative(self.settings.number("layout.chat_height"))) } else { d.flex_1().min_h_0() })
             .min_h(px(120.))
             .gap(px(12.))
             .p(px(14.))
             .bg(rgb(ui().paper))
             .rounded(px(14.))
+            .children(head)
             .map(|d| {
-                if tab.talk.lines.is_empty() {
-                    let hint = "Say what to change, for example: fill the empty slots with glass.";
+                if talk.lines.is_empty() {
+                    let hint = if whole {
+                        "Ask something about this folder or say what to change. You see every change before you keep it."
+                    } else {
+                        "Say what to change, for example: fill the empty slots with glass."
+                    };
                     let text = div().max_w(px(260.)).text_center().text_size(px(13.)).text_color(rgb(ui().muted)).child(hint);
                     return d.child(div().flex().flex_1().min_h_0().items_center().justify_center().child(text));
                 }
                 let list = div().id("talk").flex().flex_col().flex_1().min_h_0().gap(px(10.)).px(px(4.)).overflow_y_scroll();
-                let wait = here.then(|| div().flex_none().text_size(px(13.)).text_color(rgb(ui().muted)).child("Claude is working on it."));
-                d.child(list.track_scroll(&tab.talk.scroll).children(lines).children(wait))
+                let wait = here.then(|| div().flex_none().text_size(px(13.)).text_color(rgb(ui().muted)).child(doing.unwrap_or_else(|| "Claude is working on it".into())));
+                d.child(list.track_scroll(&talk.scroll).children(lines).children(wait))
             })
+            .children(review)
             .child(
                 div()
                     .flex()
@@ -700,7 +868,7 @@ impl Ourania {
                     .pr(px(6.))
                     .rounded(px(10.))
                     .bg(rgb(ui().slot))
-                    .child(div().flex_1().min_w_0().child(Input::new(&self.panel.prompt).appearance(false).text_size(px(13.))))
+                    .child(div().flex_1().min_w_0().child(Input::new(field).appearance(false).text_size(px(13.))))
                     .child(self.model(cx))
                     .child(
                         div()
@@ -715,16 +883,28 @@ impl Ourania {
                             .hover(|s| s.opacity(0.9))
                             .cursor_pointer()
                             .child(icon(if busy.is_some() { "stop" } else { "send" }, 16., ui().paper))
-                            .on_click(cx.listener(|this, _, window, cx| {
-                                if this.panel.job.is_some() { this.panel.stop() } else { this.ask(window, cx) }
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                if this.panel.job.is_some() {
+                                    this.panel.stop()
+                                } else if whole {
+                                    this.ask_folder(window, cx)
+                                } else {
+                                    this.ask(window, cx)
+                                }
                             })),
                     ),
             )
     }
 
-    pub fn panel(&self, cx: &mut Context<Self>) -> Option<impl IntoElement + use<>> {
-        let tab = self.tabs.get(self.active)?;
-        let menu = tab.menu.as_ref().filter(|_| self.panel.open)?;
+    pub fn panel(&self, cx: &mut Context<Self>) -> Option<Div> {
+        if !self.shows_panel() {
+            return None;
+        }
+        let tab = self.tabs.get(self.active);
+        let Some((tab, menu)) = tab.and_then(|tab| Some((tab, tab.menu.as_ref()?))) else {
+            let cards = div().flex().flex_col().flex_none().w(px(self.wide)).mr(px(12.)).child(self.talk(tab, cx));
+            return Some(div().flex().flex_none().child(self.edge(Edge::Panel, cx)).child(cards));
+        };
         // The item that the cursor is in.
         let here = menu.items.iter().filter(|i| i.line <= tab.cursor.0 as usize).max_by_key(|i| i.line);
         let mut rows = Vec::new();
@@ -786,7 +966,7 @@ impl Ourania {
                 .child(find)
                 .child(self.items(cx));
         let cards = div().flex().flex_col().flex_none().w(px(self.wide)).mr(px(12.));
-        let cards = cards.child(top).child(self.edge(Edge::Chat, cx)).child(self.talk(tab, cx));
+        let cards = cards.child(top).child(self.edge(Edge::Chat, cx)).child(self.talk(Some(tab), cx));
         Some(div().flex().flex_none().child(self.edge(Edge::Panel, cx)).child(cards))
     }
 }

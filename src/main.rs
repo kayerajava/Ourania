@@ -1,9 +1,13 @@
+#![recursion_limit = "256"]
 #![windows_subsystem = "windows"]
 
 mod app;
 mod claude;
+mod diff;
 mod discord;
 mod files;
+mod git;
+mod live;
 mod mc;
 mod menu;
 mod placeholders;
@@ -15,6 +19,10 @@ use gpui_kit::component::TitleBar;
 use gpui_kit::*;
 
 fn main() {
+    // Claude Code tells what it does by starting this program for a moment.
+    if std::env::args().nth(1).as_deref() == Some(live::HOOK) {
+        return live::hook();
+    }
     // A folder to work in, files to open, or both.
     let start = std::env::args_os().skip(1).filter_map(|arg| std::path::absolute(arg).ok()).collect();
     gpui_kit::application().with_assets(app::Assets).run(move |cx| {

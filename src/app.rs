@@ -1,3 +1,4 @@
+mod changes;
 mod complete;
 mod find;
 mod form;
@@ -5,8 +6,10 @@ mod options;
 mod palette;
 mod panel;
 mod presence;
+mod review;
 mod tip;
 mod tree;
+mod watching;
 
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
@@ -24,19 +27,22 @@ use crate::files::{self, Format, Row, SaveError};
 use crate::menu::{Menu, Problem};
 use crate::settings::{self, Settings};
 use crate::themes::{self, ui};
+use changes::{Part, Repo};
 use complete::Completer;
 use find::Find;
 use options::Options;
 use palette::Palette;
 use panel::{Panel, Talk};
 use presence::Presence;
+use review::{Marks, Review, Whose};
 use tree::{Make, Naming};
+use watching::Watch;
 
 const TOP: f32 = 54.;
 const STATUS: f32 = 42.;
 
 actions!(ourania, [OpenFolder, Save, CloseTab, FindFile, NextTab, TogglePanel, NewFile, ReopenTab, OpenSettings, Bigger, Smaller, NormalSize,
-    FindCommand, FindText, GoToPlace, NextProblem, Rename]);
+    FindCommand, FindText, GoToPlace, NextProblem, Rename, ShowChanges, SplitView, AskClaude]);
 
 pub struct Assets;
 
@@ -55,7 +61,8 @@ impl AssetSource for Assets {
         let own = icons!(
             path, "folder", "folder-open", "file", "search", "chevron-down", "chevron-right", "close", "win-min",
             "win-max", "win-close", "panel", "bed", "flag", "shield", "head", "box", "trash", "claude", "send", "stop",
-            "settings", "file-add", "folder-add", "menu-add", "minus", "plus", "percent"
+            "settings", "file-add", "folder-add", "menu-add", "minus", "plus", "percent",
+            "git", "undo", "check", "eye", "split", "terminal", "history", "refresh", "bar", "gone", "chevron-up"
         );
         match own {
             Some(bytes) => Ok(Some(Cow::Borrowed(bytes))),
@@ -97,6 +104,9 @@ pub fn init(cx: &mut App) {
         KeyBinding::new("ctrl-shift-o", GoToPlace, None),
         KeyBinding::new("f8", NextProblem, None),
         KeyBinding::new("f2", Rename, None),
+        KeyBinding::new("ctrl-shift-d", ShowChanges, None),
+        KeyBinding::new("ctrl-\\", SplitView, None),
+        KeyBinding::new("ctrl-shift-a", AskClaude, None),
     ]);
 }
 
@@ -120,6 +130,9 @@ struct Tab {
     /// The symbols of its custom items and glyphs.
     signs: Rc<HashMap<String, &'static str>>,
     talk: Talk,
+    marks: Rc<Marks>,
+    /// The view of the changes, shown in place of the text.
+    review: Option<Review>,
     _watch: [Subscription; 2],
 }
 
@@ -132,6 +145,12 @@ pub struct Ourania {
     search: Entity<InputState>,
     tabs: Vec<Tab>,
     active: usize,
+    split: Option<Split>,
+    part: Part,
+    repo: Repo,
+    watch: Watch,
+    /// What was said about the whole folder.
+    talk: Talk,
     focus: FocusHandle,
     panel: Panel,
     settings: Settings,
@@ -148,6 +167,13 @@ pub struct Ourania {
     side: f32,
     wide: f32,
     _watch: [Subscription; 3],
+}
+
+/// Two files next to each other. One side is empty until a file is picked.
+struct Split {
+    editors: [Option<Entity<EditorState>>; 2],
+    /// The side that is in use.
+    at: usize,
 }
 
 /// An edge between two parts of the window that the mouse can move.
@@ -237,6 +263,11 @@ impl Ourania {
             search,
             tabs: Vec::new(),
             active: 0,
+            split: None,
+            part: Part::Files,
+            repo: Repo::new(window, cx),
+            watch: Watch::new(window, cx),
+            talk: Talk::default(),
             focus: cx.focus_handle(),
             panel: Panel::new(window, cx),
             settings: Settings::load(),
@@ -292,7 +323,10 @@ impl Ourania {
         // Not worth a message, the next start then asks for a folder again.
         self.settings.save().ok();
         self.root = Some(root);
+        self.repo.state = None;
+        self.talk = Talk::default();
         self.reread(cx);
+        self.look_at_git(cx);
     }
 
     /// Puts the settings to use everywhere.
@@ -373,6 +407,7 @@ impl Ourania {
         if self.naming.is_none() {
             self.reread(cx);
         }
+        self.look_at_git(cx);
     }
 
     /// Opens the settings as text, with every entry in it.
@@ -430,12 +465,7 @@ impl Ourania {
             Ok(loaded) => loaded,
             Err(why) => return self.warn(&format!("Could not open {name}"), &why, window, cx),
         };
-        let language = match path.extension().and_then(|e| e.to_str()).unwrap_or_default() {
-            "yml" | "yaml" => "yaml",
-            "json" => "json",
-            "toml" => "toml",
-            _ => "text",
-        };
+        let language = files::language(&path);
         let editor = cx.new(|cx| {
             EditorState::new(window, cx)
                 .language(language)
@@ -455,13 +485,22 @@ impl Ourania {
                     tab.cursor = (u32::MAX, 0);
                 }
                 this.read_menu(editor, cx);
+                this.compare(editor, cx);
                 this.track(editor, cx);
                 this.fill_form(window, cx);
                 this.save_later(editor, window, cx);
                 cx.notify();
             }
         });
-        let moved = cx.observe(&editor, |this, editor, cx| this.track(&editor, cx));
+        let moved = cx.observe(&editor, |this, editor, cx| {
+            this.track(&editor, cx);
+            // Claude's name moves with the text.
+            if this.tabs.iter().any(|t| t.editor == editor && t.marks.at.get().is_some()) {
+                cx.notify();
+            }
+        });
+        let marks = Rc::<Marks>::default();
+        editor.update(cx, |editor, cx| editor.create_line_decorations_collection(marks.clone(), cx));
         self.tabs.push(Tab {
             path,
             name: name.into(),
@@ -477,9 +516,13 @@ impl Ourania {
             since: presence::now(),
             signs: Rc::default(),
             talk: Talk::default(),
+            marks,
+            review: None,
             _watch: [changed, moved],
         });
         self.read_menu(&editor, cx);
+        self.compare(&editor, cx);
+        self.look_at_git(cx);
         self.track(&editor, cx);
         self.select(self.tabs.len() - 1, window, cx);
     }
@@ -513,6 +556,13 @@ impl Ourania {
             self.panel.choosing = None;
         }
         self.active = i;
+        let editor = &self.tabs[i].editor;
+        if let Some(split) = &mut self.split {
+            match split.editors.iter().position(|e| e.as_ref() == Some(editor)) {
+                Some(side) => split.at = side,
+                None => split.editors[split.at] = Some(editor.clone()),
+            }
+        }
         if !self.hits.is_empty() {
             self.hits.clear();
             self.search.update(cx, |search, cx| search.set_value("", window, cx));
@@ -655,6 +705,7 @@ impl Ourania {
                         self.apply_settings(window, cx);
                     }
                 }
+                self.look_at_git(cx);
                 cx.notify();
                 true
             }
@@ -724,9 +775,14 @@ impl Ourania {
     fn remove(&mut self, editor: &Entity<EditorState>, window: &mut Window, cx: &mut Context<Self>) {
         let Some(i) = self.tabs.iter().position(|t| &t.editor == editor) else { return };
         let path = self.tabs.remove(i).path;
+        // The other side then has the window for itself.
+        let left = self.split.take_if(|s| s.editors.iter().flatten().any(|e| e == editor));
+        let other = left.and_then(|s| s.editors.into_iter().flatten().find(|e| e != editor));
         self.closed.retain(|p| *p != path);
         self.closed.push(path);
-        if i < self.active || self.active == self.tabs.len() {
+        if let Some(at) = other.and_then(|e| self.tabs.iter().position(|t| t.editor == e)) {
+            self.active = at;
+        } else if i < self.active || self.active == self.tabs.len() {
             self.active = self.active.saturating_sub(1);
         }
         if self.tabs.is_empty() {
@@ -775,8 +831,12 @@ impl Ourania {
         .detach();
     }
 
-    fn toggle_panel<E>(&mut self, _: &E, _: &mut Window, cx: &mut Context<Self>) {
-        self.panel.open = !self.panel.open;
+    fn toggle_panel<E>(&mut self, _: &E, window: &mut Window, cx: &mut Context<Self>) {
+        if self.in_menu() {
+            self.panel.open = !self.panel.open;
+        } else {
+            self.flip("claude.panel", window, cx);
+        }
         cx.notify();
     }
 
@@ -802,7 +862,7 @@ impl Ourania {
             .pr(px(10.))
             .rounded(px(8.))
             .cursor_pointer()
-            .text_color(rgb(if picked { ui().accent } else { ui().ink }))
+            .text_color(rgb(if picked { ui().accent } else { self.repo.kind(&row.path).map_or(ui().ink, changes::color) }))
             .when(picked, |d| d.bg(rgb(ui().paper)).font_weight(FontWeight::SEMIBOLD))
             .when(!picked, |d| d.hover(|s| s.bg(rgb(ui().field))))
             .child(glyph)
@@ -851,43 +911,75 @@ impl Ourania {
                     .child(div().flex_1().min_w_0().child(Input::new(&self.search).appearance(false)))
                     .child(div().flex_none().text_size(px(12.)).text_color(rgb(ui().muted)).child("Ctrl P")),
             )
-            .children(self.root.as_ref().filter(|_| !searching).map(|_| {
-                let button = |id: &'static str, glyph, tip: &'static str, make: Make| {
-                    small_button(id, icon(glyph, 17., ui().muted), tip)
-                        .on_click(cx.listener(move |this, _, window, cx| this.make(make.clone(), window, cx)))
-                };
-                div()
-                    .flex()
-                    .flex_none()
-                    .items_center()
-                    .gap(px(2.))
-                    .h(px(28.))
-                    .mt(px(-8.))
-                    .mb(px(4.))
-                    .pl(px(20.))
-                    .pr(px(10.))
-                    .child(div().flex_1().text_size(px(12.)).text_color(rgb(ui().muted)).child("Files"))
-                    .child(button("new-menu", "menu-add", "New DeluxeMenus menu", Make::Menu))
+            .children((!searching).then(|| self.parts(cx)))
+            .map(|d| match self.part {
+                Part::Git if !searching => d.child(self.changes(cx)),
+                Part::Claude if !searching => d.child(self.claude_side(cx)),
+                _ => d.child(
+                    div()
+                        .id("files")
+                        .flex()
+                        .flex_col()
+                        .flex_1()
+                        .min_h_0()
+                        .overflow_y_scroll()
+                        .children(list)
+                        .when(nothing, |d| d.child(div().px(px(20.)).text_color(rgb(ui().muted)).child("No file has that name.")))
+                        .children(self.root.clone().map(|root| {
+                            let view = cx.entity();
+                            let rest = div().id("rest").flex_1().min_h(px(40.));
+                            rest.context_menu(move |menu, window, _| tree::root_menu(menu, &view, &root, window))
+                        })),
+                ),
+            })
+            .child(edge)
+    }
+
+    /// The names of the lists on the left, with the buttons of the file list.
+    fn parts(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let count = self.repo.state.as_ref().map_or(0, |s| s.changes.len());
+        let busy = self.watch.live.sessions.values().any(|s| s.doing.is_some());
+        let name = |id: &'static str, label: SharedString, part: Part| {
+            let on = self.part == part;
+            div()
+                .id(id)
+                .flex()
+                .items_center()
+                .gap(px(5.))
+                .h(px(26.))
+                .px(px(8.))
+                .rounded(px(7.))
+                .cursor_pointer()
+                .whitespace_nowrap()
+                .text_color(rgb(if on { ui().ink } else { ui().muted }))
+                .when(on, |d| d.bg(rgb(ui().field)).font_weight(FontWeight::SEMIBOLD))
+                .hover(|s| s.bg(rgb(ui().field)))
+                .child(label)
+                .on_click(cx.listener(move |this, _, _, cx| this.show_part(part, cx)))
+        };
+        let button = |id: &'static str, glyph, tip: &'static str, make: Make| {
+            small_button(id, icon(glyph, 17., ui().muted), tip).on_click(cx.listener(move |this, _, window, cx| this.make(make.clone(), window, cx)))
+        };
+        div()
+            .flex()
+            .flex_none()
+            .items_center()
+            .gap(px(2.))
+            .h(px(28.))
+            .mt(px(-8.))
+            .mb(px(6.))
+            .pl(px(12.))
+            .pr(px(10.))
+            .text_size(px(12.))
+            .child(name("part-files", "Files".into(), Part::Files))
+            .child(name("part-git", if count > 0 { format!("Git {count}").into() } else { "Git".into() }, Part::Git))
+            .child(name("part-claude", "Claude".into(), Part::Claude).children(busy.then(|| div().size(px(6.)).rounded_full().bg(rgb(review::CLAUDE)))))
+            .child(div().flex_1())
+            .when(self.part == Part::Files && self.root.is_some(), |d| {
+                d.child(button("new-menu", "menu-add", "New DeluxeMenus menu", Make::Menu))
                     .child(button("new-folder", "folder-add", "New folder", Make::Folder))
                     .child(button("new-file", "file-add", "New file (Ctrl N)", Make::File))
-            }))
-            .child(
-                div()
-                    .id("files")
-                    .flex()
-                    .flex_col()
-                    .flex_1()
-                    .min_h_0()
-                    .overflow_y_scroll()
-                    .children(list)
-                    .when(nothing, |d| d.child(div().px(px(20.)).text_color(rgb(ui().muted)).child("No file has that name.")))
-                    .children(self.root.clone().map(|root| {
-                        let view = cx.entity();
-                        let rest = div().id("rest").flex_1().min_h(px(40.));
-                        rest.context_menu(move |menu, window, _| tree::root_menu(menu, &view, &root, window))
-                    })),
-            )
-            .child(edge)
+            })
     }
 
     fn tab(&self, i: usize, tab: &Tab, cx: &mut Context<Self>) -> impl IntoElement + use<> {
@@ -989,19 +1081,12 @@ impl Ourania {
                     .children(self.tabs.iter().enumerate().map(|(i, tab)| self.tab(i, tab, cx).into_any_element()).collect::<Vec<_>>()),
             )
             .child(div().flex_1().min_w(px(40.)).h_full().window_control_area(WindowControlArea::Drag))
-            .children(self.tabs.get(self.active).is_some_and(|t| t.menu.is_some()).then(|| {
+            .children((self.root.is_some() || self.in_menu()).then(|| {
+                let (glyph, tip) = if self.in_menu() { ("panel", "Menu panel (Ctrl B)") } else { ("claude", "Ask Claude (Ctrl B)") };
                 div().flex().flex_none().items_center().pr(px(8.)).child(
-                    div()
-                        .id("panel")
-                        .flex()
-                        .items_center()
-                        .justify_center()
+                    small_button("panel", icon(glyph, 18., if self.shows_panel() { ui().accent } else { ui().muted }), tip)
                         .size(px(34.))
                         .rounded(px(9.))
-                        .cursor_pointer()
-                        .hover(|s| s.bg(rgb(ui().field)))
-                        .child(icon("panel", 18., if self.panel.open { ui().accent } else { ui().muted }))
-                        .tooltip(|window, cx| Tooltip::new("Menu panel (Ctrl B)").build(window, cx))
                         .on_click(cx.listener(Self::toggle_panel)),
                 )
             }))
@@ -1010,9 +1095,53 @@ impl Ourania {
             .child(control("quit", "win-close", WindowControlArea::Close))
     }
 
-    fn sheet(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
-        let sheet = div().flex().flex_col().flex_1().min_w_0().when(!self.shows_panel(), |d| d.mr(px(12.))).bg(rgb(ui().paper)).rounded(px(14.)).overflow_hidden();
-        let Some(tab) = self.tabs.get(self.active) else {
+    /// Shows two files next to each other, or only the one in use again.
+    fn toggle_split(&mut self, _: &SplitView, _: &mut Window, cx: &mut Context<Self>) {
+        self.split = match self.split.take() {
+            Some(_) => None,
+            None => self.tabs.get(self.active).map(|tab| Split { editors: [Some(tab.editor.clone()), None], at: 1 }),
+        };
+        cx.notify();
+    }
+
+    fn open_beside(&mut self, path: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
+        match &mut self.split {
+            None => self.toggle_split(&SplitView, window, cx),
+            Some(split) => split.at = 1 - split.at,
+        }
+        self.open_file(path, window, cx);
+    }
+
+    fn sheets(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let all = div().flex().flex_1().min_w_0().gap(px(10.)).when(!self.shows_panel(), |d| d.mr(px(12.)));
+        let Some(split) = &self.split else { return all.child(self.sheet(self.tabs.get(self.active), cx)) };
+        all.children([0, 1].map(|side| {
+            let tab = split.editors[side].as_ref().and_then(|e| self.tabs.iter().find(|t| t.editor == *e));
+            let on = split.at == side;
+            div()
+                .flex()
+                .flex_1()
+                .min_w_0()
+                .rounded(px(14.))
+                .border_2()
+                .border_color(rgb(if on { ui().tint } else { ui().paper }))
+                .capture_any_mouse_down(cx.listener(move |this, _, _, cx| {
+                    let Some(split) = this.split.as_mut().filter(|s| s.at != side) else { return };
+                    split.at = side;
+                    let editor = split.editors[side].clone();
+                    if let Some(i) = this.tabs.iter().position(|t| Some(&t.editor) == editor.as_ref()) {
+                        this.active = i;
+                        this.panel.slot = None;
+                    }
+                    cx.notify();
+                }))
+                .child(self.sheet(tab, cx))
+        }))
+    }
+
+    fn sheet(&self, tab: Option<&Tab>, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let sheet = div().flex().flex_col().flex_1().min_w_0().bg(rgb(ui().paper)).rounded(px(14.)).overflow_hidden();
+        let Some(tab) = tab else {
             let (line, button) = match self.root {
                 Some(_) => ("Pick a file on the left.", None),
                 None => ("Open a folder to see its files.", Some("Open folder")),
@@ -1053,9 +1182,27 @@ impl Ourania {
                     }),
                 )
         });
+        if let Some(review) = &tab.review {
+            return sheet.child(self.review_head(review, cx)).child(self.review_body(tab, review, cx));
+        }
+        let path = path.map(|path| {
+            let any = tab.marks.any(Whose::Git) || tab.marks.any(Whose::Claude);
+            let color = if tab.marks.any(Whose::Claude) { review::CLAUDE } else { ui().muted };
+            let editor = tab.editor.clone();
+            let button = any.then(|| {
+                small_button("show-changes", icon("git", 16., color), "Show the changes (Ctrl Shift D)").on_click(cx.listener(move |this, _, window, cx| {
+                    if let Some(i) = this.tabs.iter().position(|t| t.editor == editor) {
+                        this.select(i, window, cx);
+                        this.toggle_review(&ShowChanges, window, cx);
+                    }
+                }))
+            });
+            div().flex().flex_none().items_center().pr(px(12.)).child(path.flex_1().min_w_0().overflow_hidden()).children(button)
+        });
         let top = if path.is_some() { 0. } else { 12. };
         sheet
             .children(path)
+            .children(self.flag(tab, cx))
             .child(
                 div().flex_1().min_h_0().pl(px(8.)).pt(px(top)).pb(px(10.)).child(
                     Editor::new(&tab.editor)
@@ -1105,6 +1252,20 @@ impl Ourania {
                 small_button("settings", icon("settings", 18., ui().muted), "Settings (Ctrl ,)")
                     .on_click(cx.listener(|this, _, window, cx| this.toggle_options(&OpenSettings, window, cx))),
             )
+            .children(self.repo.state.as_ref().filter(|s| !s.branch.is_empty()).map(|state| {
+                div()
+                    .id("branch")
+                    .flex()
+                    .items_center()
+                    .gap(px(6.))
+                    .ml(px(-14.))
+                    .cursor_pointer()
+                    .hover(|s| s.text_color(rgb(ui().ink)))
+                    .child(icon("git", 15., ui().muted))
+                    .child(state.branch.clone())
+                    .tooltip(|window, cx| Tooltip::new("Change the branch").build(window, cx))
+                    .on_click(cx.listener(|this, _, window, cx| this.pick_branch(window, cx)))
+            }))
             .children((!left.is_empty()).then_some(left))
             .children(self.tabs.get(self.active).filter(|t| !t.problems.is_empty()).map(|tab| {
                 let label = if tab.problems.len() == 1 { "1 problem".into() } else { format!("{} problems", tab.problems.len()) };
@@ -1139,7 +1300,11 @@ fn small_button(id: impl Into<ElementId>, glyph: Svg, tip: &'static str) -> Stat
 
 impl Ourania {
     fn shows_panel(&self) -> bool {
-        self.panel.open && self.tabs.get(self.active).is_some_and(|t| t.menu.is_some())
+        if self.in_menu() { self.panel.open } else { self.root.is_some() && self.settings.flag("claude.panel") }
+    }
+
+    fn in_menu(&self) -> bool {
+        self.tabs.get(self.active).is_some_and(|t| t.menu.is_some())
     }
 
     /// The strip between two parts. Dragging it moves the edge, a double click puts it back.
@@ -1217,6 +1382,9 @@ impl Render for Ourania {
             .on_action(cx.listener(Self::normal_size))
             .on_action(cx.listener(Self::toggle_panel::<TogglePanel>))
             .on_action(cx.listener(Self::reopen))
+            .on_action(cx.listener(Self::toggle_review))
+            .on_action(cx.listener(Self::toggle_split))
+            .on_action(cx.listener(|this, _: &AskClaude, window, cx| this.start_prompt(window, cx)))
             .on_action(cx.listener(Self::toggle_options))
             .on_action(cx.listener(|this, _: &NewFile, window, cx| this.make(Make::File, window, cx)))
             .on_action(cx.listener(|this, _: &Bigger, window, cx| this.zoom(1., window, cx)))
@@ -1250,7 +1418,7 @@ impl Render for Ourania {
             .text_size(px(14.))
             .text_color(rgb(ui().ink))
             .child(self.top(cx))
-            .child(div().relative().flex().flex_1().min_h_0().child(self.side(cx)).child(self.sheet(cx)).children(self.panel(cx)).children(self.form(cx)))
+            .child(div().relative().flex().flex_1().min_h_0().child(self.side(cx)).child(self.sheets(cx)).children(self.panel(cx)).children(self.form(cx)))
             .child(self.status(cx))
             .children(self.options(cx))
             .children(self.palette(cx))

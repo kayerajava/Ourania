@@ -64,7 +64,9 @@ pub fn row_menu(menu: PopupMenu, view: &Entity<Ourania>, path: &Path, folder: bo
             .item(item("New DeluxeMenus menu", |this, path, window, cx| this.name(path, Make::Menu, window, cx)))
             .separator()
     } else {
-        let menu = menu.item(item("Open", |this, path, window, cx| this.open_file(path, window, cx)));
+        let menu = menu
+            .item(item("Open", |this, path, window, cx| this.open_file(path, window, cx)))
+            .item(item("Open beside this one", |this, path, window, cx| this.open_beside(path, window, cx)));
         let menu = if open {
             menu.item(item("Close", |this, path, window, cx| this.close_where(|t| t.path == path, window, cx)))
                 .item(item("Close everything else", |this, path, window, cx| this.close_others(path, window, cx)))
@@ -266,7 +268,7 @@ impl Ourania {
         }
     }
 
-    fn delete(&mut self, path: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn delete(&mut self, path: PathBuf, window: &mut Window, cx: &mut Context<Self>) {
         let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
         let detail = "You can bring it back from the recycle bin.";
         let answer = window.prompt(PromptLevel::Warning, &format!("Delete {name}?"), Some(detail), &["Delete", "Cancel"], cx);

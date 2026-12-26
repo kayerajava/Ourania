@@ -43,7 +43,7 @@ enum Needs {
 type Do = fn(&mut Ourania, &mut Window, &mut Context<Ourania>);
 
 /// Everything that a command can do, with its keys.
-const COMMANDS: [(&str, &str, Needs, Do); 27] = [
+const COMMANDS: [(&str, &str, Needs, Do); 33] = [
     ("Open a folder", "Ctrl O", Needs::Nothing, |this, window, cx| this.pick_folder(&OpenFolder, window, cx)),
     ("Find a file", "Ctrl P", Needs::Folder, |this, window, cx| this.find_file(window, cx)),
     ("Search in all files", "Ctrl Shift F", Needs::Folder, |this, window, cx| this.find_text(&FindText, window, cx)),
@@ -58,8 +58,17 @@ const COMMANDS: [(&str, &str, Needs, Do); 27] = [
     ("Close all tabs", "", Needs::File, |this, window, cx| this.close_where(|_| true, window, cx)),
     ("Open the closed tab again", "Ctrl Shift T", Needs::Nothing, |this, window, cx| this.reopen(&ReopenTab, window, cx)),
     ("Next tab", "Ctrl Tab", Needs::File, |this, window, cx| this.next_tab(&NextTab, window, cx)),
-    ("Show or hide the menu panel", "Ctrl B", Needs::Menu, |this, window, cx| this.toggle_panel(&TogglePanel, window, cx)),
+    ("Show or hide the right panel", "Ctrl B", Needs::Folder, |this, window, cx| this.toggle_panel(&TogglePanel, window, cx)),
     ("Ask Claude to change this menu", "", Needs::Menu, |this, window, cx| this.start_prompt(window, cx)),
+    ("Ask Claude", "Ctrl Shift A", Needs::Folder, |this, window, cx| this.start_prompt(window, cx)),
+    ("Follow Claude Code", "", Needs::Nothing, |this, window, cx| {
+        this.show_part(Part::Claude, cx);
+        this.toggle_follow(window, cx)
+    }),
+    ("Show the changes in this file", "Ctrl Shift D", Needs::File, |this, window, cx| this.toggle_review(&ShowChanges, window, cx)),
+    ("List all changes since the last commit", "", Needs::Folder, |this, _, cx| this.show_part(Part::Git, cx)),
+    ("Change the branch", "", Needs::Folder, |this, window, cx| this.pick_branch(window, cx)),
+    ("Two files side by side", "Ctrl \\", Needs::File, |this, window, cx| this.toggle_split(&SplitView, window, cx)),
     ("Fold all sections", "", Needs::File, |this, _, cx| this.fold(true, cx)),
     ("Unfold all sections", "", Needs::File, |this, _, cx| this.fold(false, cx)),
     ("Change the theme", "", Needs::Nothing, |this, window, cx| this.pick_theme(window, cx)),

@@ -105,6 +105,35 @@ pub fn relative(root: &Path, path: &Path) -> String {
     path.strip_prefix(root).unwrap_or(path).to_string_lossy().replace('\\', "/")
 }
 
+/// The name of the language that a file is written in.
+pub fn language(path: &Path) -> &'static str {
+    let end = path.extension().and_then(|e| e.to_str()).unwrap_or_default().to_lowercase();
+    match end.as_str() {
+        "yml" | "yaml" => "yaml",
+        "json" | "jsonc" | "json5" | "mcmeta" | "webmanifest" => "json",
+        "toml" => "toml",
+        "js" | "mjs" | "cjs" | "jsx" => "javascript",
+        "ts" | "mts" | "cts" => "typescript",
+        "tsx" => "tsx",
+        "py" | "pyw" | "pyi" => "python",
+        "java" => "java",
+        "rs" => "rust",
+        "html" | "htm" | "xhtml" | "vue" | "svelte" => "html",
+        "css" | "scss" => "css",
+        "md" | "markdown" | "mdx" => "markdown",
+        "sh" | "bash" | "zsh" => "bash",
+        "lua" | "luau" => "lua",
+        "kt" | "kts" => "kotlin",
+        "go" => "go",
+        "c" | "h" => "c",
+        "cpp" | "cc" | "cxx" | "hpp" | "hh" => "cpp",
+        "cs" => "csharp",
+        "php" => "php",
+        "sql" => "sql",
+        _ => "text",
+    }
+}
+
 pub fn load(path: &Path) -> Result<(String, Format), String> {
     let size = fs::metadata(path).map_err(|e| e.to_string())?.len();
     if size > MAX_BYTES {
@@ -113,7 +142,7 @@ pub fn load(path: &Path) -> Result<(String, Format), String> {
     decode(fs::read(path).map_err(|e| e.to_string())?)
 }
 
-fn decode(bytes: Vec<u8>) -> Result<(String, Format), String> {
+pub fn decode(bytes: Vec<u8>) -> Result<(String, Format), String> {
     let not_text = || "This file is not UTF-8 text.".to_string();
     let text = String::from_utf8(bytes).map_err(|_| not_text())?;
     if text.contains('\0') {

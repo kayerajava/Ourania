@@ -129,7 +129,11 @@ pub fn config(theme: &Theme, font_size: f32) -> Value {
                 "attribute": syntax(c.accent), "keyword": syntax(c.accent), "property": syntax(c.accent),
                 "boolean": syntax(c.number), "constant": syntax(c.number), "number": syntax(c.number),
                 "comment": syntax(c.comment), "string": syntax(c.string),
-                "label": syntax(c.special), "type": syntax(c.special),
+                "label": syntax(c.special), "type": syntax(c.special), "constructor": syntax(c.special),
+                "function": syntax(c.special), "tag": syntax(c.accent), "variable.special": syntax(c.number),
+                "string.escape": syntax(c.number), "string.regex": syntax(c.number), "string.special": syntax(c.number),
+                "title": syntax(c.accent), "link_text": syntax(c.accent), "link_uri": syntax(c.string),
+                "text.literal": syntax(c.string), "operator": syntax(c.muted), "preproc": syntax(c.accent),
                 "punctuation": syntax(c.muted), "punctuation.bracket": syntax(c.muted),
                 "punctuation.delimiter": syntax(c.muted), "punctuation.special": syntax(c.muted)
             }
