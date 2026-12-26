@@ -25,6 +25,8 @@ pub struct Watch {
     spot: Option<Spot>,
     note: Option<SharedString>,
     busy: bool,
+    /// Claude's name can only be placed once the text was drawn.
+    settle: usize,
 }
 
 impl Watch {
@@ -36,7 +38,11 @@ impl Watch {
                 let going = this.update_in(cx, |this, window, cx| {
                     if tick % 16 == 0 {
                         live::here();
-                        if this.part == Part::Git {
+                        // A program in the terminal may have changed files while this window stayed in front.
+                        let wrote = this.terminals.list.clone().iter().any(|t| t.update(cx, |t, _| std::mem::take(&mut t.busy)));
+                        if wrote {
+                            this.refresh(window, cx);
+                        } else if this.part == Part::Git {
                             this.look_at_git(cx);
                         }
                     }
@@ -53,7 +59,7 @@ impl Watch {
             async {}
         })
         .detach();
-        Self { live: Live::default(), reader: Reader::new(), follow: false, guest: None, spot: None, note: None, busy: false }
+        Self { live: Live::default(), reader: Reader::new(), follow: false, guest: None, spot: None, note: None, busy: false, settle: 0 }
     }
 }
 
@@ -61,8 +67,13 @@ impl Ourania {
     fn read_steps(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let steps = self.watch.reader.read();
         if steps.is_empty() {
+            if self.watch.settle > 0 {
+                self.watch.settle -= 1;
+                cx.notify();
+            }
             return;
         }
+        self.watch.settle = 2;
         let mut wrote = false;
         for step in &steps {
             let Some(mut spot) = self.watch.live.take(step) else { continue };

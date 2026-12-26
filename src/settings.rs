@@ -32,6 +32,7 @@ fn defaults() -> Map<String, Value> {
         "layout.files_width": 270,
         "layout.panel_width": 438,
         "layout.chat_height": 0.32,
+        "layout.terminal_height": 0.35,
         "minecraft.folder": "",
         "model": "",
         "claude.panel": false,
@@ -147,6 +148,7 @@ impl Settings {
             "layout.files_width" => (180., 520.),
             "layout.panel_width" => (340., 860.),
             "layout.chat_height" => (0.15, 0.75),
+            "layout.terminal_height" => (0.15, 0.8),
             _ => unreachable!("{key} is no number"),
         };
         let value = self.map.get(key).and_then(Value::as_f64).or_else(|| self.defaults[key].as_f64());

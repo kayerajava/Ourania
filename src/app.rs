@@ -7,6 +7,7 @@ mod palette;
 mod panel;
 mod presence;
 mod review;
+mod term;
 mod tip;
 mod tree;
 mod watching;
@@ -42,7 +43,7 @@ const TOP: f32 = 54.;
 const STATUS: f32 = 42.;
 
 actions!(ourania, [OpenFolder, Save, CloseTab, FindFile, NextTab, TogglePanel, NewFile, ReopenTab, OpenSettings, Bigger, Smaller, NormalSize,
-    FindCommand, FindText, GoToPlace, NextProblem, Rename, ShowChanges, SplitView, AskClaude]);
+    FindCommand, FindText, GoToPlace, NextProblem, Rename, ShowChanges, SplitView, AskClaude, ShowTerminal]);
 
 pub struct Assets;
 
@@ -107,7 +108,12 @@ pub fn init(cx: &mut App) {
         KeyBinding::new("ctrl-shift-d", ShowChanges, None),
         KeyBinding::new("ctrl-\\", SplitView, None),
         KeyBinding::new("ctrl-shift-a", AskClaude, None),
+        KeyBinding::new("ctrl-j", ShowTerminal, None),
+        KeyBinding::new("ctrl-`", ShowTerminal, None),
     ]);
+    // These mean something to the programs in a terminal.
+    let theirs = ["tab", "shift-tab", "escape", "ctrl-w", "ctrl-p", "ctrl-n", "ctrl-o", "ctrl-s", "ctrl-b", "ctrl-\\", "f2", "f8"];
+    cx.bind_keys(theirs.map(|keys| KeyBinding::new(keys, NoAction {}, Some("Terminal"))));
 }
 
 struct Tab {
@@ -149,6 +155,7 @@ pub struct Ourania {
     part: Part,
     repo: Repo,
     watch: Watch,
+    terminals: term::Terminals,
     /// What was said about the whole folder.
     talk: Talk,
     focus: FocusHandle,
@@ -182,6 +189,7 @@ enum Edge {
     Files,
     Panel,
     Chat,
+    Terminal,
 }
 
 impl Edge {
@@ -190,6 +198,7 @@ impl Edge {
             Edge::Files => "layout.files_width",
             Edge::Panel => "layout.panel_width",
             Edge::Chat => "layout.chat_height",
+            Edge::Terminal => "layout.terminal_height",
         }
     }
 }
@@ -267,6 +276,7 @@ impl Ourania {
             part: Part::Files,
             repo: Repo::new(window, cx),
             watch: Watch::new(window, cx),
+            terminals: term::Terminals::default(),
             talk: Talk::default(),
             focus: cx.focus_handle(),
             panel: Panel::new(window, cx),
@@ -1113,7 +1123,7 @@ impl Ourania {
     }
 
     fn sheets(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
-        let all = div().flex().flex_1().min_w_0().gap(px(10.)).when(!self.shows_panel(), |d| d.mr(px(12.)));
+        let all = div().flex().flex_1().min_h_0().gap(px(10.));
         let Some(split) = &self.split else { return all.child(self.sheet(self.tabs.get(self.active), cx)) };
         all.children([0, 1].map(|side| {
             let tab = split.editors[side].as_ref().and_then(|e| self.tabs.iter().find(|t| t.editor == *e));
@@ -1266,6 +1276,11 @@ impl Ourania {
                     .tooltip(|window, cx| Tooltip::new("Change the branch").build(window, cx))
                     .on_click(cx.listener(|this, _, window, cx| this.pick_branch(window, cx)))
             }))
+            .child(
+                small_button("terminals", icon("terminal", 17., if self.terminals.open { ui().accent } else { ui().muted }), "Terminal (Ctrl J)")
+                    .mx(px(-10.))
+                    .on_click(cx.listener(|this, _, window, cx| this.toggle_terminal(&ShowTerminal, window, cx))),
+            )
             .children((!left.is_empty()).then_some(left))
             .children(self.tabs.get(self.active).filter(|t| !t.problems.is_empty()).map(|tab| {
                 let label = if tab.problems.len() == 1 { "1 problem".into() } else { format!("{} problems", tab.problems.len()) };
@@ -1318,7 +1333,7 @@ impl Ourania {
             .items_center()
             .justify_center()
             .map(|d| match edge {
-                Edge::Chat => d.h(px(12.)).w_full().cursor_row_resize().child(line.h(px(3.)).w(px(48.))),
+                Edge::Chat | Edge::Terminal => d.h(px(12.)).w_full().cursor_row_resize().child(line.h(px(3.)).w(px(48.))),
                 _ => d.w(px(12.)).h_full().cursor_col_resize().child(line.w(px(3.)).h(px(48.))),
             })
             .on_drag(edge, |_, _, _, cx| cx.new(|_| Nothing))
@@ -1337,11 +1352,11 @@ impl Ourania {
         let value = match edge {
             Edge::Files => x,
             Edge::Panel => width - 12. - x - 6.,
-            Edge::Chat => (height - STATUS - y - 6.) / (height - TOP - STATUS),
+            Edge::Chat | Edge::Terminal => (height - STATUS - y - 6.) / (height - TOP - STATUS),
         };
         self.settings.set(edge.key(), value);
         // Reading it back applies the limits.
-        let steps = if edge == Edge::Chat { 1000. } else { 1. };
+        let steps = if matches!(edge, Edge::Chat | Edge::Terminal) { 1000. } else { 1. };
         self.settings.set(edge.key(), (self.settings.number(edge.key()) as f64 * steps).round() / steps);
         cx.notify();
     }
@@ -1384,6 +1399,7 @@ impl Render for Ourania {
             .on_action(cx.listener(Self::reopen))
             .on_action(cx.listener(Self::toggle_review))
             .on_action(cx.listener(Self::toggle_split))
+            .on_action(cx.listener(Self::toggle_terminal))
             .on_action(cx.listener(|this, _: &AskClaude, window, cx| this.start_prompt(window, cx)))
             .on_action(cx.listener(Self::toggle_options))
             .on_action(cx.listener(|this, _: &NewFile, window, cx| this.make(Make::File, window, cx)))
@@ -1418,7 +1434,9 @@ impl Render for Ourania {
             .text_size(px(14.))
             .text_color(rgb(ui().ink))
             .child(self.top(cx))
-            .child(div().relative().flex().flex_1().min_h_0().child(self.side(cx)).child(self.sheets(cx)).children(self.panel(cx)).children(self.form(cx)))
+            .child(div().relative().flex().flex_1().min_h_0().child(self.side(cx)).child(
+                div().flex().flex_col().flex_1().min_w_0().when(!self.shows_panel(), |d| d.mr(px(12.))).child(self.sheets(cx)).children(self.terminal(cx)),
+            ).children(self.panel(cx)).children(self.form(cx)))
             .child(self.status(cx))
             .children(self.options(cx))
             .children(self.palette(cx))

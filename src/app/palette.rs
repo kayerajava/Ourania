@@ -43,7 +43,7 @@ enum Needs {
 type Do = fn(&mut Ourania, &mut Window, &mut Context<Ourania>);
 
 /// Everything that a command can do, with its keys.
-const COMMANDS: [(&str, &str, Needs, Do); 33] = [
+const COMMANDS: [(&str, &str, Needs, Do); 35] = [
     ("Open a folder", "Ctrl O", Needs::Nothing, |this, window, cx| this.pick_folder(&OpenFolder, window, cx)),
     ("Find a file", "Ctrl P", Needs::Folder, |this, window, cx| this.find_file(window, cx)),
     ("Search in all files", "Ctrl Shift F", Needs::Folder, |this, window, cx| this.find_text(&FindText, window, cx)),
@@ -69,6 +69,8 @@ const COMMANDS: [(&str, &str, Needs, Do); 33] = [
     ("List all changes since the last commit", "", Needs::Folder, |this, _, cx| this.show_part(Part::Git, cx)),
     ("Change the branch", "", Needs::Folder, |this, window, cx| this.pick_branch(window, cx)),
     ("Two files side by side", "Ctrl \\", Needs::File, |this, window, cx| this.toggle_split(&SplitView, window, cx)),
+    ("Show or hide the terminal", "Ctrl J", Needs::Nothing, |this, window, cx| this.toggle_terminal(&ShowTerminal, window, cx)),
+    ("New terminal", "", Needs::Nothing, |this, window, cx| this.new_terminal(window, cx)),
     ("Fold all sections", "", Needs::File, |this, _, cx| this.fold(true, cx)),
     ("Unfold all sections", "", Needs::File, |this, _, cx| this.fold(false, cx)),
     ("Change the theme", "", Needs::Nothing, |this, window, cx| this.pick_theme(window, cx)),

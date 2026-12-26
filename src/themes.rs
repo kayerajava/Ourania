@@ -123,7 +123,7 @@ pub fn config(theme: &Theme, font_size: f32) -> Value {
         },
         "highlight": {
             "editor.foreground": hex(c.ink), "editor.background": hex(c.paper),
-            "editor.active_line.background": hex(c.slot),
+            "editor.active_line.background": format!("{}0F", hex(c.ink)),
             "editor.line_number": hex(c.faint), "editor.active_line_number": hex(c.accent),
             "syntax": {
                 "attribute": syntax(c.accent), "keyword": syntax(c.accent), "property": syntax(c.accent),
