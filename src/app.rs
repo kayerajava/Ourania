@@ -11,6 +11,7 @@ mod term;
 mod tip;
 mod tree;
 mod watching;
+mod welcome;
 
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
@@ -19,6 +20,7 @@ use std::rc::Rc;
 
 use gpui_kit::component::input::{Editor, EditorState, GutterStyle, Input, InputEvent, InputState, TabSize};
 use gpui_kit::component::menu::ContextMenuExt;
+use gpui_kit::component::text::TextView;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{Theme, ThemeConfig};
 use gpui_kit::prelude::*;
@@ -43,7 +45,7 @@ const TOP: f32 = 54.;
 const STATUS: f32 = 42.;
 
 actions!(ourania, [OpenFolder, Save, CloseTab, FindFile, NextTab, TogglePanel, NewFile, ReopenTab, OpenSettings, Bigger, Smaller, NormalSize,
-    FindCommand, FindText, GoToPlace, NextProblem, Rename, ShowChanges, SplitView, AskClaude, ShowTerminal]);
+    FindCommand, FindText, GoToPlace, NextProblem, Rename, ShowChanges, SplitView, AskClaude, ShowTerminal, GoToLine]);
 
 pub struct Assets;
 
@@ -109,6 +111,7 @@ pub fn init(cx: &mut App) {
         KeyBinding::new("ctrl-\\", SplitView, None),
         KeyBinding::new("ctrl-shift-a", AskClaude, None),
         KeyBinding::new("ctrl-j", ShowTerminal, None),
+        KeyBinding::new("ctrl-g", GoToLine, None),
         KeyBinding::new("ctrl-`", ShowTerminal, None),
     ]);
     // These mean something to the programs in a terminal.
@@ -139,6 +142,8 @@ struct Tab {
     marks: Rc<Marks>,
     /// The view of the changes, shown in place of the text.
     review: Option<Review>,
+    /// A Markdown file is shown as it will look.
+    preview: bool,
     _watch: [Subscription; 2],
 }
 
@@ -294,6 +299,10 @@ impl Ourania {
             _watch: [_search, front, look],
         };
         this.apply_settings(window, cx);
+        if this.settings.flag("claude.connected") {
+            // This program may be in another place than the last time.
+            crate::live::write_plugin().ok();
+        }
         this.focus.focus(window, cx);
         let view = cx.entity().downgrade();
         window.on_window_should_close(cx, move |window, cx| {
@@ -332,6 +341,7 @@ impl Ourania {
         self.settings.set("files.last_folder", root.to_string_lossy());
         // Not worth a message, the next start then asks for a folder again.
         self.settings.save().ok();
+        settings::add_recent(&root);
         self.root = Some(root);
         self.repo.state = None;
         self.talk = Talk::default();
@@ -528,6 +538,7 @@ impl Ourania {
             talk: Talk::default(),
             marks,
             review: None,
+            preview: false,
             _watch: [changed, moved],
         });
         self.read_menu(&editor, cx);
@@ -1076,7 +1087,7 @@ impl Ourania {
                         .child(mark(24.))
                         .child(div().min_w_0().truncate().text_size(px(15.)).font_weight(FontWeight::SEMIBOLD).child(name))
                         .child(icon("chevron-down", 14., ui().muted))
-                        .on_click(cx.listener(|this, _, window, cx| this.pick_folder(&OpenFolder, window, cx))),
+                        .on_click(cx.listener(|this, _, window, cx| this.switch_folder(window, cx))),
                 ),
             )
             .child(
@@ -1152,26 +1163,12 @@ impl Ourania {
     fn sheet(&self, tab: Option<&Tab>, cx: &mut Context<Self>) -> impl IntoElement + use<> {
         let sheet = div().flex().flex_col().flex_1().min_w_0().bg(rgb(ui().paper)).rounded(px(14.)).overflow_hidden();
         let Some(tab) = tab else {
-            let (line, button) = match self.root {
-                Some(_) => ("Pick a file on the left.", None),
-                None => ("Open a folder to see its files.", Some("Open folder")),
+            // The empty side of two only waits for a file.
+            return if self.split.is_some() {
+                sheet.items_center().justify_center().gap(px(20.)).child(mark(56.)).child(div().text_color(rgb(ui().muted)).child("Pick a file on the left."))
+            } else {
+                sheet.child(self.welcome(cx))
             };
-            return sheet.items_center().justify_center().gap(px(20.)).child(mark(56.)).child(div().text_color(rgb(ui().muted)).child(line)).children(
-                button.map(|label| {
-                    div()
-                        .id("open")
-                        .px(px(20.))
-                        .py(px(10.))
-                        .rounded(px(10.))
-                        .bg(rgb(ui().accent))
-                        .hover(|s| s.opacity(0.9))
-                        .text_color(rgb(ui().paper))
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .cursor_pointer()
-                        .child(label)
-                        .on_click(cx.listener(|this, _, window, cx| this.pick_folder(&OpenFolder, window, cx)))
-                }),
-            );
         };
         let font = self.settings.number("editor.font_size");
         let last = tab.crumbs.len().saturating_sub(1);
@@ -1207,8 +1204,25 @@ impl Ourania {
                     }
                 }))
             });
-            div().flex().flex_none().items_center().pr(px(12.)).child(path.flex_1().min_w_0().overflow_hidden()).children(button)
+            let shown = (files::language(&tab.path) == "markdown").then(|| {
+                let editor = tab.editor.clone();
+                small_button("preview", icon("eye", 17., if tab.preview { ui().accent } else { ui().muted }), "Show how it will look").on_click(cx.listener(
+                    move |this, _, _, cx| {
+                        if let Some(tab) = this.tabs.iter_mut().find(|t| t.editor == editor) {
+                            tab.preview = !tab.preview;
+                            cx.notify();
+                        }
+                    },
+                ))
+            });
+            div().flex().flex_none().items_center().gap(px(4.)).pr(px(12.)).child(path.flex_1().min_w_0().overflow_hidden()).children(shown).children(button)
         });
+        if tab.preview {
+            let text = tab.editor.read(cx).value();
+            let page = TextView::markdown(("page", tab.editor.entity_id()), text).selectable(true);
+            let page = div().id("page").flex_1().min_h_0().px(px(24.)).pb(px(24.)).overflow_y_scroll().child(div().max_w(px(760.)).text_size(px(15.)).child(page));
+            return sheet.children(path).child(page);
+        }
         let top = if path.is_some() { 0. } else { 12. };
         sheet
             .children(path)
@@ -1400,6 +1414,7 @@ impl Render for Ourania {
             .on_action(cx.listener(Self::toggle_review))
             .on_action(cx.listener(Self::toggle_split))
             .on_action(cx.listener(Self::toggle_terminal))
+            .on_action(cx.listener(Self::pick_line))
             .on_action(cx.listener(|this, _: &AskClaude, window, cx| this.start_prompt(window, cx)))
             .on_action(cx.listener(Self::toggle_options))
             .on_action(cx.listener(|this, _: &NewFile, window, cx| this.make(Make::File, window, cx)))

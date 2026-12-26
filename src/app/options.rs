@@ -36,7 +36,7 @@ use Control::*;
 /// how to change it.
 type Setting = (&'static str, &'static str, &'static str, &'static str, Control);
 
-const SETTINGS: [Setting; 31] = [
+const SETTINGS: [Setting; 33] = [
     ("General", "At the start", "Open the last folder", "When Ourania starts without a file.", Switch("files.reopen_folder")),
     ("General", "At the start", "Open the last files", "The tabs that were open in that folder.", Switch("files.reopen_tabs")),
     ("General", "Panels", "Normal sizes", "Puts the edges between the panels back.", Sizes),
@@ -54,6 +54,7 @@ const SETTINGS: [Setting; 31] = [
     ("Editor", "Typing", "Tab size", "Spaces for one step to the right.", Step("editor.tab_size")),
     ("Editor", "Typing", "Suggest placeholders", "A list opens after you type %.", Switch("editor.suggest_placeholders")),
     ("Editor", "Problems", "Mark problems", "Broken YAML, names used twice, and items that Minecraft does not have.", Switch("editor.problems")),
+    ("Editor", "Changes", "Before and after side by side", "When you look at the changes in a file.", Switch("diff.split")),
     ("Files", "Saving", "Save automatically", "One second after the last change.", Switch("files.auto_save")),
     ("Files", "With Ctrl S", "Remove spaces at the end of lines", "Not when Ourania saves automatically.", Switch("files.trim_spaces")),
     ("Files", "With Ctrl S", "End files with an empty line", "Many tools expect one.", Switch("files.final_newline")),
@@ -61,7 +62,8 @@ const SETTINGS: [Setting; 31] = [
     ("Minecraft", "Item pictures", "Minecraft folder", "", Game),
     ("Minecraft", "Your placeholders", "Your placeholders", "PlaceholderAPI's list is built in. Add those of your own plugins here, the value is what the preview shows.", Placeholders),
     ("Minecraft", "Your placeholders", "Look up a plugin", "Claude finds the placeholders of a plugin and adds them.", Learn),
-    ("Claude", "Model", "Model", "The one that changes your menus and looks up plugins.", Models),
+    ("Claude", "Model", "Model", "The one that works on your files and looks up plugins.", Models),
+    ("Claude", "Panel", "Claude next to every file", "Ctrl B shows and hides it too.", Switch("claude.panel")),
     ("Discord", "Activity", "Show Ourania on your profile", "Needs the Discord app on this computer.", Switch("discord.show")),
     ("Discord", "Activity", "Preview", "What other people see.", Preview),
     ("Discord", "What it shows", "File name", "For example \"Editing ada.yml\". File names can give away what you work on.", Switch("discord.file_name")),

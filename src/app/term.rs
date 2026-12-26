@@ -8,7 +8,7 @@ use std::time::Duration;
 use alacritty_terminal::Term;
 use alacritty_terminal::event::{Event, EventListener, WindowSize};
 use alacritty_terminal::event_loop::{EventLoop, EventLoopSender, Msg};
-use alacritty_terminal::grid::{Dimensions, Scroll};
+use alacritty_terminal::grid::Scroll;
 use alacritty_terminal::index::{Column, Line, Point as Cell, Side};
 use alacritty_terminal::selection::{Selection, SelectionType};
 use alacritty_terminal::sync::FairMutex;
@@ -663,7 +663,7 @@ impl Ourania {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::{Modifiers, indexed, sequence};
 
     #[test]
     fn keys_become_what_programs_expect() {

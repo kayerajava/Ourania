@@ -29,6 +29,8 @@ pub struct Palette {
     state: Entity<CommandState>,
     hint: &'static str,
     entries: Vec<Entry>,
+    /// The text is a number of a line, not a name.
+    line: bool,
 }
 
 /// What has to be open for a command.
@@ -43,11 +45,12 @@ enum Needs {
 type Do = fn(&mut Ourania, &mut Window, &mut Context<Ourania>);
 
 /// Everything that a command can do, with its keys.
-const COMMANDS: [(&str, &str, Needs, Do); 35] = [
+const COMMANDS: [(&str, &str, Needs, Do); 36] = [
     ("Open a folder", "Ctrl O", Needs::Nothing, |this, window, cx| this.pick_folder(&OpenFolder, window, cx)),
     ("Find a file", "Ctrl P", Needs::Folder, |this, window, cx| this.find_file(window, cx)),
     ("Search in all files", "Ctrl Shift F", Needs::Folder, |this, window, cx| this.find_text(&FindText, window, cx)),
     ("Go to a place in this file", "Ctrl Shift O", Needs::File, |this, window, cx| this.pick_place(&GoToPlace, window, cx)),
+    ("Go to a line", "Ctrl G", Needs::File, |this, window, cx| this.pick_line(&GoToLine, window, cx)),
     ("Go to the next problem", "F8", Needs::File, |this, window, cx| this.next_problem(&NextProblem, window, cx)),
     ("New file", "Ctrl N", Needs::Folder, |this, window, cx| this.make(Make::File, window, cx)),
     ("New folder", "", Needs::Folder, |this, window, cx| this.make(Make::Folder, window, cx)),
@@ -117,7 +120,7 @@ impl Ourania {
     pub fn show_palette(&mut self, hint: &'static str, entries: Vec<Entry>, window: &mut Window, cx: &mut Context<Self>) {
         let state = cx.new(|cx| CommandState::new(window, cx));
         state.update(cx, |state, cx| state.focus(window, cx));
-        self.palette = Some(Palette { state, hint, entries });
+        self.palette = Some(Palette { state, hint, entries, line: false });
         cx.notify();
     }
 
@@ -144,14 +147,30 @@ impl Ourania {
     /// Lists the items of a menu or the names in another YAML file.
     pub fn pick_place(&mut self, _: &GoToPlace, window: &mut Window, cx: &mut Context<Self>) {
         let Some(tab) = self.tabs.get(self.active) else { return };
-        let yaml = tab.editor.read(cx).language_name() == "yaml";
-        let places = if yaml { menu::places(&tab.editor.read(cx).value()) } else { Vec::new() };
+        let language = files::language(&tab.path);
+        if language != "yaml" {
+            let entries = files::outline(&tab.editor.read(cx).value(), language).into_iter().map(|(name, line)| {
+                Entry::new(name, format!("Line {}", line + 1), move |this, window, cx| this.go_to_line(line, window, cx))
+            });
+            let entries = entries.collect();
+            return self.show_palette("Go to a name in this file", entries, window, cx);
+        }
+        let places = menu::places(&tab.editor.read(cx).value());
         let entries = places.into_iter().map(|place| {
             let line = place.line;
             let about = if place.above.is_empty() { format!("Line {}", line + 1) } else { format!("{}, line {}", place.above.join(" > "), line + 1) };
             Entry::new(place.name, about, move |this, window, cx| this.go_to_line(line, window, cx))
         });
         self.show_palette("Go to a name in this file", entries.collect(), window, cx);
+    }
+
+    pub fn pick_line(&mut self, _: &GoToLine, window: &mut Window, cx: &mut Context<Self>) {
+        if self.tabs.get(self.active).is_some() {
+            self.show_palette("Number of the line", Vec::new(), window, cx);
+            if let Some(palette) = &mut self.palette {
+                palette.line = true;
+            }
+        }
     }
 
     pub fn pick_theme(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -183,7 +202,11 @@ impl Ourania {
     pub fn palette(&self, cx: &mut Context<Self>) -> Option<impl IntoElement + use<>> {
         let palette = self.palette.as_ref()?;
         let query = palette.state.read(cx).query(cx);
-        let items = palette.entries.iter().map(|entry| {
+        let line = palette.line.then(|| query.trim().parse::<usize>().ok()).flatten();
+        // The name has what was typed in it, or the list would leave it out.
+        let line = line.map(|n| Entry::new(format!("Line {n}"), "", move |this, window, cx| this.go_to_line(n.saturating_sub(1), window, cx)));
+        let run_line = line.as_ref().map(|e| e.run.clone());
+        let items = line.iter().chain(&palette.entries).map(|entry| {
             let (name, about, query) = (entry.name.clone(), entry.about.clone(), query.clone());
             CommandItem::new().label(entry.name.clone()).child(move |_, _| {
                 div()
@@ -196,16 +219,17 @@ impl Ourania {
                     .child(div().flex_none().max_w(px(280.)).truncate().text_size(px(12.)).text_color(rgb(ui().muted)).child(about.clone()))
             })
         });
+        let nothing = if palette.line { "Type a number." } else { "Nothing has that name." };
         let view = cx.entity();
         let list = Command::new(&palette.state)
             .items(items)
             .placeholder(palette.hint)
             .bordered(false)
             .max_h(px(400.))
-            .empty(|_, _, _| div().p(px(16.)).text_color(rgb(ui().muted)).child("Nothing has that name."))
+            .empty(move |_, _, _| div().p(px(16.)).text_color(rgb(ui().muted)).child(nothing))
             .on_confirm(move |at, window, cx| {
                 view.update(cx, |this, cx| {
-                    let run = this.palette.as_ref().and_then(|p| p.entries.get(at.row)).map(|e| e.run.clone());
+                    let run = run_line.clone().or_else(|| this.palette.as_ref().and_then(|p| p.entries.get(at.row)).map(|e| e.run.clone()));
                     this.close_palette(window, cx);
                     if let Some(run) = run {
                         run(this, window, cx);

@@ -89,6 +89,24 @@ pub fn set_last_open<'a>(front: usize, files: impl Iterator<Item = &'a PathBuf>)
     }
 }
 
+/// The folders that were open, the last one first.
+pub fn recent() -> Vec<PathBuf> {
+    let text = dir().and_then(|d| std::fs::read_to_string(d.join("recent.json")).ok()).unwrap_or_default();
+    let all: Vec<PathBuf> = serde_json::from_str(&text).unwrap_or_default();
+    all.into_iter().filter(|dir| dir.is_dir()).collect()
+}
+
+pub fn add_recent(folder: &std::path::Path) {
+    let mut all = recent();
+    all.retain(|dir| dir != folder);
+    all.insert(0, folder.into());
+    all.truncate(12);
+    // Not worth a message, the list only stays as it was.
+    if let (Some(dir), Ok(text)) = (dir(), serde_json::to_string(&all)) {
+        std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(dir.join("recent.json"), text)).ok();
+    }
+}
+
 impl Settings {
     pub fn load() -> Self {
         Self::read(&file().and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default())

@@ -134,6 +134,50 @@ pub fn language(path: &Path) -> &'static str {
     }
 }
 
+/// The functions, types and headings of a text, with their lines. It goes by
+/// the first words of a line, which is enough to find a place.
+pub fn outline(text: &str, language: &str) -> Vec<(String, usize)> {
+    const BEFORE: [&str; 20] = [
+        "pub", "export", "default", "async", "public", "private", "protected", "internal", "static", "final", "abstract", "override", "unsafe", "const",
+        "declare", "local", "open", "data", "sealed", "extern",
+    ];
+    const NAMES: [&str; 17] = [
+        "fn", "def", "class", "function", "function*", "interface", "struct", "enum", "trait", "impl", "impl<T>", "type", "mod", "fun", "func", "record", "namespace",
+    ];
+    // Words in front of brackets that call nothing new.
+    const NO: [&str; 14] = ["if", "for", "while", "switch", "catch", "return", "else", "match", "new", "throw", "await", "do", "try", "synchronized"];
+    let mut out = Vec::new();
+    let mut code = false;
+    for (i, raw) in text.lines().enumerate() {
+        let line = raw.trim();
+        if language == "markdown" {
+            code ^= line.starts_with("```");
+            if !code && raw.starts_with('#') && line.trim_start_matches('#').starts_with(' ') {
+                out.push((line.trim_start_matches('#').trim().into(), i));
+            }
+            continue;
+        }
+        if language == "css" {
+            if let Some(name) = line.strip_suffix('{') {
+                out.push((name.trim().into(), i));
+            }
+            continue;
+        }
+        let words: Vec<&str> = line.split_whitespace().collect();
+        let at = words.iter().position(|w| !BEFORE.contains(w) && !w.starts_with("pub(")).unwrap_or(words.len());
+        let Some(first) = words.get(at) else { continue };
+        let brace = line.ends_with('{') && line.contains('(') && matches!(language, "java" | "javascript" | "typescript" | "tsx" | "csharp" | "php" | "c" | "cpp" | "go");
+        let assigned = line.contains("=> {") && line.contains('=') && matches!(*first, "let" | "var") || (at > 0 && words[at - 1] == "const" && line.contains("=>"));
+        let word = first.split(['(', '<', '.', ')', '}']).next().unwrap_or_default();
+        let method = brace && !word.is_empty() && !NO.contains(&word) && !line.contains("=>") && !line.contains(" = ");
+        if NAMES.contains(first) && words.len() > at + 1 || assigned || method {
+            let name = words[at..].join(" ");
+            out.push((name.trim_end_matches(['{', ':', ' ']).chars().take(90).collect(), i));
+        }
+    }
+    out
+}
+
 pub fn load(path: &Path) -> Result<(String, Format), String> {
     let size = fs::metadata(path).map_err(|e| e.to_string())?.len();
     if size > MAX_BYTES {
@@ -391,6 +435,17 @@ pub fn yaml_path(text: &str, row: usize) -> Vec<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn places_in_code_are_found() {
+        let names = |text: &str, language: &str| outline(text, language).into_iter().map(|(n, l)| format!("{l} {n}")).collect::<Vec<_>>();
+        assert_eq!(names("pub(crate) fn a(x: u8) {\n    if (x) {\n}\npub struct B;", "rust"), ["0 fn a(x: u8)", "3 struct B;"]);
+        assert_eq!(names("export class C {\n  async add(x) {\n    if (x) {\n    items.map((y) => {\n", "javascript"), ["0 class C", "1 add(x)"]);
+        assert_eq!(names("export const go = async () => {\nconst a = 1;", "typescript"), ["0 go = async () =>"]);
+        assert_eq!(names("public void run() {\n for (int i;;) {", "java"), ["0 void run()"]);
+        assert_eq!(names("# A\n```\n# no\n```\n## B", "markdown"), ["0 A", "4 B"]);
+        assert_eq!(names("def a(b):\n    return 1", "python"), ["0 def a(b)"]);
+    }
 
     struct Dir(PathBuf);
     impl Dir {
