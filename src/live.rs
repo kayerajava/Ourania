@@ -10,10 +10,12 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-use crate::{files, settings};
+use crate::{claude, files, settings};
 
 /// The word that makes Ourania write down a step instead of opening a window.
 pub const HOOK: &str = "--claude-step";
+/// The word that makes Ourania take its plugin out of Claude Code.
+pub const FORGET: &str = "--forget-claude";
 const EDITS: [&str; 4] = ["Edit", "Write", "MultiEdit", "NotebookEdit"];
 /// A window that did not say for so long that it is there was closed.
 const GONE: Duration = Duration::from_secs(20);
@@ -262,9 +264,50 @@ pub fn write_plugin() -> Result<PathBuf, String> {
     Ok(dir)
 }
 
+/// Whether the plugin was written by another version, or starts a program that
+/// is gone.
+fn stale(plugin: &Value, hooks: &Value) -> bool {
+    let program = hooks["hooks"]["Stop"][0]["hooks"][0]["command"].as_str();
+    plugin["version"] != env!("CARGO_PKG_VERSION") || !program.is_some_and(|p| Path::new(p).exists())
+}
+
+/// Claude Code works with a copy of the plugin, so it has to install the plugin
+/// again after Ourania moved or changed.
+pub fn reconnect() {
+    let Some(dir) = settings::dir().map(|d| d.join("claude-plugin/ourania")) else { return };
+    let read = |path: &str| std::fs::read_to_string(dir.join(path)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
+    if !stale(&read(".claude-plugin/plugin.json"), &read("hooks/hooks.json")) {
+        return;
+    }
+    claude::remove_plugin().ok();
+    if write_plugin().and_then(|dir| claude::add_plugin(&dir)).is_err() {
+        // The next start tries again.
+        std::fs::remove_file(dir.join("hooks/hooks.json")).ok();
+    }
+}
+
+/// Takes the plugin out of Claude Code before Ourania is removed, because every
+/// step of Claude would look for it.
+pub fn forget() {
+    let mut settings = settings::Settings::load();
+    if settings.flag("claude.connected") && claude::remove_plugin().is_ok() {
+        settings.set("claude.connected", false);
+        settings.save().ok();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_plugin_that_starts_a_missing_program_is_installed_again() {
+        let plugin = json!({ "version": env!("CARGO_PKG_VERSION") });
+        assert!(!stale(&plugin, &json!({ "hooks": hooks() })));
+        assert!(stale(&json!({ "version": "0.0.1" }), &json!({ "hooks": hooks() })));
+        assert!(stale(&plugin, &json!({ "hooks": { "Stop": [{ "hooks": [{ "command": "/gone/ourania" }] }] } })));
+        assert!(stale(&Value::Null, &Value::Null));
+    }
 
     #[test]
     fn a_window_that_stays_open_is_not_taken_for_a_closed_one() {

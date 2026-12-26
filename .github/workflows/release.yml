@@ -20,7 +20,7 @@ jobs:
       tag: ${{ steps.look.outputs.tag }}
       new: ${{ steps.look.outputs.new }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: look
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,18 +37,34 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cargo test --release --locked
       - run: cargo build --release --locked
+      - name: Make the setup
+        shell: pwsh
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DVersion=$($env:TAG.Substring(1))" setup\ourania.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Item target\release\ourania.exe, target\setup\*.exe | Format-Table Name, Length
+      - name: Try the setup
+        shell: pwsh
+        run: |
+          $dir = "$env:LOCALAPPDATA\Programs\Ourania"
+          $links = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Ourania.lnk"
+          $menu = "HKCU:\Software\Classes\Directory\shell\Ourania\command"
+          $quiet = "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
+          Start-Process (Get-Item target\setup\*.exe) $quiet -Wait
+          foreach ($it in "$dir\Ourania.exe", $links, $menu) { if (-not (Test-Path $it)) { throw "The setup did not make $it" } }
+          Start-Process "$dir\unins000.exe" $quiet -Wait
+          Start-Sleep 5
+          foreach ($it in "$dir\Ourania.exe", $links, $menu) { if (Test-Path $it) { throw "Removing it left $it" } }
       - name: Publish
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
-        run: |
-          mkdir pack
-          cp target/release/ourania.exe pack/Ourania.exe
-          cp LICENSE pack/
-          cp assets/fonts/OFL.txt pack/Inter-OFL.txt
-          (cd pack && 7z a "../Ourania-$TAG-windows-x64.zip" .)
-          gh release create "$TAG" "Ourania-$TAG-windows-x64.zip" --target "$GITHUB_SHA" --title "Ourania $TAG" --generate-notes
+        run: gh release create "$TAG" target/setup/*.exe --target "$GITHUB_SHA" --title "Ourania $TAG" --generate-notes

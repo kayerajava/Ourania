@@ -300,8 +300,7 @@ impl Ourania {
         };
         this.apply_settings(window, cx);
         if this.settings.flag("claude.connected") {
-            // This program may be in another place than the last time.
-            crate::live::write_plugin().ok();
+            std::thread::spawn(crate::live::reconnect);
         }
         this.focus.focus(window, cx);
         let view = cx.entity().downgrade();

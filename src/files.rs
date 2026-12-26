@@ -127,9 +127,7 @@ pub fn language(path: &Path) -> &'static str {
         "go" => "go",
         "c" | "h" => "c",
         "cpp" | "cc" | "cxx" | "hpp" | "hh" => "cpp",
-        "cs" => "csharp",
         "php" => "php",
-        "sql" => "sql",
         _ => "text",
     }
 }
@@ -166,7 +164,7 @@ pub fn outline(text: &str, language: &str) -> Vec<(String, usize)> {
         let words: Vec<&str> = line.split_whitespace().collect();
         let at = words.iter().position(|w| !BEFORE.contains(w) && !w.starts_with("pub(")).unwrap_or(words.len());
         let Some(first) = words.get(at) else { continue };
-        let brace = line.ends_with('{') && line.contains('(') && matches!(language, "java" | "javascript" | "typescript" | "tsx" | "csharp" | "php" | "c" | "cpp" | "go");
+        let brace = line.ends_with('{') && line.contains('(') && matches!(language, "java" | "javascript" | "typescript" | "tsx" | "php" | "c" | "cpp" | "go");
         let assigned = line.contains("=> {") && line.contains('=') && matches!(*first, "let" | "var") || (at > 0 && words[at - 1] == "const" && line.contains("=>"));
         let word = first.split(['(', '<', '.', ')', '}']).next().unwrap_or_default();
         let method = brace && !word.is_empty() && !NO.contains(&word) && !line.contains("=>") && !line.contains(" = ");

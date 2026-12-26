@@ -24,9 +24,7 @@ gpui-kit = { version = "1.1", features = [
     "tree-sitter-go",
     "tree-sitter-c",
     "tree-sitter-cpp",
-    "tree-sitter-csharp",
     "tree-sitter-php",
-    "tree-sitter-sql",
 ] }
 serde_json = "1"
 lsp-types = "0.97"
@@ -48,6 +46,12 @@ driver = ["gpui-kit/driver"]
 opt-level = 1
 debug = 0
 incremental = true
+
+# Slower to build, smaller to download.
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
 
 [profile.dev.package."*"]
 opt-level = 1
