@@ -1,23 +1,20 @@
 # Ourania
 
-![Ourania with a DeluxeMenus file open: the YAML on the left, the menu with its Minecraft items on the right, and a box to ask Claude for changes below it](docs/readme.png)
+![Ourania follows Claude Code through a TypeScript project. Below it: a change to keep or take back, an answer about the whole folder, Git and the terminal in a dark theme, and a DeluxeMenus file shown as the menu that players see](docs/readme.png)
 
-Ourania is a desktop editor for code and config files. It shows what Claude Code changes while it works, and you keep or take back each change. Open a [DeluxeMenus](https://github.com/HelpChat/DeluxeMenus) file and the menu appears next to its YAML. Change either one and the other follows.
+Ourania is a code editor for Windows that shows what Claude Code does while it does it. You see the file it is in, the lines it changes, and you keep or take back each change. It is also an editor for [DeluxeMenus](https://github.com/HelpChat/DeluxeMenus) files, with the menu next to its YAML.
 
 ## Install
 
-You need Git and [Rust](https://rustup.rs). On Windows, Rust also needs the C++ build tools of Visual Studio, and its installer offers to get them for you. The first build takes several minutes.
+Get `Ourania-<version>-setup.exe` from the [latest release](https://github.com/kayerajava/Ourania/releases/latest) and run it. It installs for your user only and needs no administrator. You can remove it in the Windows settings like any other program.
 
-```sh
-git clone https://github.com/kayerajava/Ourania.git
-cd Ourania
-cargo run
-```
+The setup is not signed yet, so Windows may warn you. Choose **More info** and then **Run anyway**.
 
-To try it, open the `examples` folder with Ctrl O and pick `kits.yml`. So far Ourania has only been tested on Windows.
+Some things need another program:
 
-- **Item pictures** and the tooltip font come from your own Minecraft installation, version 1.21.4 or newer. Everything else works without it.
 - **Claude** needs [Claude Code](https://claude.com/claude-code), installed and signed in.
+- **Changes and commits** need [Git](https://git-scm.com).
+- **Item pictures** and the tooltip font come from your own Minecraft installation, version 1.21.4 or newer.
 
 ## Claude
 
@@ -25,37 +22,56 @@ To try it, open the `examples` folder with Ctrl O and pick `kits.yml`. So far Ou
 
 **Ask Claude.** Ctrl Shift A asks about the open folder. Claude can edit several files, and you keep or take back each change afterwards. With a menu open you can also choose This menu: Claude then works on a copy, and your file changes when you save.
 
-## Git
+## Editing
 
-Changed lines are marked beside the line numbers. The Git tab lists the changed files and commits the ones you pick. Ctrl Shift D shows the changes in the open file.
+- Colors for JavaScript, TypeScript, Python, Java, Kotlin, Rust, Go, C, C++, PHP, Lua, Bash, HTML, CSS, Markdown, JSON, YAML and TOML
+- Two files side by side, folding, several cursors, and a preview for Markdown
+- Search for files, commands, text in all files, and names in the open file
+- Git: marks beside changed lines, a list of changed files, commits, and changing the branch
+- A terminal below the editor
+- Five themes, and your own in a file
+
+There is no completion or error checking for programming languages yet.
+
+## Menus
+
+Open a DeluxeMenus file and the menu appears on the right. Click a slot to change its item, name, lore and colors, or drag it to another slot. Only the lines you change are written, so your comments stay. Type `%` to search the placeholders of PlaceholderAPI. To try it, open the `examples` folder and pick `kits.yml`.
 
 ## Shortcuts
 
 | Keys | Action |
 | --- | --- |
 | Ctrl O | Open a folder |
-| Ctrl Shift P | Find a command |
 | Ctrl P | Find a file |
+| Ctrl Shift P | Find a command |
 | Ctrl Shift F | Search in all files |
 | Ctrl Shift O | Go to a place in the file |
 | Ctrl G | Go to a line |
 | F8 | Go to the next problem |
-| Ctrl Shift D | Show the changes in the file |
 | Ctrl Shift A | Ask Claude |
+| Ctrl Shift D | Show the changes in the file |
 | Ctrl J | Show or hide the terminal |
 | Ctrl \ | Two files side by side |
-| Ctrl N | New file |
-| Ctrl S | Save |
-| Ctrl W | Close the tab |
-| Ctrl Shift T | Open the closed tab again |
 | Ctrl B | Show or hide the right panel |
 | Ctrl , | Settings |
 
 ## Settings
 
-Settings, your own placeholders and the panel sizes are in `settings.json`. The settings window has a button that opens it. On Windows it is in `%APPDATA%\Ourania`.
+The settings window has a button that opens `settings.json`. On Windows it is in `%APPDATA%\Ourania`, and it stays there when you remove Ourania.
 
 Ourania can show on your Discord profile what you are doing. This is off until you turn it on, and file and folder names are separate options that are off too.
+
+## Build it yourself
+
+You need Git and [Rust](https://rustup.rs). On Windows, Rust also needs the C++ build tools of Visual Studio, and its installer offers to get them for you. The first build takes several minutes. So far Ourania has only been tested on Windows.
+
+```sh
+git clone https://github.com/kayerajava/Ourania.git
+cd Ourania
+cargo run
+```
+
+A new version in `Cargo.toml` on `master` becomes a release: GitHub runs the tests, builds the setup, tries it and publishes it.
 
 ## License and credits
 
